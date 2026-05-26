@@ -17,18 +17,18 @@ package org.mybatis.generator.config;
 
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
-
 import org.jspecify.annotations.Nullable;
 
 public class IgnoredColumnPattern {
 
     private final String patternRegex;
+
     private final Pattern pattern;
+
     private final List<IgnoredColumnException> exceptions;
 
     protected IgnoredColumnPattern(Builder builder) {
@@ -38,43 +38,31 @@ public class IgnoredColumnPattern {
     }
 
     public boolean matches(String columnName) {
-        boolean matches = pattern.matcher(columnName).matches();
-
-        if (matches) {
-            for (IgnoredColumnException exception : exceptions) {
-                if (exception.matches(columnName)) {
-                    matches = false;
-                    break;
-                }
-            }
-        }
-
-        return matches;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void validate(List<String> errors, String tableName) {
-        if (!stringHasValue(patternRegex)) {
-            errors.add(getString("ValidationError.27", tableName)); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable String pattern;
+
+        @Nullable
+        private String pattern;
+
         private final List<IgnoredColumnException> exceptions = new ArrayList<>();
 
         public Builder withPattern(@Nullable String pattern) {
-            this.pattern = pattern;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder addException(IgnoredColumnException exception) {
-            exceptions.add(exception);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public IgnoredColumnPattern build() {
-            return new IgnoredColumnPattern(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

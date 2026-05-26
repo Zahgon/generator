@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.xmlmapper;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.FullyQualifiedTable;
 import org.mybatis.generator.api.dom.xml.Attribute;
@@ -32,89 +31,55 @@ import org.mybatis.generator.runtime.mybatis3.xmlmapper.elements.SimpleSelectByP
 import org.mybatis.generator.runtime.mybatis3.xmlmapper.elements.UpdateByPrimaryKeyWithoutBLOBsElementGenerator;
 
 public class SimpleXMLMapperGenerator extends AbstractXmlGenerator {
+
     protected SimpleXMLMapperGenerator(Builder builder) {
         super(builder);
     }
 
     protected XmlElement getSqlMapElement() {
-        FullyQualifiedTable table = introspectedTable.getFullyQualifiedTable();
-        progressCallback.startTask(getString("Progress.12", table.toString())); //$NON-NLS-1$
-        XmlElement answer = new XmlElement("mapper"); //$NON-NLS-1$
-        answer.addAttribute(new Attribute("namespace", introspectedTable.getMyBatis3SqlMapNamespace())); //$NON-NLS-1$
-
-        commentGenerator.addRootComment(answer);
-
-        addResultMapElement(answer);
-        addDeleteByPrimaryKeyElement(answer);
-        addInsertElement(answer);
-        addUpdateByPrimaryKeyElement(answer);
-        addSelectByPrimaryKeyElement(answer);
-        addSelectAllElement(answer);
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addResultMapElement(XmlElement parentElement) {
-        initializeSubBuilder(new ResultMapWithoutBLOBsElementGenerator.Builder())
-                .isSimple(true)
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectByPrimaryKeyElement(XmlElement parentElement) {
-        initializeSubBuilder(new SimpleSelectByPrimaryKeyElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectAllElement(XmlElement parentElement) {
-        initializeSubBuilder(new SimpleSelectAllElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addDeleteByPrimaryKeyElement(XmlElement parentElement) {
-        initializeSubBuilder(new DeleteByPrimaryKeyElementGenerator.Builder())
-                .isSimple(true)
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addInsertElement(XmlElement parentElement) {
-        initializeSubBuilder(new InsertElementGenerator.Builder())
-                .isSimple(true)
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeyElement(XmlElement parentElement) {
-        initializeSubBuilder(new UpdateByPrimaryKeyWithoutBLOBsElementGenerator.Builder())
-                .isSimple(true)
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public @Nullable Document getDocument() {
-        Document document = new Document(XmlConstants.MYBATIS3_MAPPER_PUBLIC_ID,
-                XmlConstants.MYBATIS3_MAPPER_SYSTEM_ID, getSqlMapElement());
-
-        if (!pluginAggregator.sqlMapDocumentGenerated(document, introspectedTable)) {
-            document = null;
-        }
-
-        return document;
+    @Nullable
+    public Document getDocument() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractXmlGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SimpleXMLMapperGenerator build() {
-            return new SimpleXMLMapperGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

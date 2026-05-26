@@ -69,66 +69,14 @@ import com.github.javaparser.printer.Printer;
  * @author Jeff Butler
  */
 public class MergeIntoExistingJavaFileMerger extends AbstractJavaMerger {
+
     public MergeIntoExistingJavaFileMerger(Printer printer, boolean isLexicalPreserving) {
         super(printer, isLexicalPreserving);
     }
 
     @Override
-    public String performMerge(CustomMemberGatherer customMemberGatherer, ParseResults existingFileParseResults,
-                               ParseResults newFileParseResults) {
-        TypeDeclaration<?> existingType = existingFileParseResults.typeDeclaration();
-
-        // remove generated elements from the existing file
-        existingType.getMembers().stream()
-                .filter(this::shouldDelete)
-                .toList() // this avoids a concurrent modification problem
-                .forEach(existingType::remove);
-
-        // Remove generated enum constants
-        if (existingType.isEnumDeclaration()) {
-            existingType.asEnumDeclaration().getEntries().stream()
-                    .filter(this::shouldDelete)
-                    .toList() // this avoids a concurrent modification problem
-                    .forEach(existingType::remove);
-        }
-
-        // delete any members in the new file that match the old file members (this gets rid of new
-        // do not delete members)
-        TypeDeclaration<?> newType = newFileParseResults.typeDeclaration();
-
-        for (BodyDeclaration<?> member : existingType.getMembers()) {
-            JavaMergeUtilities.deleteDuplicateMemberIfExists(newType, member);
-        }
-
-        // add members from the new file to the existing file
-        for (BodyDeclaration<?> member : newType.getMembers()) {
-            existingType.addMember(member);
-        }
-
-        // add any enum constants from the new file to the existing file
-        if (newType.isEnumDeclaration() && existingType.isEnumDeclaration()) {
-            existingType.asEnumDeclaration().getEntries().addAll(
-                    newType.asEnumDeclaration().getEntries());
-        }
-
-        // 3. Add imports to existing file from new file that are not in existing file
-        JavaMergeUtilities
-                .copyMissingImports(newFileParseResults.compilationUnit(), existingFileParseResults.compilationUnit());
-
-        // Look for super interfaces in the new file and merge into the existing file if they aren't present
-        JavaMergeUtilities.copyMissingSuperInterfaces(newType, existingType);
-
-        // merge records - this is not really a merge so much as a replacement. We would need to add the @Generated
-        // annotation to record fields to perform a merge, which seems excessive.
-        if (existingType.isRecordDeclaration() && newType.isRecordDeclaration()) {
-            // remove all record fields from the existing file and add from the new file
-            existingType.asRecordDeclaration().getParameters().clear();
-            existingType.asRecordDeclaration().getParameters()
-                    .addAll(newType.asRecordDeclaration().getParameters());
-        }
-
-        // Return the new (merged) file
-        return printer.print(existingFileParseResults.compilationUnit());
+    public String performMerge(CustomMemberGatherer customMemberGatherer, ParseResults existingFileParseResults, ParseResults newFileParseResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean shouldDelete(BodyDeclaration<?> bodyDeclaration) {

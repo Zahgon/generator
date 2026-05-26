@@ -28,7 +28,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Objects;
 import java.util.Properties;
-
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.logging.Log;
 import org.jspecify.annotations.Nullable;
@@ -45,79 +44,41 @@ import org.mybatis.generator.internal.util.messages.Messages;
  * @author Jeff Butler
  */
 public class SqlScriptRunner {
+
     private final String driver;
+
     private final String url;
-    private final @Nullable String userid;
-    private final @Nullable String password;
+
+    @Nullable
+    private final String userid;
+
+    @Nullable
+    private final String password;
+
     private final String sourceFile;
+
     private final Log log;
 
     public SqlScriptRunner(Builder builder) throws MojoExecutionException {
-        sourceFile = StringUtility.stringValueOrElseThrow(builder.sourceFile,
-                () -> new MojoExecutionException("SQL script file is required"));
-        driver = StringUtility.stringValueOrElseThrow(builder.driver,
-                () -> new MojoExecutionException("JDBC Driver is required"));
-        url = StringUtility.stringValueOrElseThrow(builder.url,
-                () -> new MojoExecutionException("JDBC URL is required"));
+        sourceFile = StringUtility.stringValueOrElseThrow(builder.sourceFile, () -> new MojoExecutionException("SQL script file is required"));
+        driver = StringUtility.stringValueOrElseThrow(builder.driver, () -> new MojoExecutionException("JDBC Driver is required"));
+        url = StringUtility.stringValueOrElseThrow(builder.url, () -> new MojoExecutionException("JDBC URL is required"));
         userid = builder.userid;
         password = builder.password;
         log = Objects.requireNonNull(builder.log);
     }
 
     public void executeScript() throws MojoExecutionException {
-
-        Connection connection = null;
-
-        try {
-            Class<Driver> driverClass = ObjectFactory.externalClassForName(driver);
-            Driver theDriver = driverClass.getDeclaredConstructor().newInstance();
-
-            Properties properties = new Properties();
-            if (userid != null) {
-                properties.setProperty("user", userid);
-            }
-
-            if (password != null) {
-                properties.setProperty("password", password);
-            }
-
-            connection = theDriver.connect(url, properties);
-            connection.setAutoCommit(false);
-
-            Statement statement = connection.createStatement();
-
-            BufferedReader br = getScriptReader();
-
-            String sql;
-
-            while ((sql = readStatement(br)) != null) {
-                statement.execute(sql);
-            }
-
-            closeStatement(statement);
-            connection.commit();
-            br.close();
-        } catch (ClassNotFoundException e) {
-            throw new MojoExecutionException("Class not found: " + e.getMessage());
-        } catch (FileNotFoundException e) {
-            throw new MojoExecutionException("File note found: " + sourceFile);
-        } catch (SQLException e) {
-            throw new MojoExecutionException("SqlException: " + e.getMessage(), e);
-        } catch (IOException e) {
-            throw new MojoExecutionException("IOException: " + e.getMessage(), e);
-        } catch (ReflectiveOperationException e) {
-            throw new MojoExecutionException("ReflectiveOperationException: " + e.getMessage());
-        } finally {
-            closeConnection(connection);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDriver() {
-        return driver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getPassword() {
-        return password;
+    @Nullable
+    public String getPassword() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void closeConnection(@Nullable Connection connection) {
@@ -140,21 +101,20 @@ public class SqlScriptRunner {
         }
     }
 
-    private @Nullable String readStatement(BufferedReader br) throws IOException {
+    @Nullable
+    private String readStatement(BufferedReader br) throws IOException {
         StringBuilder sb = new StringBuilder();
-
         String line;
-
         while ((line = br.readLine()) != null) {
-            if (line.startsWith("--")) { //$NON-NLS-1$
+            if (line.startsWith("--")) {
+                //$NON-NLS-1$
                 continue;
             }
-
             if (!StringUtility.stringHasValue(line)) {
                 continue;
             }
-
-            if (line.endsWith(";")) { //$NON-NLS-1$
+            if (line.endsWith(";")) {
+                //$NON-NLS-1$
                 sb.append(' ');
                 sb.append(line, 0, line.length() - 1);
                 break;
@@ -163,24 +123,19 @@ public class SqlScriptRunner {
                 sb.append(line);
             }
         }
-
         String s = sb.toString().trim();
-
         if (!s.isEmpty()) {
-            getLog().debug(Messages.getString("Progress.13", s)); //$NON-NLS-1$
+            //$NON-NLS-1$
+            getLog().debug(Messages.getString("Progress.13", s));
         }
-
         return s.isEmpty() ? null : s;
     }
 
     private BufferedReader getScriptReader() throws MojoExecutionException, IOException {
         BufferedReader answer;
-
         if (sourceFile.startsWith("classpath:")) {
             String resource = sourceFile.substring("classpath:".length());
-            InputStream is = ObjectFactory.getResource(resource)
-                    .orElseThrow(() -> new MojoExecutionException("SQL script file does not exist: " + resource))
-                    .openStream();
+            InputStream is = ObjectFactory.getResource(resource).orElseThrow(() -> new MojoExecutionException("SQL script file does not exist: " + resource)).openStream();
             if (is == null) {
                 throw new MojoExecutionException("SQL script file does not exist: " + resource);
             }
@@ -192,7 +147,6 @@ public class SqlScriptRunner {
             }
             answer = Files.newBufferedReader(file);
         }
-
         return answer;
     }
 
@@ -201,43 +155,51 @@ public class SqlScriptRunner {
     }
 
     public static class Builder {
-        private @Nullable String driver;
-        private @Nullable String url;
-        private @Nullable String userid;
-        private @Nullable String password;
-        private @Nullable String sourceFile;
-        private @Nullable Log log;
+
+        @Nullable
+        private String driver;
+
+        @Nullable
+        private String url;
+
+        @Nullable
+        private String userid;
+
+        @Nullable
+        private String password;
+
+        @Nullable
+        private String sourceFile;
+
+        @Nullable
+        private Log log;
 
         public Builder withSourceFile(String sourceFile) {
-            this.sourceFile = sourceFile;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withDriver(@Nullable String driver) {
-            this.driver = driver;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withUrl(@Nullable String url) {
-            this.url = url;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+
         public Builder withUserId(@Nullable String userid) {
-            this.userid = userid;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+
         public Builder withPassword(@Nullable String password) {
-            this.password = password;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withLog(Log log) {
-            this.log = log;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SqlScriptRunner build() throws MojoExecutionException {
-            return new SqlScriptRunner(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

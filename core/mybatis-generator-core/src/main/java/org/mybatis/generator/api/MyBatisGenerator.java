@@ -18,7 +18,6 @@ package org.mybatis.generator.api;
 import static org.mybatis.generator.internal.util.ClassloaderUtility.getCustomClassloader;
 import static org.mybatis.generator.internal.util.StringUtility.mapStringValueOrElseGet;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.IOException;
@@ -35,7 +34,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.codegen.CalculatedContextValues;
 import org.mybatis.generator.codegen.GenerationEngine;
@@ -70,38 +68,44 @@ import org.mybatis.generator.merge.xml.XmlFileMergerJaxp;
  * @see org.mybatis.generator.config.xml.ConfigurationParser
  */
 public class MyBatisGenerator {
+
     private final Configuration configuration;
+
     private final ShellCallback shellCallback;
+
     private final ProgressCallback progressCallback;
+
     private final Set<String> contextIds;
+
     private final Set<String> fullyQualifiedTableNames;
+
     private final JavaFileMerger javaFileMerger;
+
     private final boolean isOverwriteEnabled;
+
     private final boolean isJavaFileMergeEnabled;
+
     private final Indenter indenter;
 
     private final List<GenerationResults> generationResultsList = new ArrayList<>();
 
     private MyBatisGenerator(Builder builder) {
-        configuration = Objects.requireNonNull(builder.configuration, getString("RuntimeError.2")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        configuration = Objects.requireNonNull(builder.configuration, getString("RuntimeError.2"));
         shellCallback = Objects.requireNonNullElseGet(builder.shellCallback, DefaultShellCallback::new);
-        progressCallback = Objects.requireNonNullElseGet(builder.progressCallback, () -> new ProgressCallback() {});
+        progressCallback = Objects.requireNonNullElseGet(builder.progressCallback, () -> new ProgressCallback() {
+        });
         fullyQualifiedTableNames = builder.fullyQualifiedTableNames;
         contextIds = builder.contextIds;
-        indenter = configuration.getIndentationConfiguration()
-                .map(IndentationConfiguration::getIndenter)
-                .orElseGet(() -> Objects.requireNonNullElseGet(builder.indenter, Indenter::defaultIndenter));
-
+        indenter = configuration.getIndentationConfiguration().map(IndentationConfiguration::getIndenter).orElseGet(() -> Objects.requireNonNullElseGet(builder.indenter, Indenter::defaultIndenter));
         if (builder.isJavaFileMergeEnabled) {
             isJavaFileMergeEnabled = true;
-            JavaMergeConfiguration javaMergeConfiguration = configuration.getJavaMergeConfiguration()
-                    .orElseGet(JavaMergeConfiguration::defaultMergeConfiguration);
+            JavaMergeConfiguration javaMergeConfiguration = configuration.getJavaMergeConfiguration().orElseGet(JavaMergeConfiguration::defaultMergeConfiguration);
             javaFileMerger = JavaMergerFactory.getMerger(javaMergeConfiguration, indenter);
         } else {
             isJavaFileMergeEnabled = false;
             javaFileMerger = (newContent, existingContent) -> newContent;
         }
-
         isOverwriteEnabled = builder.isOverwriteEnabled;
     }
 
@@ -119,12 +123,8 @@ public class MyBatisGenerator {
      * @throws InvalidConfigurationException
      *             if the specified configuration is invalid
      */
-    public List<String> generateOnly() throws SQLException, InterruptedException,
-            InvalidConfigurationException {
-        List<String> warnings = new ArrayList<>();
-        generateFiles(warnings);
-        progressCallback.done();
-        return warnings;
+    public List<String> generateOnly() throws SQLException, InterruptedException, InvalidConfigurationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,26 +142,18 @@ public class MyBatisGenerator {
      * @throws InvalidConfigurationException
      *             if the specified configuration is invalid
      */
-    public List<String> generateAndWrite() throws SQLException, IOException, InterruptedException,
-            InvalidConfigurationException {
-        List<String> warnings = new ArrayList<>();
-        generateFiles(warnings);
-        writeGeneratedFiles(warnings);
-        progressCallback.done();
-        return warnings;
+    public List<String> generateAndWrite() throws SQLException, IOException, InterruptedException, InvalidConfigurationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void generateFiles(List<String> warnings) throws SQLException, InterruptedException,
-            InvalidConfigurationException {
+    private void generateFiles(List<String> warnings) throws SQLException, InterruptedException, InvalidConfigurationException {
         configuration.validate();
         generationResultsList.clear();
         ObjectFactory.reset();
         RootClassInfo.reset();
-
         setupCustomClassloader();
         List<Context> contextsToRun = calculateContextsToRun();
-        List<CalculatedContextValues> contextValuesList = calculateContextValues(contextsToRun, indenter,
-                warnings);
+        List<CalculatedContextValues> contextValuesList = calculateContextValues(contextsToRun, indenter, warnings);
         List<ContextValuesAndTables> contextValuesAndTablesList = runAllIntrospections(contextValuesList, warnings);
         List<GenerationEngine> generationEngines = createGenerationEngines(contextValuesAndTablesList, warnings);
         runGenerationEngines(generationEngines);
@@ -179,89 +171,49 @@ public class MyBatisGenerator {
         if (fullyQualifiedTableNames.isEmpty()) {
             contextsToRun = configuration.getContexts();
         } else {
-            contextsToRun = configuration.getContexts().stream()
-                    .filter(c -> contextIds.contains(c.getId()))
-                    .toList();
+            contextsToRun = configuration.getContexts().stream().filter(c -> contextIds.contains(c.getId())).toList();
         }
-
         return contextsToRun;
     }
 
-    private List<CalculatedContextValues> calculateContextValues(List<Context> contextsToRun, Indenter indenter,
-                                                                 List<String> warnings) {
-        return contextsToRun.stream()
-                .map(c -> createContextValues(c, indenter, warnings))
-                .toList();
+    private List<CalculatedContextValues> calculateContextValues(List<Context> contextsToRun, Indenter indenter, List<String> warnings) {
+        return contextsToRun.stream().map(c -> createContextValues(c, indenter, warnings)).toList();
     }
 
-    private CalculatedContextValues createContextValues(Context context, Indenter indenter,
-                                                        List<String> warnings) {
-        return new CalculatedContextValues.Builder()
-                .withContext(context)
-                .withWarnings(warnings)
-                .withIndenter(indenter)
-                .build();
+    private CalculatedContextValues createContextValues(Context context, Indenter indenter, List<String> warnings) {
+        return new CalculatedContextValues.Builder().withContext(context).withWarnings(warnings).withIndenter(indenter).build();
     }
 
-    private List<ContextValuesAndTables> runAllIntrospections(List<CalculatedContextValues> contextValuesList,
-                                                              List<String> warnings)
-            throws SQLException, InterruptedException {
-        int totalSteps = contextValuesList.stream()
-                .map(CalculatedContextValues::context)
-                .mapToInt(Context::getIntrospectionSteps)
-                .sum();
+    private List<ContextValuesAndTables> runAllIntrospections(List<CalculatedContextValues> contextValuesList, List<String> warnings) throws SQLException, InterruptedException {
+        int totalSteps = contextValuesList.stream().map(CalculatedContextValues::context).mapToInt(Context::getIntrospectionSteps).sum();
         progressCallback.introspectionStarted(totalSteps);
-
         List<ContextValuesAndTables> contextValuesAndTablesList = new ArrayList<>();
         for (CalculatedContextValues contextValues : contextValuesList) {
-            contextValuesAndTablesList.add(new ContextValuesAndTables(contextValues,
-                    runContextIntrospection(fullyQualifiedTableNames, contextValues, warnings)));
+            contextValuesAndTablesList.add(new ContextValuesAndTables(contextValues, runContextIntrospection(fullyQualifiedTableNames, contextValues, warnings)));
         }
-
         return contextValuesAndTablesList;
     }
 
-    private List<IntrospectedTable> runContextIntrospection(Set<String> fullyQualifiedTableNames,
-                                                            CalculatedContextValues contextValues,
-                                                            List<String> warnings)
-            throws SQLException, InterruptedException {
-        List<IntrospectedTable> answer = new IntrospectionEngine.Builder()
-                .withContextValues(contextValues)
-                .withFullyQualifiedTableNames(fullyQualifiedTableNames)
-                .withWarnings(warnings)
-                .withProgressCallback(progressCallback)
-                .build()
-                .introspectTables();
-
+    private List<IntrospectedTable> runContextIntrospection(Set<String> fullyQualifiedTableNames, CalculatedContextValues contextValues, List<String> warnings) throws SQLException, InterruptedException {
+        List<IntrospectedTable> answer = new IntrospectionEngine.Builder().withContextValues(contextValues).withFullyQualifiedTableNames(fullyQualifiedTableNames).withWarnings(warnings).withProgressCallback(progressCallback).build().introspectTables();
         answer.forEach(t -> contextValues.pluginAggregator().initialized(t));
-
         return answer;
     }
 
-    private List<GenerationEngine> createGenerationEngines(List<ContextValuesAndTables> contextValuesAndTablesListList,
-                                                           List<String> warnings) {
-        return contextValuesAndTablesListList.stream()
-                .map(c -> createGenerationEngine(c, warnings))
-                .toList();
+    private List<GenerationEngine> createGenerationEngines(List<ContextValuesAndTables> contextValuesAndTablesListList, List<String> warnings) {
+        return contextValuesAndTablesListList.stream().map(c -> createGenerationEngine(c, warnings)).toList();
     }
 
-    private GenerationEngine createGenerationEngine(ContextValuesAndTables contextValuesAndTables,
-                                                    List<String> warnings) {
-        return new GenerationEngine.Builder()
-                .withContextValues(contextValuesAndTables.contextValues())
-                .withProgressCallback(progressCallback)
-                .withWarnings(warnings)
-                .withIntrospectedTables(contextValuesAndTables.introspectedTables())
-                .build();
+    private GenerationEngine createGenerationEngine(ContextValuesAndTables contextValuesAndTables, List<String> warnings) {
+        return new GenerationEngine.Builder().withContextValues(contextValuesAndTables.contextValues()).withProgressCallback(progressCallback).withWarnings(warnings).withIntrospectedTables(contextValuesAndTables.introspectedTables()).build();
     }
 
     private void runGenerationEngines(List<GenerationEngine> generationEngines) throws InterruptedException {
         // calculate the number of steps
         int totalSteps = generationEngines.stream().mapToInt(GenerationEngine::getGenerationSteps).sum();
         progressCallback.generationStarted(totalSteps);
-
         // now run the generators
-        for (GenerationEngine generationEngine: generationEngines) {
+        for (GenerationEngine generationEngine : generationEngines) {
             var generationResults = generationEngine.generate();
             generationResultsList.add(generationResults);
         }
@@ -271,67 +223,51 @@ public class MyBatisGenerator {
         Set<String> projects = new HashSet<>();
         int totalSteps = generationResultsList.stream().mapToInt(GenerationResults::getNumberOfGeneratedFiles).sum();
         progressCallback.saveStarted(totalSteps);
-
         for (GenerationResults generationResults : generationResultsList) {
             for (GeneratedXmlFile gxf : generationResults.generatedXmlFiles()) {
                 projects.add(gxf.getTargetProject());
                 writeGeneratedXmlFile(gxf, generationResults.xmlFormatter(), warnings);
             }
-
             for (GeneratedJavaFile gjf : generationResults.generatedJavaFiles()) {
                 projects.add(gjf.getTargetProject());
-                writeGeneratedJavaFile(gjf, generationResults.javaFormatter(), generationResults.javaFileEncoding(),
-                        warnings);
+                writeGeneratedJavaFile(gjf, generationResults.javaFormatter(), generationResults.javaFileEncoding(), warnings);
             }
-
             for (GeneratedKotlinFile gkf : generationResults.generatedKotlinFiles()) {
                 projects.add(gkf.getTargetProject());
-                writeGeneratedKotlinFile(gkf, generationResults.kotlinFormatter(),
-                        generationResults.kotlinFileEncoding(), warnings);
+                writeGeneratedKotlinFile(gkf, generationResults.kotlinFormatter(), generationResults.kotlinFileEncoding(), warnings);
             }
-
             for (GenericGeneratedFile gf : generationResults.generatedGenericFiles()) {
                 projects.add(gf.getTargetProject());
                 writeGenericGeneratedFile(gf, warnings);
             }
         }
-
         for (String project : projects) {
             shellCallback.refreshProject(project);
         }
     }
 
-    private void writeGeneratedJavaFile(GeneratedJavaFile gf, JavaFormatter javaFormatter,
-                                        @Nullable String javaFileEncoding, List<String> warnings)
-            throws InterruptedException, IOException {
+    private void writeGeneratedJavaFile(GeneratedJavaFile gf, JavaFormatter javaFormatter, @Nullable String javaFileEncoding, List<String> warnings) throws InterruptedException, IOException {
         String source = javaFormatter.getFormattedContent(gf.getCompilationUnit());
-        writeFile(source, javaFileEncoding, gf, warnings, isJavaFileMergeEnabled,
-                (newContent, existingContent) -> javaFileMerger.getMergedSource(newContent, existingContent,
-                        javaFileEncoding));
+        writeFile(source, javaFileEncoding, gf, warnings, isJavaFileMergeEnabled, (newContent, existingContent) -> javaFileMerger.getMergedSource(newContent, existingContent, javaFileEncoding));
     }
 
-    private void writeGeneratedKotlinFile(GeneratedKotlinFile gf, KotlinFormatter kotlinFormatter,
-                                          @Nullable String kotlinFileEncoding, List<String> warnings)
-            throws InterruptedException, IOException {
+    private void writeGeneratedKotlinFile(GeneratedKotlinFile gf, KotlinFormatter kotlinFormatter, @Nullable String kotlinFileEncoding, List<String> warnings) throws InterruptedException, IOException {
         String source = kotlinFormatter.getFormattedContent(gf.getKotlinFile());
         writeFile(source, kotlinFileEncoding, gf, warnings, false, Merger.noMerge());
     }
 
-    private void writeGenericGeneratedFile(GenericGeneratedFile gf, List<String> warnings)
-            throws InterruptedException, IOException {
+    private void writeGenericGeneratedFile(GenericGeneratedFile gf, List<String> warnings) throws InterruptedException, IOException {
         String source = gf.getFormattedContent();
         writeFile(source, gf.getFileEncoding().orElse(null), gf, warnings, false, Merger.noMerge());
     }
 
-    private void writeGeneratedXmlFile(GeneratedXmlFile gf, XmlFormatter xmlFormatter, List<String> warnings)
-            throws InterruptedException, IOException {
+    private void writeGeneratedXmlFile(GeneratedXmlFile gf, XmlFormatter xmlFormatter, List<String> warnings) throws InterruptedException, IOException {
         String source = xmlFormatter.getFormattedContent(gf.getDocument());
-        writeFile(source, "UTF-8", gf, warnings, true, XmlFileMergerJaxp::getMergedSource); //$NON-NLS-1$
+        //$NON-NLS-1$
+        writeFile(source, "UTF-8", gf, warnings, true, XmlFileMergerJaxp::getMergedSource);
     }
 
-    private void writeFile(String content, @Nullable String encoding, GeneratedFile gf, List<String> warnings,
-                           boolean mergeEnabled, Merger merger)
-            throws InterruptedException, IOException {
+    private void writeFile(String content, @Nullable String encoding, GeneratedFile gf, List<String> warnings, boolean mergeEnabled, Merger merger) throws InterruptedException, IOException {
         try {
             File directory = shellCallback.getDirectory(gf.getTargetProject(), gf.getTargetPackage());
             Path targetFile = directory.toPath().resolve(gf.getFileName());
@@ -339,15 +275,17 @@ public class MyBatisGenerator {
                 if (mergeEnabled && gf.isMergeable()) {
                     content = merger.apply(content, targetFile.toFile());
                 } else if (isOverwriteEnabled) {
-                    warnings.add(getString("Warning.11", targetFile.toFile().getAbsolutePath())); //$NON-NLS-1$
+                    //$NON-NLS-1$
+                    warnings.add(getString("Warning.11", targetFile.toFile().getAbsolutePath()));
                 } else {
                     targetFile = getUniqueFileName(directory, gf.getFileName());
-                    warnings.add(getString("Warning.2", targetFile.toFile().getAbsolutePath())); //$NON-NLS-1$
+                    //$NON-NLS-1$
+                    warnings.add(getString("Warning.2", targetFile.toFile().getAbsolutePath()));
                 }
             }
-
             progressCallback.checkCancel();
-            progressCallback.startTask(getString("Progress.15", targetFile.toString())); //$NON-NLS-1$
+            //$NON-NLS-1$
+            progressCallback.startTask(getString("Progress.15", targetFile.toString()));
             writeFile(targetFile.toFile(), content, encoding);
         } catch (ShellException e) {
             warnings.add(e.getMessage());
@@ -371,8 +309,7 @@ public class MyBatisGenerator {
      */
     private void writeFile(File file, String content, @Nullable String fileEncoding) throws IOException {
         Charset cs = mapStringValueOrElseGet(fileEncoding, Charset::forName, Charset::defaultCharset);
-        try (OutputStream outputStream = Files.newOutputStream(file.toPath(), StandardOpenOption.CREATE,
-                StandardOpenOption.TRUNCATE_EXISTING)) {
+        try (OutputStream outputStream = Files.newOutputStream(file.toPath(), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING)) {
             try (OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream, cs)) {
                 try (BufferedWriter bufferedWriter = new BufferedWriter(outputStreamWriter)) {
                     bufferedWriter.write(content);
@@ -392,7 +329,6 @@ public class MyBatisGenerator {
      */
     private Path getUniqueFileName(File directory, String fileName) {
         Path answer = null;
-
         // try up to 1000 times to generate a unique file name
         StringBuilder sb = new StringBuilder();
         for (int i = 1; i < 1000; i++) {
@@ -400,18 +336,16 @@ public class MyBatisGenerator {
             sb.append(fileName);
             sb.append('.');
             sb.append(i);
-
             Path testFile = directory.toPath().resolve(sb.toString());
             if (Files.notExists(testFile)) {
                 answer = testFile;
                 break;
             }
         }
-
         if (answer == null) {
-            throw new InternalException(getString("RuntimeError.3", directory.getAbsolutePath())); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new InternalException(getString("RuntimeError.3", directory.getAbsolutePath()));
         }
-
         return answer;
     }
 
@@ -423,10 +357,7 @@ public class MyBatisGenerator {
      * @return the list of generated Java files
      */
     public List<GeneratedJavaFile> getGeneratedJavaFiles() {
-        return generationResultsList.stream()
-                .map(GenerationResults::generatedJavaFiles)
-                .flatMap(Collection::stream)
-                .toList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -437,10 +368,7 @@ public class MyBatisGenerator {
      * @return the list of generated Kotlin files
      */
     public List<GeneratedKotlinFile> getGeneratedKotlinFiles() {
-        return generationResultsList.stream()
-                .map(GenerationResults::generatedKotlinFiles)
-                .flatMap(Collection::stream)
-                .toList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -451,10 +379,7 @@ public class MyBatisGenerator {
      * @return the list of generated XML files
      */
     public List<GeneratedXmlFile> getGeneratedXmlFiles() {
-        return generationResultsList.stream()
-                .map(GenerationResults::generatedXmlFiles)
-                .flatMap(Collection::stream)
-                .toList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -468,47 +393,54 @@ public class MyBatisGenerator {
      * @return the list of generated generic files
      */
     public List<GenericGeneratedFile> getGeneratedGenericFiles() {
-        return generationResultsList.stream()
-                .map(GenerationResults::generatedGenericFiles)
-                .flatMap(Collection::stream)
-                .toList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private record ContextValuesAndTables(CalculatedContextValues contextValues,
-                                          List<IntrospectedTable> introspectedTables) { }
+    private record ContextValuesAndTables(CalculatedContextValues contextValues, List<IntrospectedTable> introspectedTables) {
+    }
 
     @FunctionalInterface
     private interface Merger {
+
         String apply(String newContent, File existingContent) throws MergeException;
 
         static Merger noMerge() {
-            return (newContent, existingContent) -> newContent;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class Builder {
-        private @Nullable Configuration configuration;
-        private @Nullable ShellCallback shellCallback;
-        private @Nullable ProgressCallback progressCallback;
+
+        @Nullable
+        private Configuration configuration;
+
+        @Nullable
+        private ShellCallback shellCallback;
+
+        @Nullable
+        private ProgressCallback progressCallback;
+
         private final Set<String> contextIds = new HashSet<>();
+
         private final Set<String> fullyQualifiedTableNames = new HashSet<>();
+
         private boolean isOverwriteEnabled = false;
+
         private boolean isJavaFileMergeEnabled = false;
-        private @Nullable Indenter indenter;
+
+        @Nullable
+        private Indenter indenter;
 
         public Builder withConfiguration(Configuration configuration) {
-            this.configuration = configuration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withShellCallback(ShellCallback shellCallback) {
-            this.shellCallback = shellCallback;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withProgressCallback(@Nullable ProgressCallback progressCallback) {
-            this.progressCallback = progressCallback;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -521,8 +453,7 @@ public class MyBatisGenerator {
          * @return this builder
          */
         public Builder withContextIds(Set<String> contextIds) {
-            this.contextIds.addAll(contextIds);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -537,8 +468,7 @@ public class MyBatisGenerator {
          * @return this builder
          */
         public Builder withFullyQualifiedTableNames(Set<String> fullyQualifiedTableNames) {
-            this.fullyQualifiedTableNames.addAll(fullyQualifiedTableNames);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -551,8 +481,7 @@ public class MyBatisGenerator {
          * @return this builder
          */
         public Builder withOverwriteEnabled(boolean overwriteEnabled) {
-            this.isOverwriteEnabled = overwriteEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -565,8 +494,7 @@ public class MyBatisGenerator {
          * @return this builder
          */
         public Builder withJavaFileMergeEnabled(boolean javaFileMergeEnabled) {
-            this.isJavaFileMergeEnabled = javaFileMergeEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -578,12 +506,11 @@ public class MyBatisGenerator {
          * @return this builder
          */
         public Builder withIndenter(Indenter indenter) {
-            this.indenter = indenter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MyBatisGenerator build() {
-            return new MyBatisGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -16,7 +16,6 @@
 package org.mybatis.generator.plugins;
 
 import java.util.List;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
@@ -33,40 +32,17 @@ import org.mybatis.generator.api.dom.java.TopLevelClass;
  *
  * <p>The plugin will create the additional Method <code>public MyDomainClass withValue(Object v)</code>
  *
- *
  * @author Stefan Lack
  */
 public class FluentBuilderMethodsPlugin extends PluginAdapter {
 
     @Override
     public boolean validate(List<String> warnings) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean modelSetterMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedColumn introspectedColumn,
-            IntrospectedTable introspectedTable,
-            ModelClassType modelClassType) {
-
-        Method fluentMethod = new Method("with" + method.getName().substring(3)); //$NON-NLS-1$
-        fluentMethod.setVisibility(JavaVisibility.PUBLIC);
-        fluentMethod.setReturnType(topLevelClass.getType());
-        method.getParameters().forEach(fluentMethod::addParameter);
-
-        commentGenerator.addGeneralMethodAnnotation(fluentMethod, introspectedTable, topLevelClass.getImportedTypes());
-
-        String s = "this." //$NON-NLS-1$
-                + method.getName()
-                + '('
-                + introspectedColumn.getJavaProperty()
-                + ");"; //$NON-NLS-1$
-        fluentMethod.addBodyLine(s); //$NON-NLS-1$
-        fluentMethod.addBodyLine("return this;"); //$NON-NLS-1$
-
-        topLevelClass.addMethod(fluentMethod);
-
-        return super.modelSetterMethodGenerated(method, topLevelClass, introspectedColumn,
-                introspectedTable, modelClassType);
+    public boolean modelSetterMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedColumn introspectedColumn, IntrospectedTable introspectedTable, ModelClassType modelClassType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

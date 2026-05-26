@@ -19,31 +19,51 @@ import static org.mybatis.generator.internal.util.StringUtility.composeFullyQual
 import static org.mybatis.generator.internal.util.StringUtility.mapStringValueOrElseGet;
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.StringUtility.stringValueOrElseGet;
-
 import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.config.Context;
 import org.mybatis.generator.config.DomainObjectRenamingRule;
 import org.mybatis.generator.internal.util.JavaBeansUtil;
 
 public class FullyQualifiedTable {
-    private final @Nullable String introspectedCatalog;
-    private final @Nullable String introspectedSchema;
+
+    @Nullable
+    private final String introspectedCatalog;
+
+    @Nullable
+    private final String introspectedSchema;
+
     private final String introspectedTableName;
-    private final @Nullable String runtimeCatalog;
-    private final @Nullable String runtimeSchema;
-    private final @Nullable String runtimeTableName;
-    private @Nullable String configuredDomainObjectName;
-    private @Nullable String domainObjectSubPackage;
-    private final @Nullable String alias;
+
+    @Nullable
+    private final String runtimeCatalog;
+
+    @Nullable
+    private final String runtimeSchema;
+
+    @Nullable
+    private final String runtimeTableName;
+
+    @Nullable
+    private String configuredDomainObjectName;
+
+    @Nullable
+    private String domainObjectSubPackage;
+
+    @Nullable
+    private final String alias;
+
     private final boolean ignoreQualifiersAtRuntime;
+
     private final String beginningDelimiter;
+
     private final String endingDelimiter;
-    private final @Nullable DomainObjectRenamingRule domainObjectRenamingRule;
+
+    @Nullable
+    private final DomainObjectRenamingRule domainObjectRenamingRule;
 
     public FullyQualifiedTable(Builder builder) {
         introspectedCatalog = builder.introspectedCatalog;
@@ -54,7 +74,6 @@ public class FullyQualifiedTable {
         runtimeSchema = builder.runtimeSchema;
         runtimeTableName = builder.runtimeTableName;
         domainObjectRenamingRule = builder.domainObjectRenamingRule;
-
         if (stringHasValue(builder.domainObjectName)) {
             int index = builder.domainObjectName.lastIndexOf('.');
             if (index == -1) {
@@ -64,94 +83,48 @@ public class FullyQualifiedTable {
                 domainObjectSubPackage = builder.domainObjectName.substring(0, index);
             }
         }
-
         if (builder.alias == null) {
             alias = null;
         } else {
             this.alias = builder.alias.trim();
         }
-
         if (builder.delimitIdentifiers && builder.context != null) {
-            beginningDelimiter =  builder.context.getBeginningDelimiter();
+            beginningDelimiter = builder.context.getBeginningDelimiter();
             endingDelimiter = builder.context.getEndingDelimiter();
         } else {
-            beginningDelimiter = ""; //$NON-NLS-1$
-            endingDelimiter = ""; //$NON-NLS-1$
-
+            //$NON-NLS-1$
+            beginningDelimiter = "";
+            //$NON-NLS-1$
+            endingDelimiter = "";
         }
     }
 
     public Optional<String> getIntrospectedCatalog() {
-        return Optional.ofNullable(introspectedCatalog);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getIntrospectedSchema() {
-        return Optional.ofNullable(introspectedSchema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getIntrospectedTableName() {
-        return introspectedTableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFullyQualifiedTableNameAtRuntime() {
-        StringBuilder localCatalog = new StringBuilder();
-        if (!ignoreQualifiersAtRuntime) {
-            if (stringHasValue(runtimeCatalog)) {
-                localCatalog.append(runtimeCatalog);
-            } else if (stringHasValue(introspectedCatalog)) {
-                localCatalog.append(introspectedCatalog);
-            }
-        }
-        if (!localCatalog.isEmpty()) {
-            addDelimiters(localCatalog);
-        }
-
-        StringBuilder localSchema = new StringBuilder();
-        if (!ignoreQualifiersAtRuntime) {
-            if (stringHasValue(runtimeSchema)) {
-                localSchema.append(runtimeSchema);
-            } else if (stringHasValue(introspectedSchema)) {
-                localSchema.append(introspectedSchema);
-            }
-        }
-        if (!localSchema.isEmpty()) {
-            addDelimiters(localSchema);
-        }
-
-        StringBuilder localTableName = new StringBuilder();
-        if (stringHasValue(runtimeTableName)) {
-            localTableName.append(runtimeTableName);
-        } else {
-            localTableName.append(introspectedTableName);
-        }
-        addDelimiters(localTableName);
-
-        return composeFullyQualifiedTableName(localCatalog.toString(), localSchema.toString(),
-                localTableName.toString(), '.');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAliasedFullyQualifiedTableNameAtRuntime() {
-        StringBuilder sb = new StringBuilder();
-
-        sb.append(getFullyQualifiedTableNameAtRuntime());
-
-        if (stringHasValue(alias)) {
-            sb.append(' ');
-            sb.append(alias);
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDomainObjectName() {
-        return stringValueOrElseGet(configuredDomainObjectName, this::calculateDomainObjectName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String calculateDomainObjectName() {
-        String finalDomainObjectName = mapStringValueOrElseGet(runtimeTableName,
-                s -> JavaBeansUtil.getCamelCaseString(s, true),
-                () -> JavaBeansUtil.getCamelCaseString(introspectedTableName, true));
-
+        String finalDomainObjectName = mapStringValueOrElseGet(runtimeTableName, s -> JavaBeansUtil.getCamelCaseString(s, true), () -> JavaBeansUtil.getCamelCaseString(introspectedTableName, true));
         if (domainObjectRenamingRule != null) {
             Pattern pattern = domainObjectRenamingRule.pattern();
             String replaceString = domainObjectRenamingRule.replaceString();
@@ -163,33 +136,21 @@ public class FullyQualifiedTable {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (!(obj instanceof FullyQualifiedTable other)) {
-            return false;
-        }
-
-        return Objects.equals(this.introspectedTableName, other.introspectedTableName)
-                && Objects.equals(this.introspectedCatalog, other.introspectedCatalog)
-                && Objects.equals(this.introspectedSchema, other.introspectedSchema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(introspectedTableName, introspectedCatalog, introspectedCatalog);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return composeFullyQualifiedTableName(
-                introspectedCatalog, introspectedSchema, introspectedTableName,
-                '.');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getAlias() {
-        return Optional.ofNullable(alias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,27 +166,7 @@ public class FullyQualifiedTable {
      * @return the subpackage for this table
      */
     public String getSubPackageForClientOrSqlMap(boolean isSubPackagesEnabled) {
-        StringBuilder sb = new StringBuilder();
-        if (!ignoreQualifiersAtRuntime && isSubPackagesEnabled) {
-            if (stringHasValue(runtimeCatalog)) {
-                sb.append('.');
-                sb.append(runtimeCatalog.toLowerCase());
-            } else if (stringHasValue(introspectedCatalog)) {
-                sb.append('.');
-                sb.append(introspectedCatalog.toLowerCase());
-            }
-
-            if (stringHasValue(runtimeSchema)) {
-                sb.append('.');
-                sb.append(runtimeSchema.toLowerCase());
-            } else if (stringHasValue(introspectedSchema)) {
-                sb.append('.');
-                sb.append(introspectedSchema.toLowerCase());
-            }
-        }
-
-        // TODO - strip characters that are not valid in package names
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,44 +182,57 @@ public class FullyQualifiedTable {
      * @return the subpackage for this table
      */
     public String getSubPackageForModel(boolean isSubPackagesEnabled) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getSubPackageForClientOrSqlMap(isSubPackagesEnabled));
-
-        if (stringHasValue(domainObjectSubPackage)) {
-            sb.append('.');
-            sb.append(domainObjectSubPackage);
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addDelimiters(StringBuilder sb) {
         if (stringHasValue(beginningDelimiter)) {
             sb.insert(0, beginningDelimiter);
         }
-
         if (stringHasValue(endingDelimiter)) {
             sb.append(endingDelimiter);
         }
     }
 
     public Optional<String> getDomainObjectSubPackage() {
-        return Optional.ofNullable(domainObjectSubPackage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable String introspectedCatalog;
-        private @Nullable String introspectedSchema;
-        private @Nullable String introspectedTableName;
-        private @Nullable String runtimeCatalog;
-        private @Nullable String runtimeSchema;
-        private @Nullable String runtimeTableName;
-        private @Nullable String domainObjectName;
-        private @Nullable String alias;
+
+        @Nullable
+        private String introspectedCatalog;
+
+        @Nullable
+        private String introspectedSchema;
+
+        @Nullable
+        private String introspectedTableName;
+
+        @Nullable
+        private String runtimeCatalog;
+
+        @Nullable
+        private String runtimeSchema;
+
+        @Nullable
+        private String runtimeTableName;
+
+        @Nullable
+        private String domainObjectName;
+
+        @Nullable
+        private String alias;
+
         private boolean ignoreQualifiersAtRuntime;
+
         private boolean delimitIdentifiers;
-        private @Nullable DomainObjectRenamingRule domainObjectRenamingRule;
-        private @Nullable Context context;
+
+        @Nullable
+        private DomainObjectRenamingRule domainObjectRenamingRule;
+
+        @Nullable
+        private Context context;
 
         /**
          * Sets the actual catalog of the table as returned from DatabaseMetaData.
@@ -290,8 +244,7 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withIntrospectedCatalog(@Nullable String introspectedCatalog) {
-            this.introspectedCatalog = introspectedCatalog;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -304,8 +257,7 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withIntrospectedSchema(@Nullable String introspectedSchema) {
-            this.introspectedSchema = introspectedSchema;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -315,8 +267,7 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withIntrospectedTableName(String introspectedTableName) {
-            this.introspectedTableName = introspectedTableName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -329,8 +280,7 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withRuntimeCatalog(@Nullable String runtimeCatalog) {
-            this.runtimeCatalog = runtimeCatalog;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -343,8 +293,7 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withRuntimeSchema(@Nullable String runtimeSchema) {
-            this.runtimeSchema = runtimeSchema;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -358,8 +307,7 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withRuntimeTableName(@Nullable String runtimeTableName) {
-            this.runtimeTableName = runtimeTableName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -371,8 +319,7 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withDomainObjectName(@Nullable String domainObjectName) {
-            this.domainObjectName = domainObjectName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -382,8 +329,7 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withAlias(@Nullable String alias) {
-            this.alias = alias;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -397,8 +343,7 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withIgnoreQualifiersAtRuntime(boolean ignoreQualifiersAtRuntime) {
-            this.ignoreQualifiersAtRuntime = ignoreQualifiersAtRuntime;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -410,8 +355,7 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withDelimitIdentifiers(boolean delimitIdentifiers) {
-            this.delimitIdentifiers = delimitIdentifiers;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -427,17 +371,15 @@ public class FullyQualifiedTable {
          * @return this builder
          */
         public Builder withDomainObjectRenamingRule(@Nullable DomainObjectRenamingRule domainObjectRenamingRule) {
-            this.domainObjectRenamingRule = domainObjectRenamingRule;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withContext(Context context) {
-            this.context = context;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public FullyQualifiedTable build() {
-            return new FullyQualifiedTable(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

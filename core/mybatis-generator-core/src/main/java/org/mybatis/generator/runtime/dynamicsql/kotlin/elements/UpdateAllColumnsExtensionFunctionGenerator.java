@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.FullyQualifiedKotlinType;
 import org.mybatis.generator.api.dom.kotlin.KotlinArg;
@@ -29,7 +28,9 @@ import org.mybatis.generator.runtime.KotlinFunctionAndImports;
 import org.mybatis.generator.runtime.dynamicsql.kotlin.KotlinDynamicSqlRuntime;
 
 public class UpdateAllColumnsExtensionFunctionGenerator extends AbstractKotlinMapperFunctionGenerator {
+
     private final FullyQualifiedKotlinType recordType;
+
     private final KotlinFragmentGenerator fragmentGenerator;
 
     private UpdateAllColumnsExtensionFunctionGenerator(Builder builder) {
@@ -40,58 +41,37 @@ public class UpdateAllColumnsExtensionFunctionGenerator extends AbstractKotlinMa
 
     @Override
     public Optional<KotlinFunctionAndImports> generateFunctionAndImports() {
-        if (!introspectedTable.generateKotlinV1Model()) {
-            return Optional.empty();
-        }
-
-        Set<String> imports = new HashSet<>();
-        imports.add("org.mybatis.dynamic.sql.util.kotlin.KotlinUpdateBuilder"); //$NON-NLS-1$
-
-        KotlinFunction function = KotlinFunction
-                .newOneLineFunction("KotlinUpdateBuilder.updateAllColumns") //$NON-NLS-1$
-                .withArgument(KotlinArg.newArg("row") //$NON-NLS-1$
-                        .withDataType(recordType.getShortNameWithTypeArguments())
-                        .build())
-                .withCodeLine("apply {") //$NON-NLS-1$
-                .withAnnotation(KotlinDynamicSqlRuntime.V1_DEPRECATED_ANNOTATION)
-                .build();
-
-        commentGenerator.addGeneralFunctionComment(function, introspectedTable, imports);
-
-        return KotlinFunctionAndImports.withFunction(function)
-                .withImports(imports)
-                .withImports(recordType.getImportList())
-                .withExtraFunctionParts(fragmentGenerator.getSetEqualLinesForUpdateStatement(
-                        introspectedTable.getAllColumns(), true))
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(KotlinFunction kotlinFunction, KotlinFile kotlinFile) {
-        return pluginAggregator.clientUpdateAllColumnsMethodGenerated(kotlinFunction, kotlinFile, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends BaseBuilder<Builder> {
-        private @Nullable FullyQualifiedKotlinType recordType;
-        private @Nullable KotlinFragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FullyQualifiedKotlinType recordType;
+
+        @Nullable
+        private KotlinFragmentGenerator fragmentGenerator;
 
         public Builder withRecordType(FullyQualifiedKotlinType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(KotlinFragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UpdateAllColumnsExtensionFunctionGenerator build() {
-            return new UpdateAllColumnsExtensionFunctionGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

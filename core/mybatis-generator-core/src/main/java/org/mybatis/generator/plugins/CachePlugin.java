@@ -16,7 +16,6 @@
 package org.mybatis.generator.plugins;
 
 import java.util.List;
-
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
 import org.mybatis.generator.api.dom.xml.Attribute;
@@ -47,14 +46,22 @@ import org.mybatis.generator.internal.util.StringUtility;
  * @author Jeff Butler
  */
 public class CachePlugin extends PluginAdapter {
+
     public enum CacheProperty {
-        EVICTION("cache_eviction", "eviction"), //$NON-NLS-1$ //$NON-NLS-2$
-        FLUSH_INTERVAL("cache_flushInterval", "flushInterval"), //$NON-NLS-1$ //$NON-NLS-2$
-        READ_ONLY("cache_readOnly", "readOnly"), //$NON-NLS-1$ //$NON-NLS-2$
-        SIZE("cache_size", "size"), //$NON-NLS-1$ //$NON-NLS-2$
-        TYPE("cache_type", "type"); //$NON-NLS-1$ //$NON-NLS-2$
+
+        //$NON-NLS-1$ //$NON-NLS-2$
+        EVICTION("cache_eviction", "eviction"),
+        //$NON-NLS-1$ //$NON-NLS-2$
+        FLUSH_INTERVAL("cache_flushInterval", "flushInterval"),
+        //$NON-NLS-1$ //$NON-NLS-2$
+        READ_ONLY("cache_readOnly", "readOnly"),
+        //$NON-NLS-1$ //$NON-NLS-2$
+        SIZE("cache_size", "size"),
+        //$NON-NLS-1$ //$NON-NLS-2$
+        TYPE("cache_type", "type");
 
         private final String propertyName;
+
         private final String attributeName;
 
         CacheProperty(String propertyName, String attributeName) {
@@ -63,11 +70,11 @@ public class CachePlugin extends PluginAdapter {
         }
 
         public String getPropertyName() {
-            return propertyName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getAttributeName() {
-            return attributeName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -77,31 +84,19 @@ public class CachePlugin extends PluginAdapter {
 
     @Override
     public boolean validate(List<String> warnings) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean sqlMapDocumentGenerated(Document document, IntrospectedTable introspectedTable) {
-
-        XmlElement element = new XmlElement("cache"); //$NON-NLS-1$
-        commentGenerator.addComment(element);
-
-        for (CacheProperty cacheProperty : CacheProperty.values()) {
-            addAttributeIfExists(element, introspectedTable, cacheProperty);
-        }
-
-        document.getRootElement().addElement(element);
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void addAttributeIfExists(XmlElement element, IntrospectedTable introspectedTable,
-            CacheProperty cacheProperty) {
+    private void addAttributeIfExists(XmlElement element, IntrospectedTable introspectedTable, CacheProperty cacheProperty) {
         String property = introspectedTable.getTableConfigurationProperty(cacheProperty.getPropertyName());
         if (property == null) {
             property = properties.getProperty(cacheProperty.getPropertyName());
         }
-
         if (StringUtility.stringHasValue(property)) {
             element.addAttribute(new Attribute(cacheProperty.getAttributeName(), property));
         }

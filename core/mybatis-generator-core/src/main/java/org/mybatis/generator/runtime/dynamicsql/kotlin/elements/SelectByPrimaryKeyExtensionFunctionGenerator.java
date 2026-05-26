@@ -19,14 +19,15 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
 import org.mybatis.generator.api.dom.kotlin.KotlinFunction;
 import org.mybatis.generator.runtime.KotlinFunctionAndImports;
 
 public class SelectByPrimaryKeyExtensionFunctionGenerator extends AbstractKotlinMapperFunctionGenerator {
+
     private final String mapperName;
+
     private final KotlinFragmentGenerator fragmentGenerator;
 
     private SelectByPrimaryKeyExtensionFunctionGenerator(Builder builder) {
@@ -37,50 +38,37 @@ public class SelectByPrimaryKeyExtensionFunctionGenerator extends AbstractKotlin
 
     @Override
     public Optional<KotlinFunctionAndImports> generateFunctionAndImports() {
-        if (!introspectedTable.getRules().generateSelectByPrimaryKeyForDSQL()) {
-            return Optional.empty();
-        }
-
-        Set<String> imports = new HashSet<>();
-
-        KotlinFunction function = KotlinFunction.newOneLineFunction(mapperName + ".selectByPrimaryKey") //$NON-NLS-1$
-                .withCodeLine("selectOne {") //$NON-NLS-1$
-                .build();
-
-        commentGenerator.addGeneralFunctionComment(function, introspectedTable, imports);
-
-        return KotlinFunctionAndImports.withFunction(function)
-                .withExtraFunctionParts(fragmentGenerator.getPrimaryKeyWhereClauseAndParameters(false))
-                .withImports(imports)
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(KotlinFunction kotlinFunction, KotlinFile kotlinFile) {
-        return pluginAggregator.clientSelectByPrimaryKeyMethodGenerated(kotlinFunction, kotlinFile, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends BaseBuilder<Builder> {
-        private @Nullable String mapperName;
-        private @Nullable KotlinFragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private String mapperName;
+
+        @Nullable
+        private KotlinFragmentGenerator fragmentGenerator;
 
         public Builder withMapperName(String mapperName) {
-            this.mapperName = mapperName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(KotlinFragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SelectByPrimaryKeyExtensionFunctionGenerator build() {
-            return new SelectByPrimaryKeyExtensionFunctionGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.javamapper.elements.annotated;
 
 import static org.mybatis.generator.internal.util.StringUtility.escapeStringForJava;
-
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.runtime.JavaMethodParts;
 import org.mybatis.generator.runtime.mybatis3.javamapper.elements.DeleteByPrimaryKeyMethodGenerator;
@@ -29,29 +28,19 @@ public class AnnotatedDeleteByPrimaryKeyMethodGenerator extends DeleteByPrimaryK
 
     @Override
     protected JavaMethodParts extraMethodParts() {
-        String deleteStatement = indenter.javaIndent(1)
-                + "\"delete from " //$NON-NLS-1$
-                + escapeStringForJava(introspectedTable.getFullyQualifiedTableNameAtRuntime())
-                + "\","; //$NON-NLS-1$
-
-        return new JavaMethodParts.Builder()
-                .withAnnotation("@Delete({") //$NON-NLS-1$
-                .withAnnotation(deleteStatement)
-                .withAnnotations(buildByPrimaryKeyWhereClause())
-                .withAnnotation("})") //$NON-NLS-1$
-                .withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.Delete")) //$NON-NLS-1$
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class AnnotatedBuilder extends DeleteByPrimaryKeyMethodGenerator.Builder {
+
         @Override
         protected AnnotatedBuilder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AnnotatedDeleteByPrimaryKeyMethodGenerator build() {
-            return new AnnotatedDeleteByPrimaryKeyMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -18,7 +18,9 @@ package org.mybatis.generator.api;
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 
 public class GeneratedJavaFile extends GeneratedFile {
+
     private final CompilationUnit compilationUnit;
+
     private final boolean isMergeable;
 
     public GeneratedJavaFile(CompilationUnit compilationUnit, String targetProject) {
@@ -33,12 +35,12 @@ public class GeneratedJavaFile extends GeneratedFile {
 
     @Override
     public String getFileName() {
-        return compilationUnit.getType().getShortNameWithoutTypeArguments() + ".java"; //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTargetPackage() {
-        return compilationUnit.getType().getPackageName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +50,7 @@ public class GeneratedJavaFile extends GeneratedFile {
      * @return the CompilationUnit associated with this file.
      */
     public CompilationUnit getCompilationUnit() {
-        return compilationUnit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,6 +60,6 @@ public class GeneratedJavaFile extends GeneratedFile {
      */
     @Override
     public boolean isMergeable() {
-        return isMergeable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

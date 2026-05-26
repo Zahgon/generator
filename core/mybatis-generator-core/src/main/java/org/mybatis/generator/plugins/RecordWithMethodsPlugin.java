@@ -17,7 +17,6 @@ package org.mybatis.generator.plugins;
 
 import java.util.List;
 import java.util.stream.Collectors;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
@@ -30,25 +29,19 @@ import org.mybatis.generator.internal.util.JavaBeansUtil;
 public class RecordWithMethodsPlugin extends BaseRecordPlugin {
 
     public RecordWithMethodsPlugin() {
-        super("skipRecordWithMethodsPlugin"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        super("skipRecordWithMethodsPlugin");
     }
 
     @Override
     protected void execute(TopLevelRecord topLevelRecord, IntrospectedTable introspectedTable) {
-        List<IntrospectedColumn> allColumns = introspectedTable.getAllColumns();
-        for (IntrospectedColumn column : allColumns) {
-            Method withMethod = generateWithMethod(introspectedTable, column, allColumns);
-            commentGenerator.addGeneralMethodAnnotation(withMethod, introspectedTable,
-                    topLevelRecord.getImportedTypes());
-            topLevelRecord.addMethod(withMethod);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Method generateWithMethod(IntrospectedTable table, IntrospectedColumn currentColumn,
-                                      List<IntrospectedColumn> columns) {
+    private Method generateWithMethod(IntrospectedTable table, IntrospectedColumn currentColumn, List<IntrospectedColumn> columns) {
         FullyQualifiedJavaType returnType = new FullyQualifiedJavaType(table.getBaseRecordType());
-        String methodName = "with" //$NON-NLS-1$
-                + JavaBeansUtil.uppercaseFirstLetterIfNecessary(currentColumn.getJavaProperty());
+        String methodName = //$NON-NLS-1$
+        "with" + JavaBeansUtil.uppercaseFirstLetterIfNecessary(currentColumn.getJavaProperty());
         Method method = new Method(methodName);
         method.setReturnType(returnType);
         method.setVisibility(JavaVisibility.PUBLIC);
@@ -58,10 +51,9 @@ public class RecordWithMethodsPlugin extends BaseRecordPlugin {
     }
 
     private String calculateReturnNewLine(List<IntrospectedColumn> columns, FullyQualifiedJavaType returnType) {
-        String prefix = "return new " + returnType.getShortName() + "("; //$NON-NLS-1$ //$NON-NLS-2$
-        return columns.stream()
-                .map(IntrospectedColumn::getJavaProperty)
-                .collect(Collectors.joining(", ", prefix, ");")); //$NON-NLS-1$ //$NON-NLS-2$
-
+        //$NON-NLS-1$ //$NON-NLS-2$
+        String prefix = "return new " + returnType.getShortName() + "(";
+        return columns.stream().map(IntrospectedColumn::getJavaProperty).collect(//$NON-NLS-1$ //$NON-NLS-2$
+        Collectors.joining(", ", prefix, ");"));
     }
 }

@@ -19,6 +19,6 @@ public record TextElement(String content) implements VisitableElement {
 
     @Override
     public <R> R accept(ElementVisitor<R> visitor) {
-        return visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

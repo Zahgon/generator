@@ -16,7 +16,6 @@
 package org.mybatis.generator.plugins;
 
 import java.util.List;
-
 import org.mybatis.generator.api.GeneratedXmlFile;
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
@@ -33,13 +32,11 @@ public class UnmergeableXmlMappersPlugin extends PluginAdapter {
 
     @Override
     public boolean validate(List<String> warnings) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean sqlMapGenerated(GeneratedXmlFile sqlMap,
-            IntrospectedTable introspectedTable) {
-        sqlMap.setMergeable(false);
-        return true;
+    public boolean sqlMapGenerated(GeneratedXmlFile sqlMap, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@ package org.mybatis.generator.runtime.mybatis3.javamapper.elements;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
-
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.api.dom.java.JavaVisibility;
@@ -34,41 +33,23 @@ public class CountByExampleMethodGenerator extends AbstractJavaMapperMethodGener
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!introspectedTable.getRules().generateCountByExample()) {
-            return Optional.empty();
-        }
-
-        FullyQualifiedJavaType fqjt = new FullyQualifiedJavaType(introspectedTable.getExampleType());
-
-        Set<FullyQualifiedJavaType> importedTypes = new TreeSet<>();
-        importedTypes.add(fqjt);
-
-        Method method = new Method(introspectedTable.getCountByExampleStatementId());
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setAbstract(true);
-        method.setReturnType(new FullyQualifiedJavaType("long")); //$NON-NLS-1$
-        method.addParameter(new Parameter(fqjt, "example")); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, importedTypes);
-
-        return JavaMethodAndImports.withMethod(method)
-                .withImports(importedTypes)
-                .withExtraMethodParts(extraMethodParts())
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientCountByExampleMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public CountByExampleMethodGenerator build() {
-            return new CountByExampleMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

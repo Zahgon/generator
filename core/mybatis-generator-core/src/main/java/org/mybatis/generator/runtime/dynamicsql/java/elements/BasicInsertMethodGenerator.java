@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -31,6 +30,7 @@ import org.mybatis.generator.runtime.JavaMethodAndImports;
 import org.mybatis.generator.runtime.common.GeneratedKeyAnnotationUtility;
 
 public class BasicInsertMethodGenerator extends AbstractJavaInterfaceMethodGenerator {
+
     private final FullyQualifiedJavaType recordType;
 
     private BasicInsertMethodGenerator(Builder builder) {
@@ -40,64 +40,58 @@ public class BasicInsertMethodGenerator extends AbstractJavaInterfaceMethodGener
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        return introspectedTable.getGeneratedKey().map(this::generateMethodWithGeneratedKeys);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private JavaMethodAndImports generateMethodWithGeneratedKeys(GeneratedKey gk) {
         Set<FullyQualifiedJavaType> imports = new HashSet<>();
-
-        FullyQualifiedJavaType adapter =
-                new FullyQualifiedJavaType("org.mybatis.dynamic.sql.util.SqlProviderAdapter"); //$NON-NLS-1$
-        FullyQualifiedJavaType annotation =
-                new FullyQualifiedJavaType("org.apache.ibatis.annotations.InsertProvider"); //$NON-NLS-1$
-
-        imports.add(new FullyQualifiedJavaType(
-                "org.mybatis.dynamic.sql.insert.render.InsertStatementProvider")); //$NON-NLS-1$
+        FullyQualifiedJavaType adapter = //$NON-NLS-1$
+        new FullyQualifiedJavaType("org.mybatis.dynamic.sql.util.SqlProviderAdapter");
+        FullyQualifiedJavaType annotation = //$NON-NLS-1$
+        new FullyQualifiedJavaType("org.apache.ibatis.annotations.InsertProvider");
+        imports.add(new FullyQualifiedJavaType(//$NON-NLS-1$
+        "org.mybatis.dynamic.sql.insert.render.InsertStatementProvider"));
         imports.add(adapter);
         imports.add(annotation);
-
-        FullyQualifiedJavaType parameterType =
-                new FullyQualifiedJavaType(
-                        "org.mybatis.dynamic.sql.insert.render.InsertStatementProvider"); //$NON-NLS-1$
+        FullyQualifiedJavaType parameterType = new FullyQualifiedJavaType(//$NON-NLS-1$
+        "org.mybatis.dynamic.sql.insert.render.InsertStatementProvider");
         imports.add(recordType);
         parameterType.addTypeArgument(recordType);
-
-        Method method = new Method("insert"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        Method method = new Method("insert");
         method.setAbstract(true);
         method.setReturnType(FullyQualifiedJavaType.getIntInstance());
-        method.addParameter(new Parameter(parameterType, "insertStatement")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(parameterType, "insertStatement"));
         commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, imports);
-        method.addAnnotation("@InsertProvider(type=SqlProviderAdapter.class, method=\"insert\")"); //$NON-NLS-1$
-
-        JavaMethodAndImports.Builder builder = JavaMethodAndImports.withMethod(method)
-                .withImports(imports);
-
-        GeneratedKeyAnnotationUtility.getJavaSingleRowGeneratedKeyAnnotation(introspectedTable, gk)
-                .ifPresent(builder::withExtraMethodParts);
-
+        //$NON-NLS-1$
+        method.addAnnotation("@InsertProvider(type=SqlProviderAdapter.class, method=\"insert\")");
+        JavaMethodAndImports.Builder builder = JavaMethodAndImports.withMethod(method).withImports(imports);
+        GeneratedKeyAnnotationUtility.getJavaSingleRowGeneratedKeyAnnotation(introspectedTable, gk).ifPresent(builder::withExtraMethodParts);
         return builder.build();
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientBasicInsertMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FullyQualifiedJavaType recordType;
+
+        @Nullable
+        private FullyQualifiedJavaType recordType;
 
         public Builder withRecordType(FullyQualifiedJavaType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public BasicInsertMethodGenerator build() {
-            return new BasicInsertMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

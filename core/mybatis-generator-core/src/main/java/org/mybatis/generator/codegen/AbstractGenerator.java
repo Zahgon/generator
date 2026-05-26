@@ -17,7 +17,6 @@ package org.mybatis.generator.codegen;
 
 import java.util.List;
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.CommentGenerator;
 import org.mybatis.generator.api.Indenter;
@@ -27,12 +26,19 @@ import org.mybatis.generator.config.Context;
 import org.mybatis.generator.internal.PluginAggregator;
 
 public abstract class AbstractGenerator {
+
     protected final Context context;
+
     protected final IntrospectedTable introspectedTable;
+
     protected final List<String> warnings;
+
     protected final ProgressCallback progressCallback;
+
     protected final CommentGenerator commentGenerator;
+
     protected final PluginAggregator pluginAggregator;
+
     protected final Indenter indenter;
 
     protected AbstractGenerator(AbstractGeneratorBuilder<?> builder) {
@@ -46,57 +52,58 @@ public abstract class AbstractGenerator {
     }
 
     protected <T extends AbstractGeneratorBuilder<T>> T initializeSubBuilder(T builder) {
-        return builder.withContext(context)
-                .withIntrospectedTable(introspectedTable)
-                .withWarnings(warnings)
-                .withProgressCallback(progressCallback)
-                .withCommentGenerator(commentGenerator)
-                .withPluginAggregator(pluginAggregator)
-                .withIndenter(indenter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract static class AbstractGeneratorBuilder<T extends AbstractGeneratorBuilder<T>> {
-        private @Nullable Context context;
-        private @Nullable IntrospectedTable introspectedTable;
-        private @Nullable List<String> warnings;
-        private @Nullable ProgressCallback progressCallback;
-        private @Nullable CommentGenerator commentGenerator;
-        private @Nullable PluginAggregator pluginAggregator;
-        private @Nullable Indenter indenter;
+
+        @Nullable
+        private Context context;
+
+        @Nullable
+        private IntrospectedTable introspectedTable;
+
+        @Nullable
+        private List<String> warnings;
+
+        @Nullable
+        private ProgressCallback progressCallback;
+
+        @Nullable
+        private CommentGenerator commentGenerator;
+
+        @Nullable
+        private PluginAggregator pluginAggregator;
+
+        @Nullable
+        private Indenter indenter;
 
         public T withContext(Context context) {
-            this.context = context;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withIntrospectedTable(IntrospectedTable introspectedTable) {
-            this.introspectedTable = introspectedTable;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withWarnings(List<String> warnings) {
-            this.warnings = warnings;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withProgressCallback(ProgressCallback progressCallback) {
-            this.progressCallback = progressCallback;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withCommentGenerator(CommentGenerator commentGenerator) {
-            this.commentGenerator = commentGenerator;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withPluginAggregator(PluginAggregator pluginAggregator) {
-            this.pluginAggregator = pluginAggregator;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withIndenter(Indenter indenter) {
-            this.indenter = indenter;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract T getThis();

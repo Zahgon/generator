@@ -17,18 +17,22 @@ package org.mybatis.generator.config;
 
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 
 public class JDBCConnectionConfiguration extends PropertyHolder {
+
     private final String driverClass;
+
     private final String connectionURL;
-    private final @Nullable String userId;
-    private final @Nullable String password;
+
+    @Nullable
+    private final String userId;
+
+    @Nullable
+    private final String password;
 
     protected JDBCConnectionConfiguration(Builder builder) {
         super(builder);
@@ -39,64 +43,62 @@ public class JDBCConnectionConfiguration extends PropertyHolder {
     }
 
     public String getConnectionURL() {
-        return connectionURL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getPassword() {
-        return Optional.ofNullable(password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getUserId() {
-        return Optional.ofNullable(userId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDriverClass() {
-        return driverClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void validate(List<String> errors) {
-        if (!stringHasValue(driverClass)) {
-            errors.add(getString("ValidationError.4")); //$NON-NLS-1$
-        }
-
-        if (!stringHasValue(connectionURL)) {
-            errors.add(getString("ValidationError.5")); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractBuilder<Builder> {
-        private @Nullable String driverClass;
-        private @Nullable String connectionURL;
-        private @Nullable String userId;
-        private @Nullable String password;
+
+        @Nullable
+        private String driverClass;
+
+        @Nullable
+        private String connectionURL;
+
+        @Nullable
+        private String userId;
+
+        @Nullable
+        private String password;
 
         public Builder withDriverClass(@Nullable String driverClass) {
-            this.driverClass = driverClass;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withConnectionURL(@Nullable String connectionURL) {
-            this.connectionURL = connectionURL;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withUserId(@Nullable String userId) {
-            this.userId = userId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withPassword(@Nullable String password) {
-            this.password = password;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public JDBCConnectionConfiguration build() {
-            return new JDBCConnectionConfiguration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

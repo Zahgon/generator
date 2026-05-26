@@ -22,21 +22,18 @@ public class JavaTypeResolverConfiguration extends TypedPropertyHolder {
     }
 
     public String getImplementationType() {
-        if (configurationType == null || "DEFAULT".equals(configurationType)) { //$NON-NLS-1$
-            return Defaults.DEFAULT_JAVA_TYPE_RESOLVER;
-        } else {
-            return configurationType;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends TypedBuilder<Builder> {
+
         public JavaTypeResolverConfiguration build() {
-            return new JavaTypeResolverConfiguration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

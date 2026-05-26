@@ -18,7 +18,6 @@ package org.mybatis.generator.runtime.mybatis3.javamapper.elements;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
-
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.api.dom.java.JavaVisibility;
@@ -36,46 +35,29 @@ public class DeleteByPrimaryKeyMethodGenerator extends AbstractJavaMapperMethodG
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!introspectedTable.getRules().generateDeleteByPrimaryKey()) {
-            return Optional.empty();
-        }
-
-        Method method = new Method(introspectedTable.getDeleteByPrimaryKeyStatementId());
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setAbstract(true);
-        method.setReturnType(FullyQualifiedJavaType.getIntInstance());
-
-        Set<FullyQualifiedJavaType> importedTypes = new TreeSet<>();
-        addPrimaryKeyMethodParameters(isSimple, method, importedTypes);
-
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, importedTypes);
-
-        return JavaMethodAndImports.withMethod(method)
-                .withImports(importedTypes)
-                .withExtraMethodParts(extraMethodParts())
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientDeleteByPrimaryKeyMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         private boolean isSimple;
 
         public Builder isSimple(boolean isSimple) {
-            this.isSimple = isSimple;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public DeleteByPrimaryKeyMethodGenerator build() {
-            return new DeleteByPrimaryKeyMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

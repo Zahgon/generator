@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.FullyQualifiedKotlinType;
 import org.mybatis.generator.api.dom.kotlin.KotlinArg;
@@ -30,6 +29,7 @@ import org.mybatis.generator.runtime.KotlinFunctionAndImports;
 import org.mybatis.generator.runtime.common.GeneratedKeyAnnotationUtility;
 
 public class BasicMultipleInsertFunctionGenerator extends AbstractKotlinMapperFunctionGenerator {
+
     private final FullyQualifiedKotlinType recordType;
 
     private BasicMultipleInsertFunctionGenerator(Builder builder) {
@@ -39,67 +39,56 @@ public class BasicMultipleInsertFunctionGenerator extends AbstractKotlinMapperFu
 
     @Override
     public Optional<KotlinFunctionAndImports> generateFunctionAndImports() {
-        if (!introspectedTable.getRules().generateMultipleRowInsertForDSQL()) {
-            return Optional.empty();
-        }
-
-        return introspectedTable.getGeneratedKey().map(this::generateMethodWithGeneratedKeys);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private KotlinFunctionAndImports generateMethodWithGeneratedKeys(GeneratedKey gk) {
         Set<String> imports = new HashSet<>();
-        imports.add("org.mybatis.dynamic.sql.util.SqlProviderAdapter"); //$NON-NLS-1$
-        imports.add("org.apache.ibatis.annotations.InsertProvider"); //$NON-NLS-1$
-        imports.add("org.apache.ibatis.annotations.Param"); //$NON-NLS-1$
-
-        KotlinFunction function = KotlinFunction.newOneLineFunction("insertMultiple") //$NON-NLS-1$
-                .withExplicitReturnType("Int") //$NON-NLS-1$
-                .withArgument(KotlinArg.newArg("insertStatement") //$NON-NLS-1$
-                        .withAnnotation("@Param(\"insertStatement\")") //$NON-NLS-1$
-                        .withDataType("String") //$NON-NLS-1$
-                        .build())
-                .withArgument(KotlinArg.newArg("records") //$NON-NLS-1$
-                        .withAnnotation("@Param(\"records\")") //$NON-NLS-1$
-                        .withDataType("List<" //$NON-NLS-1$
-                                + recordType.getShortNameWithTypeArguments()
-                                + ">") //$NON-NLS-1$
-                        .build())
-                .withAnnotation("@InsertProvider(type = SqlProviderAdapter::class," //$NON-NLS-1$
-                        + " method = \"insertMultipleWithGeneratedKeys\")") //$NON-NLS-1$
-                .build();
-
+        //$NON-NLS-1$
+        imports.add("org.mybatis.dynamic.sql.util.SqlProviderAdapter");
+        //$NON-NLS-1$
+        imports.add("org.apache.ibatis.annotations.InsertProvider");
+        //$NON-NLS-1$
+        imports.add("org.apache.ibatis.annotations.Param");
+        KotlinFunction function = //$NON-NLS-1$
+        KotlinFunction.newOneLineFunction("insertMultiple").withExplicitReturnType(//$NON-NLS-1$
+        "Int").withArgument(//$NON-NLS-1$
+        KotlinArg.newArg("insertStatement").withAnnotation(//$NON-NLS-1$
+        "@Param(\"insertStatement\")").withDataType(//$NON-NLS-1$
+        "String").build()).withArgument(//$NON-NLS-1$
+        KotlinArg.newArg("records").withAnnotation(//$NON-NLS-1$
+        "@Param(\"records\")").withDataType(//$NON-NLS-1$
+        "List<" + recordType.getShortNameWithTypeArguments() + //$NON-NLS-1$
+        ">").build()).withAnnotation(//$NON-NLS-1$
+        "@InsertProvider(type = SqlProviderAdapter::class," + //$NON-NLS-1$
+        " method = \"insertMultipleWithGeneratedKeys\")").build();
         commentGenerator.addGeneralFunctionComment(function, introspectedTable, imports);
-
-        KotlinFunctionAndImports.Builder builder = KotlinFunctionAndImports.withFunction(function)
-                .withImports(imports)
-                .withImports(recordType.getImportList());
-
-        GeneratedKeyAnnotationUtility.getKotlinMultiRowGeneratedKeyAnnotation(introspectedTable, gk)
-                .ifPresent(builder::withExtraFunctionParts);
-
+        KotlinFunctionAndImports.Builder builder = KotlinFunctionAndImports.withFunction(function).withImports(imports).withImports(recordType.getImportList());
+        GeneratedKeyAnnotationUtility.getKotlinMultiRowGeneratedKeyAnnotation(introspectedTable, gk).ifPresent(builder::withExtraFunctionParts);
         return builder.build();
     }
 
     @Override
     public boolean callPlugins(KotlinFunction kotlinFunction, KotlinFile kotlinFile) {
-        return pluginAggregator.clientBasicInsertMultipleMethodGenerated(kotlinFunction, kotlinFile, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends BaseBuilder<Builder> {
-        private @Nullable FullyQualifiedKotlinType recordType;
+
+        @Nullable
+        private FullyQualifiedKotlinType recordType;
 
         public Builder withRecordType(FullyQualifiedKotlinType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public BasicMultipleInsertFunctionGenerator build() {
-            return new BasicMultipleInsertFunctionGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

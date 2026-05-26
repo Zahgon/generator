@@ -18,13 +18,13 @@ package org.mybatis.generator.runtime.mybatis3.javamapper.elements;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
-
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.api.dom.java.Method;
 import org.mybatis.generator.runtime.JavaMethodAndImports;
 
 public class UpdateByPrimaryKeyWithoutBLOBsMethodGenerator extends AbstractJavaMapperMethodGenerator {
+
     protected final boolean isSimple;
 
     protected UpdateByPrimaryKeyWithoutBLOBsMethodGenerator(Builder builder) {
@@ -34,53 +34,33 @@ public class UpdateByPrimaryKeyWithoutBLOBsMethodGenerator extends AbstractJavaM
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!shouldGenerate()) {
-            return Optional.empty();
-        }
-
-        Set<FullyQualifiedJavaType> importedTypes = new TreeSet<>();
-        FullyQualifiedJavaType parameterType = new FullyQualifiedJavaType(introspectedTable.getBaseRecordType());
-        String statementId = introspectedTable.getUpdateByPrimaryKeyStatementId();
-        importedTypes.add(parameterType);
-
-        Method method = buildBasicUpdateByPrimaryKeyMethod(statementId, parameterType);
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, importedTypes);
-
-        return JavaMethodAndImports.withMethod(method)
-                .withImports(importedTypes)
-                .withExtraMethodParts(extraMethodParts())
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator
-                .clientUpdateByPrimaryKeyWithoutBLOBsMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean shouldGenerate() {
-        if (isSimple) {
-            return introspectedTable.getRules().generateUpdateByPrimaryKeySelective();
-        } else {
-            return introspectedTable.getRules().generateUpdateByPrimaryKeyWithoutBLOBs();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         private boolean isSimple;
 
         public Builder isSimple(boolean isSimple) {
-            this.isSimple = isSimple;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UpdateByPrimaryKeyWithoutBLOBsMethodGenerator build() {
-            return new UpdateByPrimaryKeyWithoutBLOBsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

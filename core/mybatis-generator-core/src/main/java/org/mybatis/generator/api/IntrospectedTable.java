@@ -22,7 +22,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Stream;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.internal.rules.ConditionalModelRules;
 import org.mybatis.generator.internal.rules.FlatModelRules;
@@ -37,31 +36,33 @@ import org.mybatis.generator.internal.rules.Rules;
  * @author Jeff Butler
  */
 public class IntrospectedTable extends CodeGenerationAttributes {
+
     protected final List<IntrospectedColumn> primaryKeyColumns = new ArrayList<>();
+
     protected final List<IntrospectedColumn> baseColumns = new ArrayList<>();
+
     protected final List<IntrospectedColumn> blobColumns = new ArrayList<>();
 
     /**
      * Table remarks retrieved from database metadata.
      */
-    protected @Nullable String remarks;
+    @Nullable
+    protected String remarks;
 
     /**
      * Table type retrieved from database metadata.
      *
      * <p>Non-null in practice
      */
-    protected @Nullable String tableType;
+    @Nullable
+    protected String tableType;
 
     protected IntrospectedTable(Builder builder) {
         super(builder);
     }
 
     public Optional<IntrospectedColumn> getColumn(String columnName) {
-        return Stream.of(primaryKeyColumns.stream(), baseColumns.stream(), blobColumns.stream())
-                .flatMap(Function.identity())
-                .filter(ic -> columnMatches(ic, columnName))
-                .findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean columnMatches(IntrospectedColumn introspectedColumn, String columnName) {
@@ -79,9 +80,7 @@ public class IntrospectedTable extends CodeGenerationAttributes {
      * @return true if the table contains DATE columns
      */
     public boolean hasJDBCDateColumns() {
-        return Stream.of(primaryKeyColumns.stream(), baseColumns.stream())
-                .flatMap(Function.identity())
-                .anyMatch(IntrospectedColumn::isJDBCDateColumn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,9 +90,7 @@ public class IntrospectedTable extends CodeGenerationAttributes {
      * @return true if the table contains TIME columns
      */
     public boolean hasJDBCTimeColumns() {
-        return Stream.of(primaryKeyColumns.stream(), baseColumns.stream())
-                .flatMap(Function.identity())
-                .anyMatch(IntrospectedColumn::isJDBCTimeColumn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,15 +101,15 @@ public class IntrospectedTable extends CodeGenerationAttributes {
      * @return a List of ColumnDefinition objects for columns in the primary key
      */
     public List<IntrospectedColumn> getPrimaryKeyColumns() {
-        return primaryKeyColumns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasPrimaryKeyColumns() {
-        return !primaryKeyColumns.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<IntrospectedColumn> getBaseColumns() {
-        return baseColumns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,9 +119,7 @@ public class IntrospectedTable extends CodeGenerationAttributes {
      * @return a List of ColumnDefinition objects for all columns in the table
      */
     public List<IntrospectedColumn> getAllColumns() {
-        return Stream.of(primaryKeyColumns.stream(), baseColumns.stream(), blobColumns.stream())
-                .flatMap(Function.identity())
-                .toList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,116 +128,75 @@ public class IntrospectedTable extends CodeGenerationAttributes {
      * @return a List of ColumnDefinition objects for columns in the table that are non BLOBs
      */
     public List<IntrospectedColumn> getNonBLOBColumns() {
-        return Stream.of(primaryKeyColumns.stream(), baseColumns.stream())
-                .flatMap(Function.identity())
-                .toList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getColumnCount() {
-        return primaryKeyColumns.size() + baseColumns.size() + blobColumns.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getNonBLOBColumnCount() {
-        return primaryKeyColumns.size() + baseColumns.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<IntrospectedColumn> getNonPrimaryKeyColumns() {
-        return Stream.of(baseColumns.stream(), blobColumns.stream())
-                .flatMap(Function.identity())
-                .toList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<IntrospectedColumn> getBLOBColumns() {
-        return blobColumns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasBLOBColumns() {
-        return !blobColumns.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasBaseColumns() {
-        return !baseColumns.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasAnyColumns() {
-        return hasPrimaryKeyColumns() || hasBaseColumns() || hasBLOBColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addColumn(IntrospectedColumn introspectedColumn) {
-        if (introspectedColumn.isBLOBColumn()) {
-            blobColumns.add(introspectedColumn);
-        } else {
-            baseColumns.add(introspectedColumn);
-        }
-
-        introspectedColumn.setIntrospectedTable(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addPrimaryKeyColumn(String columnName) {
-        boolean found = false;
-        // first search base columns
-        Iterator<IntrospectedColumn> iter = baseColumns.iterator();
-        while (iter.hasNext()) {
-            IntrospectedColumn introspectedColumn = iter.next();
-            if (introspectedColumn.getActualColumnName().equals(columnName)) {
-                primaryKeyColumns.add(introspectedColumn);
-                iter.remove();
-                found = true;
-                break;
-            }
-        }
-
-        // search blob columns in the weird event that a blob is the primary key
-        if (!found) {
-            iter = blobColumns.iterator();
-            while (iter.hasNext()) {
-                IntrospectedColumn introspectedColumn = iter.next();
-                if (introspectedColumn.getActualColumnName().equals(columnName)) {
-                    primaryKeyColumns.add(introspectedColumn);
-                    iter.remove();
-                    break;
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getRemarks() {
-        return Optional.ofNullable(remarks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRemarks(String remarks) {
-        this.remarks = remarks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTableType() {
-        return Objects.requireNonNull(tableType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTableType(String tableType) {
-        this.tableType = tableType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Rules calculateRules() {
-        if (knownRuntime.isDynamicSqlBased() || knownRuntime == KnownRuntime.MYBATIS3_SIMPLE) {
-            return new FlatModelRules(this);
-        }
-
-        return switch (getModelType()) {
-        case HIERARCHICAL -> new HierarchicalModelRules(this);
-        case FLAT, RECORD -> new FlatModelRules(this);
-        case CONDITIONAL -> new ConditionalModelRules(this);
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractBuilder<Builder> {
+
         public IntrospectedTable build() {
-            return new IntrospectedTable(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

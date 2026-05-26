@@ -17,10 +17,10 @@ package org.mybatis.generator.config;
 
 import java.util.Map;
 import java.util.Properties;
-
 import org.jspecify.annotations.Nullable;
 
 public abstract class PropertyHolder {
+
     private final Properties properties;
 
     protected PropertyHolder(AbstractBuilder<?> builder) {
@@ -28,26 +28,26 @@ public abstract class PropertyHolder {
         properties.putAll(builder.properties);
     }
 
-    public @Nullable String getProperty(String name) {
-        return properties.getProperty(name);
+    @Nullable
+    public String getProperty(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Properties getProperties() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract static class AbstractBuilder<T extends AbstractBuilder<T>> {
+
         private final Properties properties = new Properties();
 
         @SuppressWarnings("UnusedReturnValue")
         public T withProperty(Property property) {
-            properties.setProperty(property.name(), property.value());
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withProperties(Map<Object, Object> properties) {
-            this.properties.putAll(properties);
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract T getThis();

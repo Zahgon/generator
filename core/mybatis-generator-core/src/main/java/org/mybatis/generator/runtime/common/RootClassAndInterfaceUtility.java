@@ -17,49 +17,40 @@ package org.mybatis.generator.runtime.common;
 
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.config.PropertyRegistry;
 
 public class RootClassAndInterfaceUtility {
+
     private RootClassAndInterfaceUtility() {
         // utility class - no instances
     }
 
     public static Optional<String> getRootClass(IntrospectedTable introspectedTable) {
-        return introspectedTable.findTableOrModelGeneratorProperty(PropertyRegistry.ANY_ROOT_CLASS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void addRootInterfaceIfNecessary(Interface mapper, IntrospectedTable introspectedTable) {
-        introspectedTable.findTableOrClientGeneratorProperty(PropertyRegistry.ANY_ROOT_INTERFACE)
-                .map(FullyQualifiedJavaType::new)
-                .ifPresent(rootInterface -> addRootInterface(mapper, introspectedTable, rootInterface));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static void addRootInterface(Interface mapper, IntrospectedTable introspectedTable,
-                                         FullyQualifiedJavaType rootInterface) {
-        boolean inject = introspectedTable.findTableOrClientGeneratorPropertyAsBoolean(
-                PropertyRegistry.ANY_INJECT_MODEL_INTO_ROOT_INTERFACE);
-
+    private static void addRootInterface(Interface mapper, IntrospectedTable introspectedTable, FullyQualifiedJavaType rootInterface) {
+        boolean inject = introspectedTable.findTableOrClientGeneratorPropertyAsBoolean(PropertyRegistry.ANY_INJECT_MODEL_INTO_ROOT_INTERFACE);
         FullyQualifiedJavaType rootInterfaceType;
         if (inject) {
             rootInterfaceType = injectRootModel(rootInterface, calculateRootModel(introspectedTable));
         } else {
             rootInterfaceType = rootInterface;
         }
-
         mapper.addSuperInterface(rootInterfaceType);
-        mapper.addImportedTypes(rootInterfaceType.getImportList().stream()
-                .map(FullyQualifiedJavaType::new).collect(Collectors.toSet()));
+        mapper.addImportedTypes(rootInterfaceType.getImportList().stream().map(FullyQualifiedJavaType::new).collect(Collectors.toSet()));
     }
 
-    private static FullyQualifiedJavaType injectRootModel(FullyQualifiedJavaType baseInterface,
-                                                          FullyQualifiedJavaType injectedType) {
+    private static FullyQualifiedJavaType injectRootModel(FullyQualifiedJavaType baseInterface, FullyQualifiedJavaType injectedType) {
         if (baseInterface.getTypeArguments().size() == 1) {
-            FullyQualifiedJavaType answer =
-                    new FullyQualifiedJavaType(baseInterface.getFullyQualifiedNameWithoutTypeParameters());
+            FullyQualifiedJavaType answer = new FullyQualifiedJavaType(baseInterface.getFullyQualifiedNameWithoutTypeParameters());
             answer.addTypeArgument(new FullyQualifiedJavaType(injectedType.getShortName()));
             return answer;
         } else {

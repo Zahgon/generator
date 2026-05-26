@@ -20,41 +20,25 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
 import org.mybatis.generator.api.dom.kotlin.KotlinNamedItem;
 
 public class KotlinFileRenderer {
+
     public String render(KotlinFile kotlinFile) {
-        List<String> lines = new ArrayList<>();
-        KotlinNamedItemRenderer renderer = new KotlinNamedItemRenderer();
-
-        kotlinFile.getPackage().ifPresent(p -> lines.add("package " + p)); //$NON-NLS-1$
-
-        lines.addAll(prependBlankLineIfNotEmpty(lines.size(), renderImports(kotlinFile)));
-
-        for (KotlinNamedItem item : kotlinFile.getNamedItems()) {
-            lines.addAll(prependBlankLineIfNotEmpty(lines.size(), renderer.render(item)));
-        }
-
-        lines.addAll(0, kotlinFile.getFileCommentLines());
-        return lines.stream()
-                .collect(Collectors.joining(System.lineSeparator()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<String> prependBlankLineIfNotEmpty(int currentLength, List<String> in) {
         if (in.isEmpty() || currentLength == 0) {
             return in;
         }
-
-        return Stream.of(Stream.of(""), in.stream()) //$NON-NLS-1$
-                .flatMap(Function.identity())
-                .toList();
+        return //$NON-NLS-1$
+        Stream.of(Stream.of(""), in.stream()).flatMap(Function.identity()).toList();
     }
 
     private List<String> renderImports(KotlinFile kotlinFile) {
-        return kotlinFile.getImports().stream()
-                .map(s -> "import " + s) //$NON-NLS-1$
-                .toList();
+        return kotlinFile.getImports().stream().map(//$NON-NLS-1$
+        s -> "import " + s).toList();
     }
 }

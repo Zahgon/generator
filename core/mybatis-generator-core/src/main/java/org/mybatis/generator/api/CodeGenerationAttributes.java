@@ -20,13 +20,11 @@ import static org.mybatis.generator.internal.util.StringUtility.isTrue;
 import static org.mybatis.generator.internal.util.StringUtility.mapStringValueOrElseGet;
 import static org.mybatis.generator.internal.util.StringUtility.stringValueOrElseGet;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Properties;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.config.ClientGeneratorConfiguration;
 import org.mybatis.generator.config.Context;
@@ -49,9 +47,13 @@ import org.mybatis.generator.internal.rules.Rules;
  * @author Jeff Butler
  */
 public abstract class CodeGenerationAttributes {
+
     protected final TableConfiguration tableConfiguration;
+
     protected final FullyQualifiedTable fullyQualifiedTable;
+
     protected final Context context;
+
     protected final KnownRuntime knownRuntime;
 
     /**
@@ -62,41 +64,83 @@ public abstract class CodeGenerationAttributes {
 
     // these attributes are not final because we allow plugins to alter their values
     private String aliasedFullyQualifiedRuntimeTableName;
+
     private String baseColumnListId;
+
     private String baseRecordType;
+
     private String baseResultMapId;
+
     private String blobColumnListId;
+
     private String countByExampleStatementId;
+
     private String deleteByExampleStatementId;
+
     private String deleteByPrimaryKeyStatementId;
+
     private String exampleType;
+
     private String exampleWhereClauseId;
+
     private String fullyQualifiedTableNameAtRuntime;
+
     private String insertSelectiveStatementId;
+
     private String insertStatementId;
+
     private String kotlinRecordType;
-    /** also used as XML Mapper namespace if a Java mapper is generated. */
-    private @Nullable String myBatis3JavaMapperType;
-    private @Nullable String myBatis3SqlMapNamespace;
-    private @Nullable String myBatis3SqlProviderType;
+
+    /**
+     * also used as XML Mapper namespace if a Java mapper is generated.
+     */
+    @Nullable
+    private String myBatis3JavaMapperType;
+
+    @Nullable
+    private String myBatis3SqlMapNamespace;
+
+    @Nullable
+    private String myBatis3SqlProviderType;
+
     private String myBatis3UpdateByExampleWhereClauseId;
+
     private String myBatis3XmlMapperFileName;
-    private @Nullable String myBatis3XmlMapperPackage;
+
+    @Nullable
+    private String myBatis3XmlMapperPackage;
+
     private String myBatisDynamicSQLTableObjectName;
-    private @Nullable String myBatisDynamicSqlSupportType;
+
+    @Nullable
+    private String myBatisDynamicSqlSupportType;
+
     private String primaryKeyType;
+
     private String recordWithBLOBsType;
+
     private String resultMapWithBLOBsId;
+
     private Rules rules;
+
     private String selectAllStatementId;
+
     private String selectByExampleStatementId;
+
     private String selectByExampleWithBLOBsStatementId;
+
     private String selectByPrimaryKeyStatementId;
+
     private String updateByExampleStatementId;
+
     private String updateByExampleSelectiveStatementId;
+
     private String updateByExampleWithBLOBsStatementId;
+
     private String updateByPrimaryKeySelectiveStatementId;
+
     private String updateByPrimaryKeyStatementId;
+
     private String updateByPrimaryKeyWithBLOBsStatementId;
 
     protected abstract Rules calculateRules();
@@ -106,95 +150,112 @@ public abstract class CodeGenerationAttributes {
         this.tableConfiguration = Objects.requireNonNull(builder.tableConfiguration);
         this.fullyQualifiedTable = Objects.requireNonNull(builder.fullyQualifiedTable);
         this.context = Objects.requireNonNull(builder.context);
-
         String modelPackage = calculateModelPackage();
-
         aliasedFullyQualifiedRuntimeTableName = fullyQualifiedTable.getAliasedFullyQualifiedTableNameAtRuntime();
-        baseColumnListId = "Base_Column_List"; //$NON-NLS-1$
+        //$NON-NLS-1$
+        baseColumnListId = "Base_Column_List";
         baseRecordType = calculateBaseRecordType(modelPackage);
-        baseResultMapId = "BaseResultMap"; //$NON-NLS-1$
-        blobColumnListId = "Blob_Column_List"; //$NON-NLS-1$
-        countByExampleStatementId = "countByExample"; //$NON-NLS-1$
-        deleteByExampleStatementId = "deleteByExample"; //$NON-NLS-1$
-        deleteByPrimaryKeyStatementId = "deleteByPrimaryKey"; //$NON-NLS-1$
+        //$NON-NLS-1$
+        baseResultMapId = "BaseResultMap";
+        //$NON-NLS-1$
+        blobColumnListId = "Blob_Column_List";
+        //$NON-NLS-1$
+        countByExampleStatementId = "countByExample";
+        //$NON-NLS-1$
+        deleteByExampleStatementId = "deleteByExample";
+        //$NON-NLS-1$
+        deleteByPrimaryKeyStatementId = "deleteByPrimaryKey";
         exampleType = calculateExampleType(modelPackage);
-        exampleWhereClauseId = "Example_Where_Clause"; //$NON-NLS-1$
+        //$NON-NLS-1$
+        exampleWhereClauseId = "Example_Where_Clause";
         fullyQualifiedTableNameAtRuntime = fullyQualifiedTable.getFullyQualifiedTableNameAtRuntime();
-        insertSelectiveStatementId = "insertSelective"; //$NON-NLS-1$
-        insertStatementId = "insert"; //$NON-NLS-1$
+        //$NON-NLS-1$
+        insertSelectiveStatementId = "insertSelective";
+        //$NON-NLS-1$
+        insertStatementId = "insert";
         kotlinRecordType = calculateKotlinRecordType(modelPackage);
-        myBatis3UpdateByExampleWhereClauseId = "Update_By_Example_Where_Clause"; //$NON-NLS-1$
+        //$NON-NLS-1$
+        myBatis3UpdateByExampleWhereClauseId = "Update_By_Example_Where_Clause";
         myBatis3XmlMapperFileName = calculateMyBatis3XmlMapperFileName();
         myBatisDynamicSQLTableObjectName = calculateMyBatisDynamicSQLTableObjectName();
         primaryKeyType = calculatePrimaryKeyType(modelPackage);
         recordWithBLOBsType = calculateRecordWithBLOBsType(modelPackage);
-        resultMapWithBLOBsId = "ResultMapWithBLOBs"; //$NON-NLS-1$
+        //$NON-NLS-1$
+        resultMapWithBLOBsId = "ResultMapWithBLOBs";
         rules = calculateRules();
-        selectAllStatementId = "selectAll"; //$NON-NLS-1$
-        selectByExampleStatementId = "selectByExample"; //$NON-NLS-1$
-        selectByExampleWithBLOBsStatementId = "selectByExampleWithBLOBs"; //$NON-NLS-1$
-        selectByPrimaryKeyStatementId = "selectByPrimaryKey"; //$NON-NLS-1$
-        updateByExampleStatementId = "updateByExample"; //$NON-NLS-1$
-        updateByExampleSelectiveStatementId = "updateByExampleSelective"; //$NON-NLS-1$
-        updateByExampleWithBLOBsStatementId = "updateByExampleWithBLOBs"; //$NON-NLS-1$
-        updateByPrimaryKeySelectiveStatementId = "updateByPrimaryKeySelective"; //$NON-NLS-1$
-        updateByPrimaryKeyStatementId = "updateByPrimaryKey"; //$NON-NLS-1$
-        updateByPrimaryKeyWithBLOBsStatementId = "updateByPrimaryKeyWithBLOBs"; //$NON-NLS-1$
-
-        context.getSqlMapGeneratorConfiguration().ifPresent(config ->
-                myBatis3XmlMapperPackage = calculateSqlMapPackage(config));
-
+        //$NON-NLS-1$
+        selectAllStatementId = "selectAll";
+        //$NON-NLS-1$
+        selectByExampleStatementId = "selectByExample";
+        //$NON-NLS-1$
+        selectByExampleWithBLOBsStatementId = "selectByExampleWithBLOBs";
+        //$NON-NLS-1$
+        selectByPrimaryKeyStatementId = "selectByPrimaryKey";
+        //$NON-NLS-1$
+        updateByExampleStatementId = "updateByExample";
+        //$NON-NLS-1$
+        updateByExampleSelectiveStatementId = "updateByExampleSelective";
+        //$NON-NLS-1$
+        updateByExampleWithBLOBsStatementId = "updateByExampleWithBLOBs";
+        //$NON-NLS-1$
+        updateByPrimaryKeySelectiveStatementId = "updateByPrimaryKeySelective";
+        //$NON-NLS-1$
+        updateByPrimaryKeyStatementId = "updateByPrimaryKey";
+        //$NON-NLS-1$
+        updateByPrimaryKeyWithBLOBsStatementId = "updateByPrimaryKeyWithBLOBs";
+        context.getSqlMapGeneratorConfiguration().ifPresent(config -> myBatis3XmlMapperPackage = calculateSqlMapPackage(config));
         context.getClientGeneratorConfiguration().ifPresent(config -> {
             myBatis3JavaMapperType = calculateMyBatis3JavaMapperType(config);
             myBatis3SqlProviderType = calculateMyBatis3SqlProviderType(config);
             myBatisDynamicSqlSupportType = calculateMyBatisDynamicSqlSupportType(config);
         });
-
         myBatis3SqlMapNamespace = calculateMyBatis3SqlMapNamespace();
     }
 
     public FullyQualifiedTable getFullyQualifiedTable() {
-        return fullyQualifiedTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<GeneratedKey> getGeneratedKey() {
-        return getTableConfiguration().getGeneratedKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getTableConfigurationProperty(String property) {
-        return getTableConfiguration().getProperty(property);
+    @Nullable
+    public String getTableConfigurationProperty(String property) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable Object getAttribute(String name) {
-        return attributes.get(name);
+    @Nullable
+    public Object getAttribute(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object removeAttribute(String name) {
-        return attributes.remove(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAttribute(String name, Object value) {
-        attributes.put(name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAliasedFullyQualifiedRuntimeTableName(String aliasedFullyQualifiedRuntimeTableName) {
-        this.aliasedFullyQualifiedRuntimeTableName = aliasedFullyQualifiedRuntimeTableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAliasedFullyQualifiedRuntimeTableName() {
-        return aliasedFullyQualifiedRuntimeTableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBaseColumnListId(String baseColumnListId) {
-        this.baseColumnListId = baseColumnListId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBaseColumnListId() {
-        return baseColumnListId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBaseRecordType(String baseRecordType) {
-        this.baseRecordType = baseRecordType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -204,190 +265,183 @@ public abstract class CodeGenerationAttributes {
      *         will be calculated regardless of whether the table has these columns or not.
      */
     public String getBaseRecordType() {
-        return baseRecordType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBaseResultMapId(String baseResultMapId) {
-        this.baseResultMapId = baseResultMapId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBaseResultMapId() {
-        return baseResultMapId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBlobColumnListId(String blobColumnListId) {
-        this.blobColumnListId = blobColumnListId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBlobColumnListId() {
-        return blobColumnListId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCountByExampleStatementId(String countByExampleStatementId) {
-        this.countByExampleStatementId = countByExampleStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCountByExampleStatementId() {
-        return countByExampleStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeleteByExampleStatementId(String deleteByExampleStatementId) {
-        this.deleteByExampleStatementId = deleteByExampleStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeleteByExampleStatementId() {
-        return deleteByExampleStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeleteByPrimaryKeyStatementId(String deleteByPrimaryKeyStatementId) {
-        this.deleteByPrimaryKeyStatementId = deleteByPrimaryKeyStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeleteByPrimaryKeyStatementId() {
-        return deleteByPrimaryKeyStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExampleType(String exampleType) {
-        this.exampleType = exampleType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExampleType() {
-        return exampleType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExampleWhereClauseId(String exampleWhereClauseId) {
-        this.exampleWhereClauseId = exampleWhereClauseId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExampleWhereClauseId() {
-        return exampleWhereClauseId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFullyQualifiedTableNameAtRuntime(String fullyQualifiedTableNameAtRuntime) {
-        this.fullyQualifiedTableNameAtRuntime = fullyQualifiedTableNameAtRuntime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFullyQualifiedTableNameAtRuntime() {
-        return fullyQualifiedTableNameAtRuntime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInsertSelectiveStatementId(String insertSelectiveStatementId) {
-        this.insertSelectiveStatementId = insertSelectiveStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getInsertSelectiveStatementId() {
-        return insertSelectiveStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInsertStatementId(String insertStatementId) {
-        this.insertStatementId = insertStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getInsertStatementId() {
-        return insertStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setKotlinRecordType(String kotlinRecordType) {
-        this.kotlinRecordType = kotlinRecordType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getKotlinRecordType() {
-        return kotlinRecordType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMyBatis3JavaMapperType(String myBatis3JavaMapperType) {
-        this.myBatis3JavaMapperType = myBatis3JavaMapperType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMyBatis3JavaMapperType() {
-        return requireNonNullElseInternalError(myBatis3JavaMapperType,
-                getString("RuntimeError.25", context.getId())); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMyBatis3SqlMapNamespace(String myBatis3SqlMapNamespace) {
-        this.myBatis3SqlMapNamespace = myBatis3SqlMapNamespace;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMyBatis3SqlMapNamespace() {
-        return requireNonNullElseInternalError(myBatis3SqlMapNamespace,
-                getString("RuntimeError.24", context.getId())); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMyBatis3SqlProviderType(String myBatis3SqlProviderType) {
-        this.myBatis3SqlProviderType = myBatis3SqlProviderType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMyBatis3SqlProviderType() {
-        return requireNonNullElseInternalError(myBatis3SqlProviderType,
-                getString("RuntimeError.27", context.getId())); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMyBatis3UpdateByExampleWhereClauseId(String myBatis3UpdateByExampleWhereClauseId) {
-        this.myBatis3UpdateByExampleWhereClauseId = myBatis3UpdateByExampleWhereClauseId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMyBatis3UpdateByExampleWhereClauseId() {
-        return myBatis3UpdateByExampleWhereClauseId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMyBatis3XmlMapperFileName(String myBatis3XmlMapperFileName) {
-        this.myBatis3XmlMapperFileName = myBatis3XmlMapperFileName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMyBatis3XmlMapperFileName() {
-        return myBatis3XmlMapperFileName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMyBatis3XmlMapperPackage(String myBatis3XmlMapperPackage) {
-        this.myBatis3XmlMapperPackage = myBatis3XmlMapperPackage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMyBatis3XmlMapperPackage() {
-        return requireNonNullElseInternalError(myBatis3XmlMapperPackage,
-                getString("RuntimeError.24", context.getId())); //$NON-NLS-1$
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMyBatisDynamicSqlSupportType(String myBatisDynamicSqlSupportType) {
-        this.myBatisDynamicSqlSupportType = myBatisDynamicSqlSupportType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMyBatisDynamicSqlSupportType() {
-        return requireNonNullElseInternalError(myBatisDynamicSqlSupportType,
-                getString("RuntimeError.26", context.getId())); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMyBatisDynamicSQLTableObjectName(String myBatisDynamicSQLTableObjectName) {
-        this.myBatisDynamicSQLTableObjectName = myBatisDynamicSQLTableObjectName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMyBatisDynamicSQLTableObjectName() {
-        return myBatisDynamicSQLTableObjectName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPrimaryKeyType(String primaryKeyType) {
-        this.primaryKeyType = primaryKeyType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPrimaryKeyType() {
-        return primaryKeyType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRecordWithBLOBsType(String recordWithBLOBsType) {
-        this.recordWithBLOBsType = recordWithBLOBsType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRecordWithBLOBsType() {
-        return recordWithBLOBsType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResultMapWithBLOBsId(String resultMapWithBLOBsId) {
-        this.resultMapWithBLOBsId = resultMapWithBLOBsId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResultMapWithBLOBsId() {
-        return resultMapWithBLOBsId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,112 +451,107 @@ public abstract class CodeGenerationAttributes {
      *            the new rules
      */
     public void setRules(Rules rules) {
-        this.rules = rules;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Rules getRules() {
-        return Objects.requireNonNull(rules);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSelectAllStatementId(String selectAllStatementId) {
-        this.selectAllStatementId = selectAllStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSelectAllStatementId() {
-        return selectAllStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSelectByExampleStatementId(String selectByExampleStatementId) {
-        this.selectByExampleStatementId = selectByExampleStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSelectByExampleStatementId() {
-        return selectByExampleStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSelectByExampleWithBLOBsStatementId(String selectByExampleWithBLOBsStatementId) {
-        this.selectByExampleWithBLOBsStatementId = selectByExampleWithBLOBsStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSelectByExampleWithBLOBsStatementId() {
-        return selectByExampleWithBLOBsStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSelectByPrimaryKeyStatementId(String selectByPrimaryKeyStatementId) {
-        this.selectByPrimaryKeyStatementId = selectByPrimaryKeyStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSelectByPrimaryKeyStatementId() {
-        return selectByPrimaryKeyStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpdateByExampleStatementId(String updateByExampleStatementId) {
-        this.updateByExampleStatementId = updateByExampleStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUpdateByExampleStatementId() {
-        return updateByExampleStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpdateByExampleSelectiveStatementId(String updateByExampleSelectiveStatementId) {
-        this.updateByExampleSelectiveStatementId = updateByExampleSelectiveStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUpdateByExampleSelectiveStatementId() {
-        return updateByExampleSelectiveStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpdateByExampleWithBLOBsStatementId(String updateByExampleWithBLOBsStatementId) {
-        this.updateByExampleWithBLOBsStatementId = updateByExampleWithBLOBsStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUpdateByExampleWithBLOBsStatementId() {
-        return updateByExampleWithBLOBsStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpdateByPrimaryKeySelectiveStatementId(String updateByPrimaryKeySelectiveStatementId) {
-        this. updateByPrimaryKeySelectiveStatementId = updateByPrimaryKeySelectiveStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUpdateByPrimaryKeySelectiveStatementId() {
-        return updateByPrimaryKeySelectiveStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpdateByPrimaryKeyStatementId(String updateByPrimaryKeyStatementId) {
-        this.updateByPrimaryKeyStatementId = updateByPrimaryKeyStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUpdateByPrimaryKeyStatementId() {
-        return updateByPrimaryKeyStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpdateByPrimaryKeyWithBLOBsStatementId(String updateByPrimaryKeyWithBLOBsStatementId) {
-        this.updateByPrimaryKeyWithBLOBsStatementId = updateByPrimaryKeyWithBLOBsStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUpdateByPrimaryKeyWithBLOBsStatementId() {
-        return updateByPrimaryKeyWithBLOBsStatementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private boolean isSubPackagesEnabled(PropertyHolder propertyHolder) {
         return isTrue(propertyHolder.getProperty(PropertyRegistry.ANY_ENABLE_SUB_PACKAGES));
     }
 
     protected String calculateClientInterfacePackage(ClientGeneratorConfiguration config) {
-        return config.getTargetPackage()
-                + getFullyQualifiedTable().getSubPackageForClientOrSqlMap(isSubPackagesEnabled(config));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String calculateDynamicSqlSupportPackage(ClientGeneratorConfiguration c) {
-        return mapStringValueOrElseGet(c.getProperty(PropertyRegistry.CLIENT_DYNAMIC_SQL_SUPPORT_PACKAGE),
-                s -> s + getFullyQualifiedTable().getSubPackageForClientOrSqlMap(isSubPackagesEnabled(c)),
-                () -> calculateClientInterfacePackage(c));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String calculateMyBatisDynamicSQLTableObjectName() {
-        return stringValueOrElseGet(getTableConfiguration().getDynamicSqlTableObjectName(),
-                () -> getFullyQualifiedTable().getDomainObjectName());
+        return stringValueOrElseGet(getTableConfiguration().getDynamicSqlTableObjectName(), () -> getFullyQualifiedTable().getDomainObjectName());
     }
 
     private String calculateMyBatis3JavaMapperType(ClientGeneratorConfiguration config) {
@@ -512,7 +561,8 @@ public abstract class CodeGenerationAttributes {
         ifStringHasValueElse(getTableConfiguration().getMapperName(), sb::append, () -> {
             getFullyQualifiedTable().getDomainObjectSubPackage().ifPresent(sp -> sb.append(sp).append('.'));
             sb.append(getFullyQualifiedTable().getDomainObjectName());
-            sb.append("Mapper"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("Mapper");
         });
         return sb.toString();
     }
@@ -524,7 +574,8 @@ public abstract class CodeGenerationAttributes {
         ifStringHasValueElse(getTableConfiguration().getSqlProviderName(), sb::append, () -> {
             getFullyQualifiedTable().getDomainObjectSubPackage().ifPresent(sp -> sb.append(sp).append('.'));
             sb.append(getFullyQualifiedTable().getDomainObjectName());
-            sb.append("SqlProvider"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("SqlProvider");
         });
         return sb.toString();
     }
@@ -536,19 +587,20 @@ public abstract class CodeGenerationAttributes {
         ifStringHasValueElse(getTableConfiguration().getDynamicSqlSupportClassName(), sb::append, () -> {
             getFullyQualifiedTable().getDomainObjectSubPackage().ifPresent(sp -> sb.append(sp).append('.'));
             sb.append(getFullyQualifiedTable().getDomainObjectName());
-            sb.append("DynamicSqlSupport"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("DynamicSqlSupport");
         });
         return sb.toString();
     }
 
     private String calculateModelPackage() {
         ModelGeneratorConfiguration config = context.getModelGeneratorConfiguration();
-
         return config.getTargetPackage() + getFullyQualifiedTable().getSubPackageForModel(isSubPackagesEnabled(config));
     }
 
     private String calculatePrimaryKeyType(String modelPackage) {
-        return modelPackage + '.' + getFullyQualifiedTable().getDomainObjectName() + "Key"; //$NON-NLS-1$
+        //$NON-NLS-1$
+        return modelPackage + '.' + getFullyQualifiedTable().getDomainObjectName() + "Key";
     }
 
     private String calculateBaseRecordType(String modelPackage) {
@@ -560,12 +612,13 @@ public abstract class CodeGenerationAttributes {
     }
 
     private String calculateRecordWithBLOBsType(String modelPackage) {
-        return modelPackage + '.' + getFullyQualifiedTable().getDomainObjectName() + "WithBLOBs"; //$NON-NLS-1$
+        //$NON-NLS-1$
+        return modelPackage + '.' + getFullyQualifiedTable().getDomainObjectName() + "WithBLOBs";
     }
 
     private String calculateExampleType(String modelPackage) {
-        return calculateModelExamplePackage(modelPackage) + '.'
-                + getFullyQualifiedTable().getDomainObjectName() + "Example"; //$NON-NLS-1$
+        return calculateModelExamplePackage(modelPackage) + '.' + getFullyQualifiedTable().getDomainObjectName() + //$NON-NLS-1$
+        "Example";
     }
 
     /**
@@ -575,10 +628,7 @@ public abstract class CodeGenerationAttributes {
      * @return the calculated package
      */
     protected String calculateModelExamplePackage(String modelPackage) {
-        ModelGeneratorConfiguration config = context.getModelGeneratorConfiguration();
-        return mapStringValueOrElseGet(config.getProperty(PropertyRegistry.MODEL_GENERATOR_EXAMPLE_PACKAGE),
-                s -> s + getFullyQualifiedTable().getSubPackageForModel(isSubPackagesEnabled(config)),
-                () -> modelPackage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String calculateSqlMapPackage(SqlMapGeneratorConfiguration config) {
@@ -595,22 +645,13 @@ public abstract class CodeGenerationAttributes {
     }
 
     protected String calculateMyBatis3XmlMapperFileName() {
-        return mapStringValueOrElseGet(getTableConfiguration().getMapperName(), mapperName -> {
-            StringBuilder sb = new StringBuilder();
-            int ind = mapperName.lastIndexOf('.');
-            if (ind == -1) {
-                sb.append(mapperName);
-            } else {
-                sb.append(mapperName.substring(ind + 1));
-            }
-            sb.append(".xml"); //$NON-NLS-1$
-            return sb.toString();
-        }, () -> getFullyQualifiedTable().getDomainObjectName() + "Mapper.xml"); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // this method should be called after myBatis3JavaMapperType and myBatis3XmlMapperPackage values
     // are initialized
-    private @Nullable String calculateMyBatis3SqlMapNamespace() {
+    @Nullable
+    private String calculateMyBatis3SqlMapNamespace() {
         if (myBatis3JavaMapperType == null) {
             return calculateMyBatis3FallbackSqlMapNamespace();
         } else {
@@ -618,116 +659,101 @@ public abstract class CodeGenerationAttributes {
         }
     }
 
-    private @Nullable String calculateMyBatis3FallbackSqlMapNamespace() {
+    @Nullable
+    private String calculateMyBatis3FallbackSqlMapNamespace() {
         if (myBatis3XmlMapperPackage == null) {
             return null;
         }
-
         StringBuilder sb = new StringBuilder();
         sb.append(myBatis3XmlMapperPackage);
         sb.append('.');
         ifStringHasValueElse(getTableConfiguration().getMapperName(), sb::append, () -> {
             sb.append(getFullyQualifiedTable().getDomainObjectName());
-            sb.append("Mapper"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("Mapper");
         });
         return sb.toString();
     }
 
     public TableConfiguration getTableConfiguration() {
-        return tableConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public KnownRuntime getKnownRuntime() {
-        return knownRuntime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isImmutable() {
-        return getTableConfiguration().isImmutable(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean generateKotlinV1Model() {
-        return getTableConfiguration().generateKotlinV1Model(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isConstructorBased() {
-        if (isImmutable()) {
-            return true;
-        }
-
-        Properties properties;
-
-        if (getTableConfiguration().getProperties().containsKey(PropertyRegistry.ANY_CONSTRUCTOR_BASED)) {
-            properties = getTableConfiguration().getProperties();
-        } else {
-            properties = context.getModelGeneratorConfiguration().getProperties();
-        }
-
-        return isTrue(properties.getProperty(PropertyRegistry.ANY_CONSTRUCTOR_BASED));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> T requireNonNullElseInternalError(@Nullable T obj, String message) {
         if (obj == null) {
             throw new InternalException(message);
         }
-
         return obj;
     }
 
     public Context getContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelType getModelType() {
-        return tableConfiguration.getModelType().orElseGet(context::getDefaultModelType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isRecordBased() {
-        return getModelType() == ModelType.RECORD;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> findTableOrModelGeneratorProperty(String property) {
-        return mapStringValueOrElseGet(getTableConfigurationProperty(property),
-                Optional::of,
-                () -> Optional.ofNullable(context.getModelGeneratorConfiguration().getProperty(property)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> findTableOrClientGeneratorProperty(String property) {
-        return mapStringValueOrElseGet(getTableConfigurationProperty(property),
-                Optional::of,
-                () -> context.getClientGeneratorConfiguration()
-                        .map(c -> c.getProperty(property)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean findTableOrClientGeneratorPropertyAsBoolean(String property) {
-        return findTableOrClientGeneratorProperty(property)
-                .map(Boolean::parseBoolean)
-                .orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract static class AbstractBuilder<T extends AbstractBuilder<T>> {
-        private @Nullable KnownRuntime knownRuntime;
-        private @Nullable TableConfiguration tableConfiguration;
-        private @Nullable FullyQualifiedTable fullyQualifiedTable;
-        private @Nullable Context context;
+
+        @Nullable
+        private KnownRuntime knownRuntime;
+
+        @Nullable
+        private TableConfiguration tableConfiguration;
+
+        @Nullable
+        private FullyQualifiedTable fullyQualifiedTable;
+
+        @Nullable
+        private Context context;
 
         public T withKnownRuntime(KnownRuntime knownRuntime) {
-            this.knownRuntime = knownRuntime;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withTableConfiguration(TableConfiguration tableConfiguration) {
-            this.tableConfiguration = tableConfiguration;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withFullyQualifiedTable(FullyQualifiedTable fullyQualifiedTable) {
-            this.fullyQualifiedTable = fullyQualifiedTable;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withContext(Context context) {
-            this.context = context;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract T getThis();

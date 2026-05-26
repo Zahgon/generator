@@ -18,8 +18,8 @@ package org.mybatis.generator.api;
 import org.jspecify.annotations.Nullable;
 
 public enum IndentType {
-    SPACES("Spaces"),
-    TABS("Tabs");
+
+    SPACES("Spaces"), TABS("Tabs");
 
     private final String alias;
 
@@ -27,12 +27,8 @@ public enum IndentType {
         this.alias = alias;
     }
 
-    public static @Nullable IndentType getByAlias(String alias) {
-        for (IndentType it : values()) {
-            if (it.alias.equalsIgnoreCase(alias)) {
-                return it;
-            }
-        }
-        return null;
+    @Nullable
+    public static IndentType getByAlias(String alias) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

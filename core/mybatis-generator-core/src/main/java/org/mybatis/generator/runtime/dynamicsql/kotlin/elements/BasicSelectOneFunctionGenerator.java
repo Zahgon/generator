@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.FullyQualifiedKotlinType;
 import org.mybatis.generator.api.dom.kotlin.KotlinArg;
@@ -30,8 +29,11 @@ import org.mybatis.generator.runtime.KotlinFunctionAndImports;
 public class BasicSelectOneFunctionGenerator extends AbstractKotlinMapperFunctionGenerator {
 
     private final FullyQualifiedKotlinType recordType;
+
     private final String resultMapId;
+
     private final KotlinFragmentGenerator fragmentGenerator;
+
     private final boolean reuseResultMap;
 
     private BasicSelectOneFunctionGenerator(Builder builder) {
@@ -44,78 +46,50 @@ public class BasicSelectOneFunctionGenerator extends AbstractKotlinMapperFunctio
 
     @Override
     public Optional<KotlinFunctionAndImports> generateFunctionAndImports() {
-        Set<String> imports = new HashSet<>();
-        imports.add("org.mybatis.dynamic.sql.select.render.SelectStatementProvider"); //$NON-NLS-1$
-        imports.add("org.mybatis.dynamic.sql.util.SqlProviderAdapter"); //$NON-NLS-1$
-        imports.add("org.apache.ibatis.annotations.SelectProvider"); //$NON-NLS-1$
-
-        KotlinFunction function = KotlinFunction.newOneLineFunction("selectOne") //$NON-NLS-1$
-                .withExplicitReturnType(recordType.getShortNameWithTypeArguments() + "?") //$NON-NLS-1$
-                .withArgument(KotlinArg.newArg("selectStatement") //$NON-NLS-1$
-                        .withDataType("SelectStatementProvider") //$NON-NLS-1$
-                        .build())
-                .withAnnotation("@SelectProvider(type=SqlProviderAdapter::class," //$NON-NLS-1$
-                        + " method=\"select\")") //$NON-NLS-1$
-                .build();
-
-        commentGenerator.addGeneralFunctionComment(function, introspectedTable, imports);
-
-        KotlinFunctionAndImports.Builder builder = KotlinFunctionAndImports
-                .withFunction(function)
-                .withImports(imports)
-                .withImports(recordType.getImportList());
-
-        if (reuseResultMap) {
-            builder.withImport("org.apache.ibatis.annotations.ResultMap"); //$NON-NLS-1$
-            function.addAnnotation("@ResultMap(\"" //$NON-NLS-1$
-                    + resultMapId
-                    + "\")"); //$NON-NLS-1$
-        } else {
-            builder.withExtraFunctionParts(fragmentGenerator.getAnnotatedArgs());
-        }
-
-        return builder.buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(KotlinFunction kotlinFunction, KotlinFile kotlinFile) {
-        return pluginAggregator.clientBasicSelectOneMethodGenerated(kotlinFunction, kotlinFile, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends BaseBuilder<Builder> {
 
-        private @Nullable FullyQualifiedKotlinType recordType;
-        private @Nullable String resultMapId;
-        private @Nullable KotlinFragmentGenerator fragmentGenerator;
+        @Nullable
+        private FullyQualifiedKotlinType recordType;
+
+        @Nullable
+        private String resultMapId;
+
+        @Nullable
+        private KotlinFragmentGenerator fragmentGenerator;
+
         private boolean reuseResultMap;
 
         public Builder withRecordType(FullyQualifiedKotlinType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withResultMapId(String resultMapId) {
-            this.resultMapId = resultMapId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(KotlinFragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withReuseResultMap(boolean reuseResultMap) {
-            this.reuseResultMap = reuseResultMap;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public BasicSelectOneFunctionGenerator build() {
-            return new BasicSelectOneFunctionGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

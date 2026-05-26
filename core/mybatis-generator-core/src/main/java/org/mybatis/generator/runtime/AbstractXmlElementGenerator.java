@@ -16,11 +16,11 @@
 package org.mybatis.generator.runtime;
 
 import java.util.Optional;
-
 import org.mybatis.generator.api.dom.xml.XmlElement;
 import org.mybatis.generator.codegen.AbstractGenerator;
 
 public abstract class AbstractXmlElementGenerator extends AbstractGenerator {
+
     protected AbstractXmlElementGenerator(AbstractGeneratorBuilder<?> builder) {
         super(builder);
     }
@@ -31,9 +31,7 @@ public abstract class AbstractXmlElementGenerator extends AbstractGenerator {
      * @param parentElement The parent element to which the generated element will be added.
      */
     public void execute(XmlElement parentElement) {
-        generateElement()
-                .filter(this::callPlugins)
-                .ifPresent(parentElement::addElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract Optional<XmlElement> generateElement();

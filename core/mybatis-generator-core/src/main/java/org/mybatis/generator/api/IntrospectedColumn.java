@@ -19,7 +19,6 @@ import java.sql.Types;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Properties;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.config.Context;
@@ -32,10 +31,12 @@ import org.mybatis.generator.internal.util.StringUtility;
  * @author Jeff Butler
  */
 public class IntrospectedColumn {
+
     /**
      * Only nullable because instances of this class are built through introspection. Not null in practice.
      */
-    protected @Nullable String actualColumnName;
+    @Nullable
+    protected String actualColumnName;
 
     protected int jdbcType;
 
@@ -44,9 +45,11 @@ public class IntrospectedColumn {
      *
      * <p>Only nullable because instances of this class are built through introspection. Not null in practice.
      */
-    protected @Nullable String actualTypeName;
+    @Nullable
+    protected String actualTypeName;
 
-    protected @Nullable String jdbcTypeName;
+    @Nullable
+    protected String jdbcTypeName;
 
     protected boolean nullable;
 
@@ -61,35 +64,43 @@ public class IntrospectedColumn {
     /**
      * Only nullable because instances of this class are built through introspection. Not null in practice.
      */
-    protected @Nullable String javaProperty;
+    @Nullable
+    protected String javaProperty;
 
     /**
      * Only nullable because instances of this class are built through introspection. Not null in practice.
      */
-    protected @Nullable FullyQualifiedJavaType fullyQualifiedJavaType;
+    @Nullable
+    protected FullyQualifiedJavaType fullyQualifiedJavaType;
 
-    protected @Nullable String tableAlias;
+    @Nullable
+    protected String tableAlias;
 
-    protected @Nullable String typeHandler;
+    @Nullable
+    protected String typeHandler;
 
     /**
      * Only nullable because instances of this class are built through introspection. Not null in practice.
      */
-    protected @Nullable Context context;
+    @Nullable
+    protected Context context;
 
     protected boolean isColumnNameDelimited;
 
     /**
      * Only nullable because instances of this class are built through introspection. Not null in practice.
      */
-    protected @Nullable IntrospectedTable introspectedTable;
+    @Nullable
+    protected IntrospectedTable introspectedTable;
 
     protected final Properties properties;
 
     // any database comment associated with this column. May be null
-    protected @Nullable String remarks;
+    @Nullable
+    protected String remarks;
 
-    protected @Nullable String defaultValue;
+    @Nullable
+    protected String defaultValue;
 
     /**
      * true if the JDBC driver reports that this column is auto-increment.
@@ -115,35 +126,35 @@ public class IntrospectedColumn {
     }
 
     public int getJdbcType() {
-        return jdbcType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJdbcType(int jdbcType) {
-        this.jdbcType = jdbcType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLength() {
-        return length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLength(int length) {
-        this.length = length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNullable() {
-        return nullable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNullable(boolean nullable) {
-        this.nullable = nullable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getScale() {
-        return scale;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScale(int scale) {
-        this.scale = scale;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -152,186 +163,159 @@ public class IntrospectedColumn {
      */
     @Override
     public String toString() {
-        return "Actual Column Name: " //$NON-NLS-1$
-                + getActualColumnName()
-                + ", JDBC Type: " //$NON-NLS-1$
-                + jdbcType
-                + ", Nullable: " //$NON-NLS-1$
-                + nullable
-                + ", Length: " //$NON-NLS-1$
-                + length
-                + ", Scale: " //$NON-NLS-1$
-                + scale
-                + ", Identity: " //$NON-NLS-1$
-                + identity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActualColumnName(String actualColumnName) {
-        this.actualColumnName = actualColumnName;
-        isColumnNameDelimited = StringUtility.stringContainsSpace(actualColumnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIdentity() {
-        return identity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBLOBColumn() {
-        String typeName = getJdbcTypeName();
-
-        return "BINARY".equals(typeName) || "BLOB".equals(typeName) //$NON-NLS-1$ //$NON-NLS-2$
-                || "CLOB".equals(typeName) || "LONGNVARCHAR".equals(typeName) //$NON-NLS-1$ //$NON-NLS-2$
-                || "LONGVARBINARY".equals(typeName) || "LONGVARCHAR".equals(typeName) //$NON-NLS-1$ //$NON-NLS-2$
-                || "NCLOB".equals(typeName) || "VARBINARY".equals(typeName); //$NON-NLS-1$ //$NON-NLS-2$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isStringColumn() {
-        return getFullyQualifiedJavaType().equals(FullyQualifiedJavaType.getStringInstance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isJdbcCharacterColumn() {
-        return jdbcType == Types.CHAR || jdbcType == Types.CLOB
-                || jdbcType == Types.LONGVARCHAR || jdbcType == Types.VARCHAR
-                || jdbcType == Types.LONGNVARCHAR || jdbcType == Types.NCHAR
-                || jdbcType == Types.NCLOB || jdbcType == Types.NVARCHAR;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJavaProperty() {
-        return getJavaProperty(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJavaProperty(@Nullable String prefix) {
-        String baseProperty = Objects.requireNonNull(javaProperty);
-        if (prefix == null) {
-            return baseProperty;
-        }
-
-        return prefix + baseProperty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJavaProperty(String javaProperty) {
-        this.javaProperty = javaProperty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isJDBCDateColumn() {
-        return getFullyQualifiedJavaType().equals(FullyQualifiedJavaType.getDateInstance())
-                && "DATE".equalsIgnoreCase(jdbcTypeName); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isJDBCTimeColumn() {
-        return getFullyQualifiedJavaType().equals(FullyQualifiedJavaType.getDateInstance())
-                && "TIME".equalsIgnoreCase(jdbcTypeName); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getTypeHandler() {
-        return Optional.ofNullable(typeHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTypeHandler(String typeHandler) {
-        this.typeHandler = typeHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActualColumnName() {
-        return Objects.requireNonNull(actualColumnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setColumnNameDelimited(boolean isColumnNameDelimited) {
-        this.isColumnNameDelimited = isColumnNameDelimited;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isColumnNameDelimited() {
-        return isColumnNameDelimited;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJdbcTypeName() {
-        return StringUtility.stringValueOrElse(jdbcTypeName, "OTHER");//$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJdbcTypeName(@Nullable String jdbcTypeName) {
-        this.jdbcTypeName = jdbcTypeName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FullyQualifiedJavaType getFullyQualifiedJavaType() {
-        return Objects.requireNonNull(fullyQualifiedJavaType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFullyQualifiedJavaType(FullyQualifiedJavaType fullyQualifiedJavaType) {
-        this.fullyQualifiedJavaType = fullyQualifiedJavaType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getTableAlias() {
-        return Optional.ofNullable(tableAlias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTableAlias(@Nullable String tableAlias) {
-        this.tableAlias = tableAlias;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Context getContext() {
-        return Objects.requireNonNull(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setContext(Context context) {
-        this.context = context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IntrospectedTable getIntrospectedTable() {
-        return Objects.requireNonNull(introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIntrospectedTable(IntrospectedTable introspectedTable) {
-        this.introspectedTable = introspectedTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Properties getProperties() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProperties(Properties properties) {
-        this.properties.putAll(properties);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getRemarks() {
-        return Optional.ofNullable(remarks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRemarks(String remarks) {
-        this.remarks = remarks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getDefaultValue() {
-        return Optional.ofNullable(defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultValue(@Nullable String defaultValue) {
-        this.defaultValue = defaultValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSequenceColumn() {
-        return isSequenceColumn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAutoIncrement() {
-        return isAutoIncrement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAutoIncrement(boolean isAutoIncrement) {
-        this.isAutoIncrement = isAutoIncrement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isGeneratedColumn() {
-        return isGeneratedColumn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGeneratedColumn(boolean isGeneratedColumn) {
-        this.isGeneratedColumn = isGeneratedColumn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isGeneratedAlways() {
-        return isGeneratedAlways;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGeneratedAlways(boolean isGeneratedAlways) {
-        this.isGeneratedAlways = isGeneratedAlways;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -342,20 +326,14 @@ public class IntrospectedColumn {
      * @return the platform specific type name as reported by the JDBC driver
      */
     public String getActualTypeName() {
-        return Objects.requireNonNull(actualTypeName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActualTypeName(String actualTypeName) {
-        this.actualTypeName = actualTypeName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void acceptGeneratedKey(GeneratedKey generatedKey) {
-        if (generatedKey.isIdentity() || generatedKey.isJdbcStandard()) {
-            identity = true;
-            isSequenceColumn = false;
-        } else {
-            identity = false;
-            isSequenceColumn = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

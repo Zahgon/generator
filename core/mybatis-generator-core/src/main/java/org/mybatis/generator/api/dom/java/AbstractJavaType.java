@@ -47,62 +47,62 @@ public abstract class AbstractJavaType extends JavaElement {
     }
 
     public List<InnerClass> getInnerClasses() {
-        return innerClasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInnerClass(InnerClass innerClass) {
-        innerClasses.add(innerClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<InnerEnum> getInnerEnums() {
-        return innerEnums;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInnerEnum(InnerEnum innerEnum) {
-        innerEnums.add(innerEnum);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<InnerInterface> getInnerInterfaces() {
-        return innerInterfaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInnerInterface(InnerInterface innerInterface) {
-        innerInterfaces.add(innerInterface);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<InnerRecord> getInnerRecords() {
-        return innerRecords;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInnerRecord(InnerRecord innerRecord) {
-        innerRecords.add(innerRecord);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Field> getFields() {
-        return fields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addField(Field field) {
-        fields.add(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Method> getMethods() {
-        return methods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addMethod(Method method) {
-        methods.add(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSuperInterface(FullyQualifiedJavaType superInterface) {
-        superInterfaceTypes.add(superInterface);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FullyQualifiedJavaType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<FullyQualifiedJavaType> getSuperInterfaceTypes() {
-        return superInterfaceTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,40 +21,26 @@ import org.mybatis.generator.runtime.common.GeneratedKeyAnnotationUtility;
 import org.mybatis.generator.runtime.mybatis3.javamapper.elements.InsertSelectiveMethodGenerator;
 
 public class AnnotatedInsertSelectiveMethodGenerator extends InsertSelectiveMethodGenerator {
+
     protected AnnotatedInsertSelectiveMethodGenerator(AnnotatedBuilder builder) {
         super(builder);
     }
 
     @Override
     protected JavaMethodParts extraMethodParts() {
-        FullyQualifiedJavaType fqjt = new FullyQualifiedJavaType(introspectedTable.getMyBatis3SqlProviderType());
-
-        String annotation = "@InsertProvider(type=" //$NON-NLS-1$
-                + fqjt.getShortName()
-                + ".class, method=\"" //$NON-NLS-1$
-                + introspectedTable.getInsertSelectiveStatementId()
-                + "\")"; //$NON-NLS-1$
-
-        var builder = new JavaMethodParts.Builder()
-                .withAnnotation(annotation)
-                .withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.InsertProvider")); //$NON-NLS-1$
-
-        introspectedTable.getGeneratedKey()
-                .flatMap(gk -> GeneratedKeyAnnotationUtility.getLegacyJavaGeneratedKeyAnnotation(introspectedTable, gk))
-                .ifPresent(builder::withJavaMethodParts);
-
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class AnnotatedBuilder extends InsertSelectiveMethodGenerator.Builder {
+
         @Override
         protected AnnotatedBuilder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AnnotatedInsertSelectiveMethodGenerator build() {
-            return new AnnotatedInsertSelectiveMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

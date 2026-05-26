@@ -22,21 +22,18 @@ public class CommentGeneratorConfiguration extends TypedPropertyHolder {
     }
 
     public String getImplementationType() {
-        if (configurationType == null || "DEFAULT".equals(configurationType)) { //$NON-NLS-1$
-            return Defaults.DEFAULT_COMMENT_GENERATOR;
-        } else {
-            return configurationType;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends TypedBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public CommentGeneratorConfiguration build() {
-            return new CommentGeneratorConfiguration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

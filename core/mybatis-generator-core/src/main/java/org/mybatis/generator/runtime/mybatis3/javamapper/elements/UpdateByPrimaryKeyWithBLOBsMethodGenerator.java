@@ -18,7 +18,6 @@ package org.mybatis.generator.runtime.mybatis3.javamapper.elements;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
-
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.api.dom.java.Method;
@@ -32,42 +31,23 @@ public class UpdateByPrimaryKeyWithBLOBsMethodGenerator extends AbstractJavaMapp
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!introspectedTable.getRules().generateUpdateByPrimaryKeyWithBLOBs()) {
-            return Optional.empty();
-        }
-
-        Set<FullyQualifiedJavaType> importedTypes = new TreeSet<>();
-        FullyQualifiedJavaType parameterType;
-        if (introspectedTable.getRules().generateRecordWithBLOBsClass()) {
-            parameterType = new FullyQualifiedJavaType(introspectedTable.getRecordWithBLOBsType());
-        } else {
-            parameterType = new FullyQualifiedJavaType(introspectedTable.getBaseRecordType());
-        }
-        String statementId = introspectedTable.getUpdateByPrimaryKeyWithBLOBsStatementId();
-        importedTypes.add(parameterType);
-
-        Method method = buildBasicUpdateByPrimaryKeyMethod(statementId, parameterType);
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, importedTypes);
-
-        return JavaMethodAndImports.withMethod(method)
-                .withImports(importedTypes)
-                .withExtraMethodParts(extraMethodParts())
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientUpdateByPrimaryKeyWithBLOBsMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UpdateByPrimaryKeyWithBLOBsMethodGenerator build() {
-            return new UpdateByPrimaryKeyWithBLOBsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

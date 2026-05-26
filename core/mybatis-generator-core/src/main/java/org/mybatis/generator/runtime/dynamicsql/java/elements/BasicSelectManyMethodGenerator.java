@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -30,7 +29,9 @@ import org.mybatis.generator.runtime.JavaMethodAndImports;
 import org.mybatis.generator.runtime.JavaMethodParts;
 
 public class BasicSelectManyMethodGenerator extends AbstractJavaInterfaceMethodGenerator {
+
     private final FullyQualifiedJavaType recordType;
+
     private final FragmentGenerator fragmentGenerator;
 
     private BasicSelectManyMethodGenerator(Builder builder) {
@@ -41,72 +42,37 @@ public class BasicSelectManyMethodGenerator extends AbstractJavaInterfaceMethodG
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        Set<FullyQualifiedJavaType> imports = new HashSet<>();
-
-        FullyQualifiedJavaType parameterType =
-                new FullyQualifiedJavaType(
-                        "org.mybatis.dynamic.sql.select.render.SelectStatementProvider"); //$NON-NLS-1$
-        FullyQualifiedJavaType adapter =
-                new FullyQualifiedJavaType("org.mybatis.dynamic.sql.util.SqlProviderAdapter"); //$NON-NLS-1$
-        FullyQualifiedJavaType annotation =
-                new FullyQualifiedJavaType("org.apache.ibatis.annotations.SelectProvider"); //$NON-NLS-1$
-
-        imports.add(parameterType);
-        imports.add(adapter);
-        imports.add(annotation);
-
-        imports.add(FullyQualifiedJavaType.getNewListInstance());
-
-        imports.add(recordType);
-        FullyQualifiedJavaType returnType = FullyQualifiedJavaType.getNewListInstance();
-        returnType.addTypeArgument(recordType);
-        Method method = new Method("selectMany"); //$NON-NLS-1$
-        method.setAbstract(true);
-        method.setReturnType(returnType);
-        method.addParameter(new Parameter(parameterType, "selectStatement")); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, imports);
-        method.addAnnotation("@SelectProvider(type=SqlProviderAdapter.class, method=\"select\")"); //$NON-NLS-1$
-
-        JavaMethodAndImports.Builder builder = JavaMethodAndImports.withMethod(method)
-                .withImports(imports);
-
-        JavaMethodParts javaMethodParts;
-        if (introspectedTable.isConstructorBased() || introspectedTable.isRecordBased()) {
-            javaMethodParts = fragmentGenerator.getAnnotatedConstructorArgs();
-        } else {
-            javaMethodParts = fragmentGenerator.getAnnotatedResults();
-        }
-
-        return builder.withExtraMethodParts(javaMethodParts)
-                        .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientBasicSelectManyMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FullyQualifiedJavaType recordType;
-        private @Nullable FragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FullyQualifiedJavaType recordType;
+
+        @Nullable
+        private FragmentGenerator fragmentGenerator;
 
         public Builder withRecordType(FullyQualifiedJavaType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(FragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public BasicSelectManyMethodGenerator build() {
-            return new BasicSelectManyMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

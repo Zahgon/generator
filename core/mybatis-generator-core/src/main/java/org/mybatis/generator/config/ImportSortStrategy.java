@@ -18,9 +18,8 @@ package org.mybatis.generator.config;
 import org.jspecify.annotations.Nullable;
 
 public enum ImportSortStrategy {
-    ECLIPSE("Eclipse"),
-    INTELLIJ("IntelliJ"),
-    DEFAULT("Default");
+
+    ECLIPSE("Eclipse"), INTELLIJ("IntelliJ"), DEFAULT("Default");
 
     private final String alias;
 
@@ -28,13 +27,8 @@ public enum ImportSortStrategy {
         this.alias = alias;
     }
 
-    public static @Nullable ImportSortStrategy getByAlias(String alias) {
-        for (ImportSortStrategy importSortStrategy : values()) {
-            if (importSortStrategy.alias.equalsIgnoreCase(alias)) {
-                return importSortStrategy;
-            }
-        }
-
-        return null;
+    @Nullable
+    public static ImportSortStrategy getByAlias(String alias) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

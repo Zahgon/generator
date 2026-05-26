@@ -18,7 +18,6 @@ package org.mybatis.generator.api.dom.xml.render;
 import java.util.Comparator;
 import java.util.Objects;
 import java.util.stream.Stream;
-
 import org.mybatis.generator.api.Indenter;
 import org.mybatis.generator.api.dom.xml.Attribute;
 import org.mybatis.generator.api.dom.xml.ElementVisitor;
@@ -30,6 +29,7 @@ import org.mybatis.generator.internal.util.CustomCollectors;
 public class ElementRenderer implements ElementVisitor<Stream<String>> {
 
     private final AttributeRenderer attributeRenderer = new AttributeRenderer();
+
     private final Indenter indenter;
 
     public ElementRenderer(Indenter indenter) {
@@ -38,48 +38,37 @@ public class ElementRenderer implements ElementVisitor<Stream<String>> {
 
     @Override
     public Stream<String> visit(TextElement element) {
-        return Stream.of(element.content());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<String> visit(XmlElement element) {
-        if (element.hasChildren()) {
-            return renderWithChildren(element);
-        } else {
-            return renderWithoutChildren(element);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Stream<String> renderWithoutChildren(XmlElement element) {
-        return Stream.of("<" //$NON-NLS-1$
-                + element.getName()
-                + renderAttributes(element)
-                + " />"); //$NON-NLS-1$
+        return Stream.of(//$NON-NLS-1$
+        "<" + element.getName() + renderAttributes(element) + //$NON-NLS-1$
+        " />");
     }
 
     public Stream<String> renderWithChildren(XmlElement element) {
-        return Stream.of(renderOpen(element), renderChildren(element), renderClose(element))
-                .flatMap(s -> s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String renderAttributes(XmlElement element) {
-        return element.getAttributes().stream()
-                .sorted(Comparator.comparing(Attribute::name))
-                .map(attributeRenderer::render)
-                .collect(CustomCollectors.joining(" ", " ", "")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        return element.getAttributes().stream().sorted(Comparator.comparing(Attribute::name)).map(attributeRenderer::render).collect(//$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        CustomCollectors.joining(" ", " ", ""));
     }
 
     private Stream<String> renderOpen(XmlElement element) {
-        return Stream.of("<" //$NON-NLS-1$
-                + element.getName()
-                + renderAttributes(element)
-                + ">"); //$NON-NLS-1$
+        return Stream.of(//$NON-NLS-1$
+        "<" + element.getName() + renderAttributes(element) + //$NON-NLS-1$
+        ">");
     }
 
     private Stream<String> renderChildren(XmlElement element) {
-        return element.getElements().stream()
-                .flatMap(this::renderChild)
-                .map(this::indent);
+        return element.getElements().stream().flatMap(this::renderChild).map(this::indent);
     }
 
     private Stream<String> renderChild(VisitableElement child) {
@@ -91,8 +80,8 @@ public class ElementRenderer implements ElementVisitor<Stream<String>> {
     }
 
     private Stream<String> renderClose(XmlElement element) {
-        return Stream.of("</" //$NON-NLS-1$
-                + element.getName()
-                + ">"); //$NON-NLS-1$
+        return Stream.of(//$NON-NLS-1$
+        "</" + element.getName() + //$NON-NLS-1$
+        ">");
     }
 }

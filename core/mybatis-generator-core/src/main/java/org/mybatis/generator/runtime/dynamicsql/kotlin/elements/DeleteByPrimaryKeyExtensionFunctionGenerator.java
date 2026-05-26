@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
 import org.mybatis.generator.api.dom.kotlin.KotlinFunction;
@@ -28,6 +27,7 @@ import org.mybatis.generator.runtime.KotlinFunctionAndImports;
 public class DeleteByPrimaryKeyExtensionFunctionGenerator extends AbstractKotlinMapperFunctionGenerator {
 
     private final KotlinFragmentGenerator fragmentGenerator;
+
     private final String mapperName;
 
     private DeleteByPrimaryKeyExtensionFunctionGenerator(Builder builder) {
@@ -38,50 +38,37 @@ public class DeleteByPrimaryKeyExtensionFunctionGenerator extends AbstractKotlin
 
     @Override
     public Optional<KotlinFunctionAndImports> generateFunctionAndImports() {
-        if (!introspectedTable.getRules().generateDeleteByPrimaryKeyForDSQL()) {
-            return Optional.empty();
-        }
-
-        Set<String> imports = new HashSet<>();
-
-        KotlinFunction function = KotlinFunction.newOneLineFunction(mapperName + ".deleteByPrimaryKey") //$NON-NLS-1$
-                .withCodeLine("delete {") //$NON-NLS-1$
-                .build();
-
-        commentGenerator.addGeneralFunctionComment(function, introspectedTable, imports);
-
-        return KotlinFunctionAndImports.withFunction(function)
-                .withExtraFunctionParts(fragmentGenerator.getPrimaryKeyWhereClauseAndParameters(false))
-                .withImports(imports)
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(KotlinFunction kotlinFunction, KotlinFile kotlinFile) {
-        return pluginAggregator.clientDeleteByPrimaryKeyMethodGenerated(kotlinFunction, kotlinFile, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends BaseBuilder<Builder> {
-        private @Nullable KotlinFragmentGenerator fragmentGenerator;
-        private @Nullable String mapperName;
+
+        @Nullable
+        private KotlinFragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private String mapperName;
 
         public Builder withFragmentGenerator(KotlinFragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withMapperName(String mapperName) {
-            this.mapperName = mapperName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public DeleteByPrimaryKeyExtensionFunctionGenerator build() {
-            return new DeleteByPrimaryKeyExtensionFunctionGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

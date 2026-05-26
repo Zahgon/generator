@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import org.mybatis.generator.config.ClientGeneratorConfiguration;
 import org.mybatis.generator.exception.InternalException;
 import org.mybatis.generator.runtime.common.RecordModelGenerator;
@@ -33,58 +32,36 @@ import org.mybatis.generator.runtime.mybatis3.xmlmapper.SimpleXMLMapperGenerator
  * @author Jeff Butler
  */
 public class LegacySimpleJavaRuntime extends LegacyJavaRuntime {
+
     protected LegacySimpleJavaRuntime(Builder builder) {
         super(builder);
     }
 
     @Override
     protected void calculateXmlMapperGenerator() {
-        if (context.getSqlMapGeneratorConfiguration().isPresent()) {
-            xmlMapperGenerator = initializeSubBuilder(new SimpleXMLMapperGenerator.Builder()).build();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void calculateClientGenerator(ClientGeneratorConfiguration clientGeneratorConfiguration) {
-        clientGeneratorConfiguration.getLegacyClientType()
-                .map(s -> switch (s) {
-                case XML_MAPPER -> new SimpleJavaMapperGenerator.Builder();
-                case ANNOTATED_MAPPER -> new SimpleAnnotatedMapperGenerator.Builder();
-                default -> throw new InternalException(
-                        getString("ValidationError.31", s.name(), context.getId())); //$NON-NLS-1$
-                })
-                .ifPresent(builder -> {
-                    initializeSubBuilder(builder)
-                            .withProject(clientGeneratorConfiguration.getTargetProject())
-                            .build();
-                    javaGenerators.add(builder.build());
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void calculateJavaModelGenerators() {
-        if (introspectedTable.isRecordBased()) {
-            var javaGenerator =  initializeSubBuilder(new RecordModelGenerator.Builder())
-                    .withProject(getModelProject())
-                    .build();
-            javaGenerators.add(javaGenerator);
-        } else {
-            var javaGenerator = initializeSubBuilder(new SimpleModelGenerator.Builder())
-                    .withProject(getModelProject())
-                    .build();
-            javaGenerators.add(javaGenerator);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends LegacyJavaRuntime.Builder {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public LegacySimpleJavaRuntime build() {
-            return new LegacySimpleJavaRuntime(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

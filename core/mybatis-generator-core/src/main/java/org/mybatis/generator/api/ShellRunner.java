@@ -16,7 +16,6 @@
 package org.mybatis.generator.api;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -26,7 +25,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import org.mybatis.generator.config.Configuration;
 import org.mybatis.generator.config.xml.ConfigurationParser;
 import org.mybatis.generator.exception.InvalidConfigurationException;
@@ -40,105 +38,37 @@ import org.mybatis.generator.internal.util.StringUtility;
  * @author Jeff Butler
  */
 public class ShellRunner {
-    private static final String CONFIG_FILE = "-configfile"; //$NON-NLS-1$
-    private static final String OVERWRITE = "-overwrite"; //$NON-NLS-1$
-    private static final String CONTEXT_IDS = "-contextids"; //$NON-NLS-1$
-    private static final String TABLES = "-tables"; //$NON-NLS-1$
-    private static final String VERBOSE = "-verbose"; //$NON-NLS-1$
+
+    //$NON-NLS-1$
+    private static final String CONFIG_FILE = "-configfile";
+
+    //$NON-NLS-1$
+    private static final String OVERWRITE = "-overwrite";
+
+    //$NON-NLS-1$
+    private static final String CONTEXT_IDS = "-contextids";
+
+    //$NON-NLS-1$
+    private static final String TABLES = "-tables";
+
+    //$NON-NLS-1$
+    private static final String VERBOSE = "-verbose";
+
     private static final String JAVA_MERGE_ENABLED = "-javaMergeEnabled";
-    private static final String HELP_1 = "-?"; //$NON-NLS-1$
-    private static final String HELP_2 = "-h"; //$NON-NLS-1$
+
+    //$NON-NLS-1$
+    private static final String HELP_1 = "-?";
+
+    //$NON-NLS-1$
+    private static final String HELP_2 = "-h";
 
     public static void main(String[] args) {
-        if (args.length == 0) {
-            usage();
-            System.exit(0);
-            return; // only to satisfy the compiler, never returns
-        }
-
-        Map<String, String> arguments = parseCommandLine(args);
-
-        if (arguments.containsKey(HELP_1)) {
-            usage();
-            System.exit(0);
-            return; // only to satisfy the compiler, never returns
-        }
-
-        if (!arguments.containsKey(CONFIG_FILE)) {
-            writeLine(getString("RuntimeError.0")); //$NON-NLS-1$
-            return;
-        }
-
-        List<String> warnings = new ArrayList<>();
-
-        String configfile = arguments.get(CONFIG_FILE);
-        Path configurationFile = Path.of(configfile);
-        if (Files.notExists(configurationFile)) {
-            writeLine(getString("RuntimeError.1", configfile)); //$NON-NLS-1$
-            return;
-        }
-
-        Set<String> fullyQualifiedTables = StringUtility.tokenize(arguments.get(TABLES));
-
-        Set<String> contexts = StringUtility.tokenize(arguments.get(CONTEXT_IDS));
-
-        try {
-            ConfigurationParser cp = new ConfigurationParser();
-            Configuration config = cp.parseConfiguration(configurationFile.toFile());
-            warnings.addAll(cp.getWarnings());
-            boolean overwriteEnabled = arguments.containsKey(OVERWRITE);
-            boolean javaMergeEnabled = arguments.containsKey(JAVA_MERGE_ENABLED);
-
-            ProgressCallback progressCallback = arguments.containsKey(VERBOSE) ? new VerboseProgressCallback()
-                    : null;
-
-            MyBatisGenerator myBatisGenerator = new MyBatisGenerator.Builder()
-                    .withConfiguration(config)
-                    .withShellCallback(new DefaultShellCallback())
-                    .withProgressCallback(progressCallback)
-                    .withContextIds(contexts)
-                    .withFullyQualifiedTableNames(fullyQualifiedTables)
-                    .withJavaFileMergeEnabled(javaMergeEnabled)
-                    .withOverwriteEnabled(overwriteEnabled)
-                    .build();
-
-            warnings.addAll(myBatisGenerator.generateAndWrite());
-        } catch (XMLParserException e) {
-            writeLine(getString("Progress.3")); //$NON-NLS-1$
-            writeLine();
-            writeLine(e.getMessage());
-            for (String error : e.getExtraMessages()) {
-                writeLine(error);
-            }
-            return;
-        } catch (SQLException | IOException e) {
-            e.printStackTrace(System.out);
-            return;
-        } catch (InvalidConfigurationException e) {
-            writeLine(getString("Progress.16")); //$NON-NLS-1$
-            writeLine(e.getMessage());
-            for (String error : e.getExtraMessages()) {
-                writeLine(error);
-            }
-            return;
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-
-        for (String warning : warnings) {
-            writeLine(warning);
-        }
-
-        if (warnings.isEmpty()) {
-            writeLine(getString("Progress.4")); //$NON-NLS-1$
-        } else {
-            writeLine();
-            writeLine(getString("Progress.5")); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void usage() {
-        writeLine(getString("Usage")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        writeLine(getString("Usage"));
     }
 
     private static void writeLine(String message) {
@@ -152,54 +82,59 @@ public class ShellRunner {
     private static Map<String, String> parseCommandLine(String[] args) {
         List<String> errors = new ArrayList<>();
         Map<String, String> arguments = new HashMap<>();
-
         for (int i = 0; i < args.length; i++) {
             if (CONFIG_FILE.equalsIgnoreCase(args[i])) {
                 if ((i + 1) < args.length) {
                     arguments.put(CONFIG_FILE, args[i + 1]);
                 } else {
-                    errors.add(getString("RuntimeError.19", CONFIG_FILE)); //$NON-NLS-1$
+                    //$NON-NLS-1$
+                    errors.add(getString("RuntimeError.19", CONFIG_FILE));
                 }
                 i++;
             } else if (OVERWRITE.equalsIgnoreCase(args[i])) {
-                arguments.put(OVERWRITE, "Y"); //$NON-NLS-1$
+                //$NON-NLS-1$
+                arguments.put(OVERWRITE, "Y");
             } else if (VERBOSE.equalsIgnoreCase(args[i])) {
-                arguments.put(VERBOSE, "Y"); //$NON-NLS-1$
+                //$NON-NLS-1$
+                arguments.put(VERBOSE, "Y");
             } else if (JAVA_MERGE_ENABLED.equalsIgnoreCase(args[i])) {
-                arguments.put(JAVA_MERGE_ENABLED, "Y"); //$NON-NLS-1$
+                //$NON-NLS-1$
+                arguments.put(JAVA_MERGE_ENABLED, "Y");
             } else if (HELP_1.equalsIgnoreCase(args[i])) {
-                arguments.put(HELP_1, "Y"); //$NON-NLS-1$
+                //$NON-NLS-1$
+                arguments.put(HELP_1, "Y");
             } else if (HELP_2.equalsIgnoreCase(args[i])) {
                 // put HELP_1 in the map here too - so we only
                 // have to check for one entry in the mainline
-                arguments.put(HELP_1, "Y"); //$NON-NLS-1$
+                //$NON-NLS-1$
+                arguments.put(HELP_1, "Y");
             } else if (CONTEXT_IDS.equalsIgnoreCase(args[i])) {
                 if ((i + 1) < args.length) {
                     arguments.put(CONTEXT_IDS, args[i + 1]);
                 } else {
-                    errors.add(getString("RuntimeError.19", CONTEXT_IDS)); //$NON-NLS-1$
+                    //$NON-NLS-1$
+                    errors.add(getString("RuntimeError.19", CONTEXT_IDS));
                 }
                 i++;
             } else if (TABLES.equalsIgnoreCase(args[i])) {
                 if ((i + 1) < args.length) {
                     arguments.put(TABLES, args[i + 1]);
                 } else {
-                    errors.add(getString("RuntimeError.19", TABLES)); //$NON-NLS-1$
+                    //$NON-NLS-1$
+                    errors.add(getString("RuntimeError.19", TABLES));
                 }
                 i++;
             } else {
-                errors.add(getString("RuntimeError.20", args[i])); //$NON-NLS-1$
+                //$NON-NLS-1$
+                errors.add(getString("RuntimeError.20", args[i]));
             }
         }
-
         if (!errors.isEmpty()) {
             for (String error : errors) {
                 writeLine(error);
             }
-
             System.exit(-1);
         }
-
         return arguments;
     }
 }

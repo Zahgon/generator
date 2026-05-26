@@ -75,30 +75,7 @@ public class MergeIntoNewJavaFileMerger extends AbstractJavaMerger {
     }
 
     @Override
-    public String performMerge(CustomMemberGatherer customMemberGatherer, ParseResults existingFileParseResults,
-                               ParseResults newFileParseResults) {
-        TypeDeclaration<?> newType = newFileParseResults.typeDeclaration();
-
-        // Delete elements in the new file that match doNotDeleteMembers from the existing file
-        customMemberGatherer.doNotDeleteBodyMembers()
-                .forEach(m -> JavaMergeUtilities.deleteDuplicateMemberIfExists(newType, m));
-
-        // Look for custom imports in the existing file and merge into the new file
-        JavaMergeUtilities
-                .copyMissingImports(existingFileParseResults.compilationUnit(), newFileParseResults.compilationUnit());
-
-        // Add custom body members from the existing file to the new file
-        customMemberGatherer.allCustomBodyMembers().forEach(newType::addMember);
-
-        // Add custom enum constants from the existing file to the new file
-        if (newType.isEnumDeclaration()) {
-            customMemberGatherer.customEnumConstants().forEach(newType.asEnumDeclaration()::addEntry);
-        }
-
-        // Look for custom super interfaces in the existing file and merge into the new file
-        JavaMergeUtilities.copyMissingSuperInterfaces(existingFileParseResults.typeDeclaration(), newType);
-
-        // Return the new (merged) file
-        return printer.print(newFileParseResults.compilationUnit());
+    public String performMerge(CustomMemberGatherer customMemberGatherer, ParseResults existingFileParseResults, ParseResults newFileParseResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.FullyQualifiedKotlinType;
 import org.mybatis.generator.api.dom.kotlin.KotlinArg;
@@ -28,7 +27,9 @@ import org.mybatis.generator.api.dom.kotlin.KotlinFunction;
 import org.mybatis.generator.runtime.KotlinFunctionAndImports;
 
 public class InsertMultipleVarargExtensionFunctionGenerator extends AbstractKotlinMapperFunctionGenerator {
+
     private final FullyQualifiedKotlinType recordType;
+
     private final String mapperName;
 
     private InsertMultipleVarargExtensionFunctionGenerator(Builder builder) {
@@ -39,54 +40,37 @@ public class InsertMultipleVarargExtensionFunctionGenerator extends AbstractKotl
 
     @Override
     public Optional<KotlinFunctionAndImports> generateFunctionAndImports() {
-        if (!introspectedTable.getRules().generateMultipleRowInsertForDSQL()) {
-            return Optional.empty();
-        }
-
-        Set<String> imports = new HashSet<>();
-
-        KotlinFunction function = KotlinFunction.newOneLineFunction(mapperName + ".insertMultiple") //$NON-NLS-1$
-                .withArgument(KotlinArg.newArg("vararg records") //$NON-NLS-1$
-                        .withDataType(recordType.getShortNameWithTypeArguments()) //$NON-NLS-1$ //$NON-NLS-2$
-                        .build())
-                .withCodeLine("insertMultiple(records.toList())") //$NON-NLS-1$
-                .build();
-
-        commentGenerator.addGeneralFunctionComment(function, introspectedTable, imports);
-
-        return KotlinFunctionAndImports.withFunction(function)
-                .withImports(imports)
-                .withImports(recordType.getImportList())
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(KotlinFunction kotlinFunction, KotlinFile kotlinFile) {
-        return pluginAggregator.clientInsertMultipleVarargMethodGenerated(kotlinFunction, kotlinFile,
-                introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends BaseBuilder<Builder> {
-        private @Nullable FullyQualifiedKotlinType recordType;
-        private @Nullable String mapperName;
+
+        @Nullable
+        private FullyQualifiedKotlinType recordType;
+
+        @Nullable
+        private String mapperName;
 
         public Builder withRecordType(FullyQualifiedKotlinType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withMapperName(String mapperName) {
-            this.mapperName = mapperName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public InsertMultipleVarargExtensionFunctionGenerator build() {
-            return new InsertMultipleVarargExtensionFunctionGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -18,13 +18,16 @@ package org.mybatis.generator.api;
 import org.mybatis.generator.api.dom.xml.Document;
 
 public class GeneratedXmlFile extends GeneratedFile {
+
     private final Document document;
+
     private final String fileName;
+
     private final String targetPackage;
+
     private boolean isMergeable;
 
-    public GeneratedXmlFile(Document document, String fileName, String targetPackage, String targetProject,
-                            boolean isMergeable) {
+    public GeneratedXmlFile(Document document, String fileName, String targetPackage, String targetProject, boolean isMergeable) {
         super(targetProject);
         this.document = document;
         this.fileName = fileName;
@@ -34,24 +37,24 @@ public class GeneratedXmlFile extends GeneratedFile {
 
     @Override
     public String getFileName() {
-        return fileName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTargetPackage() {
-        return targetPackage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMergeable() {
-        return isMergeable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Document getDocument() {
-        return document;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMergeable(boolean isMergeable) {
-        this.isMergeable = isMergeable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

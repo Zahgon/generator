@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import org.apache.maven.artifact.DependencyResolutionRequiredException;
 import org.apache.maven.model.Resource;
 import org.apache.maven.plugin.AbstractMojo;
@@ -46,8 +45,7 @@ import org.mybatis.generator.internal.util.messages.Messages;
 /**
  * Goal that generates MyBatis artifacts.
  */
-@Mojo(name = "generate", defaultPhase = LifecyclePhase.GENERATE_SOURCES,
-        requiresDependencyResolution = ResolutionScope.TEST)
+@Mojo(name = "generate", defaultPhase = LifecyclePhase.GENERATE_SOURCES, requiresDependencyResolution = ResolutionScope.TEST)
 public class MyBatisGeneratorMojo extends AbstractMojo {
 
     private final ThreadLocal<@Nullable ClassLoader> savedClassloader = new ThreadLocal<>();
@@ -56,21 +54,22 @@ public class MyBatisGeneratorMojo extends AbstractMojo {
      * Maven Project.
      */
     @Parameter(property = "project", required = true, readonly = true)
-    private @Nullable MavenProject project;
+    @Nullable
+    private MavenProject project;
 
     /**
      * Output Directory.
      */
-    @Parameter(property = "mybatis.generator.outputDirectory",
-            defaultValue = "${project.build.directory}/generated-sources/mybatis-generator", required = true)
-    private @Nullable File outputDirectory;
+    @Parameter(property = "mybatis.generator.outputDirectory", defaultValue = "${project.build.directory}/generated-sources/mybatis-generator", required = true)
+    @Nullable
+    private File outputDirectory;
 
     /**
      * Location of the configuration file.
      */
-    @Parameter(property = "mybatis.generator.configurationFile",
-            defaultValue = "${project.basedir}/src/main/resources/generatorConfig.xml", required = true)
-    private @Nullable File configurationFile;
+    @Parameter(property = "mybatis.generator.configurationFile", defaultValue = "${project.basedir}/src/main/resources/generatorConfig.xml", required = true)
+    @Nullable
+    private File configurationFile;
 
     /**
      * Specifies whether the mojo writes progress messages to the log.
@@ -92,43 +91,50 @@ public class MyBatisGeneratorMojo extends AbstractMojo {
      * supplied also, and jdbcUserId and jdbcPassword may be supplied.
      */
     @Parameter(property = "mybatis.generator.sqlScript")
-    private @Nullable String sqlScript;
+    @Nullable
+    private String sqlScript;
 
     /**
      * JDBC Driver to use if a sql.script.file is specified.
      */
     @Parameter(property = "mybatis.generator.jdbcDriver")
-    private @Nullable String jdbcDriver;
+    @Nullable
+    private String jdbcDriver;
 
     /**
      * JDBC URL to use if a sql.script.file is specified.
      */
     @Parameter(property = "mybatis.generator.jdbcURL")
-    private @Nullable String jdbcURL;
+    @Nullable
+    private String jdbcURL;
 
     /**
      * JDBC user ID to use if a sql.script.file is specified.
      */
     @Parameter(property = "mybatis.generator.jdbcUserId")
-    private @Nullable String jdbcUserId;
+    @Nullable
+    private String jdbcUserId;
 
     /**
      * JDBC password to use if a sql.script.file is specified.
      */
     @Parameter(property = "mybatis.generator.jdbcPassword")
-    private @Nullable String jdbcPassword;
+    @Nullable
+    private String jdbcPassword;
 
     /**
      * Comma-delimited list of table names to generate.
      */
     @Parameter(property = "mybatis.generator.tableNames")
-    private @Nullable String tableNames;
+    @Nullable
+    private String tableNames;
 
     /**
      * Comma-delimited list of contexts to generate.
      */
     @Parameter(property = "mybatis.generator.contexts")
-    private @Nullable String contexts;
+    @Nullable
+    private String contexts;
 
     /**
      * Skip generator.
@@ -162,86 +168,7 @@ public class MyBatisGeneratorMojo extends AbstractMojo {
 
     @Override
     public void execute() throws MojoExecutionException {
-        if (skip) {
-            getLog().info("MyBatis generator is skipped.");
-            return;
-        }
-
-        saveClassLoader();
-
-        calculateClassPath();
-
-        // add resource directories to the classpath.  This is required to support
-        // use of a properties file in the build.  Typically, the properties file
-        // is in the project's source tree, but the plugin classpath does not
-        // include the project classpath.
-        assert project != null;
-        List<Resource> resources = project.getResources();
-        List<String> resourceDirectories = new ArrayList<>();
-        for (Resource resource: resources) {
-            resourceDirectories.add(resource.getDirectory());
-        }
-        ClassLoader cl = ClassloaderUtility.getCustomClassloader(resourceDirectories);
-        ObjectFactory.addExternalClassLoader(cl);
-
-        if (configurationFile == null) {
-            throw new MojoExecutionException(Messages.getString("RuntimeError.0")); //$NON-NLS-1$
-        }
-
-        if (!configurationFile.exists()) {
-            throw new MojoExecutionException(Messages.getString("RuntimeError.1", configurationFile.toString())); //$NON-NLS-1$
-        }
-
-        runScriptIfNecessary();
-
-        Set<String> fullyQualifiedTables = StringUtility.tokenize(tableNames);
-
-        Set<String> contextsToRun = StringUtility.tokenize(contexts);
-
-        List<String> warnings = new ArrayList<>();
-
-        try {
-            ConfigurationParser cp = new ConfigurationParser(project.getProperties());
-            Configuration config = cp.parseConfiguration(configurationFile);
-            warnings.addAll(cp.getWarnings());
-
-            MyBatisGenerator myBatisGenerator = new MyBatisGenerator.Builder()
-                    .withConfiguration(config)
-                    .withShellCallback(new MavenShellCallback(this))
-                    .withProgressCallback(new MavenProgressCallback(getLog(), verbose))
-                    .withContextIds(contextsToRun)
-                    .withFullyQualifiedTableNames(fullyQualifiedTables)
-                    .withOverwriteEnabled(overwrite)
-                    .withJavaFileMergeEnabled(javaMergeEnabled)
-                    .build();
-
-            warnings.addAll(myBatisGenerator.generateAndWrite());
-        } catch (XMLParserException | InvalidConfigurationException e) {
-            for (String error : e.getExtraMessages()) {
-                getLog().error(error);
-            }
-
-            throw new MojoExecutionException(e.getMessage(), e);
-        } catch (SQLException | IOException e) {
-            throw new MojoExecutionException(e.getMessage(), e);
-        } catch (InterruptedException e) {
-            // ignore (will never happen with the DefaultShellCallback)
-        }
-
-        for (String error : warnings) {
-            getLog().warn(error);
-        }
-
-        if (project != null && outputDirectory != null && outputDirectory.exists()) {
-            project.addCompileSourceRoot(outputDirectory.getAbsolutePath());
-
-            Resource resource = new Resource();
-            resource.setDirectory(outputDirectory.getAbsolutePath());
-            resource.addInclude("**/*.xml");
-            project.addResource(resource);
-        }
-
-        restoreClassLoader();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void calculateClassPath() throws MojoExecutionException {
@@ -256,17 +183,14 @@ public class MyBatisGeneratorMojo extends AbstractMojo {
                 if (includeCompileDependencies) {
                     entries.addAll(project.getCompileClasspathElements());
                 }
-
                 if (includeAllDependencies) {
                     entries.addAll(project.getTestClasspathElements());
                 }
-
                 // remove the output directories (target/classes and target/test-classes)
                 // because this mojo runs in the generate-sources phase and
                 // those directories have not been created yet (typically)
                 entries.remove(project.getBuild().getOutputDirectory());
                 entries.remove(project.getBuild().getTestOutputDirectory());
-
                 ClassLoader contextClassLoader = ClassloaderUtility.getCustomClassloader(entries);
                 Thread.currentThread().setContextClassLoader(contextClassLoader);
             } catch (DependencyResolutionRequiredException e) {
@@ -279,21 +203,12 @@ public class MyBatisGeneratorMojo extends AbstractMojo {
         if (sqlScript == null) {
             return;
         }
-
-        SqlScriptRunner scriptRunner = new SqlScriptRunner.Builder()
-                .withSourceFile(sqlScript)
-                .withDriver(jdbcDriver)
-                .withUrl(jdbcURL)
-                .withUserId(jdbcUserId)
-                .withPassword(jdbcPassword)
-                .withLog(getLog())
-                .build();
+        SqlScriptRunner scriptRunner = new SqlScriptRunner.Builder().withSourceFile(sqlScript).withDriver(jdbcDriver).withUrl(jdbcURL).withUserId(jdbcUserId).withPassword(jdbcPassword).withLog(getLog()).build();
         scriptRunner.executeScript();
     }
 
     public File getOutputDirectory() {
-        assert outputDirectory != null;
-        return outputDirectory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void saveClassLoader() {

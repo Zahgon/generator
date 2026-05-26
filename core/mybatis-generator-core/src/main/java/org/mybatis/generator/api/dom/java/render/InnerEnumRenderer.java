@@ -16,11 +16,9 @@
 package org.mybatis.generator.api.dom.java.render;
 
 import static org.mybatis.generator.internal.util.StringUtility.removeLastEmptyLine;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-
 import org.mybatis.generator.api.Indenter;
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.java.InnerEnum;
@@ -34,62 +32,46 @@ public class InnerEnumRenderer extends AbstractJavaRenderer {
     }
 
     public List<String> render(InnerEnum innerEnum, CompilationUnit compilationUnit) {
-        List<String> lines = new ArrayList<>();
-
-        lines.addAll(innerEnum.getJavaDocLines());
-        lines.addAll(innerEnum.getAnnotations());
-        lines.add(renderFirstLine(innerEnum, compilationUnit));
-        lines.addAll(renderEnumConstants(innerEnum));
-        lines.addAll(renderFields(innerEnum.getFields(), compilationUnit));
-        lines.addAll(renderInitializationBlocks(innerEnum.getInitializationBlocks()));
-        lines.addAll(renderClassOrEnumMethods(innerEnum.getMethods(), compilationUnit));
-        lines.addAll(renderInnerTypes(innerEnum, compilationUnit));
-        lines = removeLastEmptyLine(lines);
-
-        lines.add("}"); //$NON-NLS-1$
-
-        return lines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String renderFirstLine(InnerEnum innerEnum, CompilationUnit compilationUnit) {
         StringBuilder sb = new StringBuilder();
-
         sb.append(innerEnum.getVisibility().getValue());
-
         if (innerEnum.isStatic()) {
-            sb.append("static "); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("static ");
         }
-
-        sb.append("enum "); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("enum ");
         sb.append(innerEnum.getType().getShortName());
         sb.append(renderSuperInterfaces(innerEnum, compilationUnit));
-        sb.append(" {"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        sb.append(" {");
         return sb.toString();
     }
 
     private List<String> renderEnumConstants(InnerEnum innerEnum) {
         List<String> answer = new ArrayList<>();
-
         Iterator<String> iter = innerEnum.getEnumConstants().iterator();
         while (iter.hasNext()) {
             String enumConstant = iter.next();
-
             if (iter.hasNext()) {
-                answer.add(indenter.javaIndent(1) + enumConstant + ","); //$NON-NLS-1$
+                //$NON-NLS-1$
+                answer.add(indenter.javaIndent(1) + enumConstant + ",");
             } else {
-                answer.add(indenter.javaIndent(1) + enumConstant + ";"); //$NON-NLS-1$
+                //$NON-NLS-1$
+                answer.add(indenter.javaIndent(1) + enumConstant + ";");
             }
         }
-
-        answer.add(""); //$NON-NLS-1$
+        //$NON-NLS-1$
+        answer.add("");
         return answer;
     }
 
     // should return an empty string if no super interfaces
     private String renderSuperInterfaces(InnerEnum innerEnum, CompilationUnit compilationUnit) {
-        return innerEnum.getSuperInterfaceTypes().stream()
-                .map(tp -> JavaDomUtils.calculateTypeName(compilationUnit, tp))
-                .collect(CustomCollectors.joining(", ", " implements ", "")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        return innerEnum.getSuperInterfaceTypes().stream().map(tp -> JavaDomUtils.calculateTypeName(compilationUnit, tp)).collect(//$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        CustomCollectors.joining(", ", " implements ", ""));
     }
 }

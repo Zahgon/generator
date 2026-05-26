@@ -56,6 +56,7 @@ import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
  * @author Jeff Butler
  */
 public class RulesDelegate implements Rules {
+
     protected final Rules rules;
 
     public RulesDelegate(Rules rules) {
@@ -64,156 +65,156 @@ public class RulesDelegate implements Rules {
 
     @Override
     public FullyQualifiedJavaType calculateAllFieldsClass() {
-        return rules.calculateAllFieldsClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateBaseRecordClass() {
-        return rules.generateBaseRecordClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateBaseResultMap() {
-        return rules.generateBaseResultMap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateCountByExample() {
-        return rules.generateCountByExample();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateDeleteByExample() {
-        return rules.generateDeleteByExample();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateDeleteByPrimaryKey() {
-        return rules.generateDeleteByPrimaryKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateExampleClass() {
-        return rules.generateExampleClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateInsert() {
-        return rules.generateInsert();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateInsertSelective() {
-        return rules.generateInsertSelective();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generatePrimaryKeyClass() {
-        return rules.generatePrimaryKeyClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateRecordWithBLOBsClass() {
-        return rules.generateRecordWithBLOBsClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateResultMapWithBLOBs() {
-        return rules.generateResultMapWithBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateSelectByExampleWithBLOBs() {
-        return rules.generateSelectByExampleWithBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateSelectByExampleWithoutBLOBs() {
-        return rules.generateSelectByExampleWithoutBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateSelectByPrimaryKey() {
-        return rules.generateSelectByPrimaryKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateSQLExampleWhereClause() {
-        return rules.generateSQLExampleWhereClause();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateMyBatis3UpdateByExampleWhereClause() {
-        return rules.generateMyBatis3UpdateByExampleWhereClause();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByExampleSelective() {
-        return rules.generateUpdateByExampleSelective();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByExampleWithBLOBs() {
-        return rules.generateUpdateByExampleWithBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByExampleWithoutBLOBs() {
-        return rules.generateUpdateByExampleWithoutBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByPrimaryKeySelective() {
-        return rules.generateUpdateByPrimaryKeySelective();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByPrimaryKeyWithBLOBs() {
-        return rules.generateUpdateByPrimaryKeyWithBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByPrimaryKeyWithoutBLOBs() {
-        return rules.generateUpdateByPrimaryKeyWithoutBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntrospectedTable getIntrospectedTable() {
-        return rules.getIntrospectedTable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateBaseColumnList() {
-        return rules.generateBaseColumnList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateBlobColumnList() {
-        return rules.generateBlobColumnList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateClient() {
-        return rules.generateClient();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateDeleteByPrimaryKeyForDSQL() {
-        return rules.generateDeleteByPrimaryKeyForDSQL();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateMultipleRowInsertForDSQL() {
-        return rules.generateMultipleRowInsertForDSQL();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateSelectByPrimaryKeyForDSQL() {
-        return rules.generateSelectByPrimaryKeyForDSQL();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByPrimaryKeyForDSQL() {
-        return rules.generateUpdateByPrimaryKeyForDSQL();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

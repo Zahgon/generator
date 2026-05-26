@@ -26,6 +26,7 @@ import org.mybatis.generator.api.ProgressCallback;
 public class MavenProgressCallback implements ProgressCallback {
 
     private final Log log;
+
     private final boolean verbose;
 
     public MavenProgressCallback(Log log, boolean verbose) {
@@ -36,8 +37,6 @@ public class MavenProgressCallback implements ProgressCallback {
 
     @Override
     public void startTask(String subTaskName) {
-        if (verbose) {
-            log.info(subTaskName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

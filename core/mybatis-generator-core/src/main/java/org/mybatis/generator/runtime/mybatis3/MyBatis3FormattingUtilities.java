@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3;
 
 import static org.mybatis.generator.internal.util.StringUtility.escapeStringForJava;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
@@ -27,26 +26,15 @@ public class MyBatis3FormattingUtilities {
         super();
     }
 
-    public static final FullyQualifiedJavaType BUILDER_IMPORT =
-            new FullyQualifiedJavaType("org.apache.ibatis.jdbc.SQL"); //$NON-NLS-1$
+    public static final FullyQualifiedJavaType BUILDER_IMPORT = //$NON-NLS-1$
+    new FullyQualifiedJavaType("org.apache.ibatis.jdbc.SQL");
 
     public static String getParameterClause(IntrospectedColumn introspectedColumn) {
-        return getParameterClause(introspectedColumn, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getParameterClause(IntrospectedColumn introspectedColumn, @Nullable String prefix) {
-        StringBuilder sb = new StringBuilder();
-
-        sb.append("#{"); //$NON-NLS-1$
-        sb.append(introspectedColumn.getJavaProperty(prefix));
-        sb.append(",jdbcType="); //$NON-NLS-1$
-        sb.append(introspectedColumn.getJdbcTypeName());
-
-        introspectedColumn.getTypeHandler().ifPresent(th -> sb.append(",typeHandler=").append(th)); //$NON-NLS-1$
-
-        sb.append('}');
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,39 +47,15 @@ public class MyBatis3FormattingUtilities {
      * @return the proper phrase
      */
     public static String getSelectListPhrase(IntrospectedColumn introspectedColumn) {
-        return introspectedColumn.getTableAlias().map(a -> {
-            StringBuilder sb = new StringBuilder();
-
-            sb.append(getAliasedEscapedColumnName(introspectedColumn));
-            sb.append(" as "); //$NON-NLS-1$
-            if (introspectedColumn.isColumnNameDelimited()) {
-                sb.append(introspectedColumn.getContext().getBeginningDelimiter());
-            }
-            sb.append(a);
-            sb.append('_');
-            sb.append(introspectedColumn.getActualColumnName());
-            if (introspectedColumn.isColumnNameDelimited()) {
-                sb.append(introspectedColumn.getContext().getEndingDelimiter());
-            }
-            return sb.toString();
-        }).orElseGet(() -> getEscapedColumnName(introspectedColumn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getEscapedColumnName(IntrospectedColumn introspectedColumn) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(introspectedColumn.getActualColumnName());
-
-        if (introspectedColumn.isColumnNameDelimited()) {
-            sb.insert(0, introspectedColumn.getContext().getBeginningDelimiter());
-            sb.append(introspectedColumn.getContext().getEndingDelimiter());
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getAliasedEscapedColumnName(IntrospectedColumn introspectedColumn) {
-        return introspectedColumn.getTableAlias().map(a -> a + '.' + getEscapedColumnName(introspectedColumn))
-                .orElseGet(() -> getEscapedColumnName(introspectedColumn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,20 +72,7 @@ public class MyBatis3FormattingUtilities {
      * @return the aliased column name
      */
     public static String getAliasedActualColumnName(IntrospectedColumn introspectedColumn) {
-        StringBuilder sb = new StringBuilder();
-        introspectedColumn.getTableAlias().ifPresent(a -> sb.append(a).append('.'));
-
-        if (introspectedColumn.isColumnNameDelimited()) {
-            sb.append(escapeStringForJava(introspectedColumn.getContext().getBeginningDelimiter()));
-        }
-
-        sb.append(introspectedColumn.getActualColumnName());
-
-        if (introspectedColumn.isColumnNameDelimited()) {
-            sb.append(escapeStringForJava(introspectedColumn.getContext().getEndingDelimiter()));
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +85,6 @@ public class MyBatis3FormattingUtilities {
      * @return the renamed column name
      */
     public static String getRenamedColumnNameForResultMap(IntrospectedColumn introspectedColumn) {
-        return introspectedColumn.getTableAlias().map(a -> a + '_' + introspectedColumn.getActualColumnName())
-                .orElseGet(introspectedColumn::getActualColumnName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,12 +16,12 @@
 package org.mybatis.generator.api.dom.xml;
 
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 
 public class Document {
 
-    private @Nullable DocType docType;
+    @Nullable
+    private DocType docType;
 
     private final XmlElement rootElement;
 
@@ -40,10 +40,10 @@ public class Document {
     }
 
     public XmlElement getRootElement() {
-        return rootElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<DocType> getDocType() {
-        return Optional.ofNullable(docType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,7 +20,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 
 public class Method extends JavaElement {
@@ -29,7 +28,8 @@ public class Method extends JavaElement {
 
     private boolean constructor;
 
-    private @Nullable FullyQualifiedJavaType returnType;
+    @Nullable
+    private FullyQualifiedJavaType returnType;
 
     private String name;
 
@@ -78,126 +78,126 @@ public class Method extends JavaElement {
     }
 
     public List<String> getBodyLines() {
-        return bodyLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addBodyLine(String line) {
-        bodyLines.add(line);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addBodyLine(int index, String line) {
-        bodyLines.add(index, line);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addBodyLines(Collection<String> lines) {
-        bodyLines.addAll(lines);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addBodyLines(int index, Collection<String> lines) {
-        bodyLines.addAll(index, lines);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isConstructor() {
-        return constructor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConstructor(boolean constructor) {
-        this.constructor = constructor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TypeParameter> getTypeParameters() {
-        return typeParameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTypeParameter(TypeParameter typeParameter) {
-        typeParameters.add(typeParameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTypeParameter(int index, TypeParameter typeParameter) {
-        typeParameters.add(index, typeParameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Parameter> getParameters() {
-        return Collections.unmodifiableList(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addParameter(Parameter parameter) {
-        parameters.add(parameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addParameter(int index, Parameter parameter) {
-        parameters.add(index, parameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<FullyQualifiedJavaType> getReturnType() {
-        return Optional.ofNullable(returnType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReturnType(FullyQualifiedJavaType returnType) {
-        this.returnType = returnType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<FullyQualifiedJavaType> getExceptions() {
-        return Collections.unmodifiableList(exceptions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addException(FullyQualifiedJavaType exception) {
-        exceptions.add(exception);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSynchronized() {
-        return isSynchronized;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSynchronized(boolean isSynchronized) {
-        this.isSynchronized = isSynchronized;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNative() {
-        return isNative;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNative(boolean isNative) {
-        this.isNative = isNative;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDefault() {
-        return isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefault(boolean isDefault) {
-        this.isDefault = isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbstract() {
-        return isAbstract;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAbstract(boolean isAbstract) {
-        this.isAbstract = isAbstract;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isFinal() {
-        return isFinal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFinal(boolean isFinal) {
-        this.isFinal = isFinal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getReturnTypeAnnotations() {
-        return Collections.unmodifiableList(returnTypeAnnotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addReturnTypeAnnotation(String annotation) {
-        returnTypeAnnotations.add(annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

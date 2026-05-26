@@ -16,14 +16,12 @@
 package org.mybatis.generator.codegen;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.JavaTypeResolver;
@@ -33,9 +31,13 @@ import org.mybatis.generator.internal.ObjectFactory;
 import org.mybatis.generator.internal.db.DatabaseIntrospector;
 
 public class IntrospectionEngine {
+
     private final CalculatedContextValues contextValues;
+
     private final ProgressCallback progressCallback;
+
     private final List<String> warnings;
+
     private final Set<String> fullyQualifiedTableNames;
 
     protected IntrospectionEngine(Builder builder) {
@@ -59,47 +61,19 @@ public class IntrospectionEngine {
      * @throws InterruptedException
      *             if the progress callback reports a cancel
      */
-    public List<IntrospectedTable> introspectTables()
-            throws SQLException, InterruptedException {
-
-        List<IntrospectedTable> introspectedTables = new ArrayList<>();
-        JavaTypeResolver javaTypeResolver = ObjectFactory.createJavaTypeResolver(contextValues.context(), warnings);
-
-        try (Connection connection = ConnectionUtility.getConnection(contextValues.context())) {
-            progressCallback.startTask(getString("Progress.0")); //$NON-NLS-1$
-
-            DatabaseIntrospector databaseIntrospector = new DatabaseIntrospector(
-                    contextValues.context(), connection.getMetaData(), javaTypeResolver);
-
-            for (TableConfiguration tc : contextValues.context().tableConfigurations()) {
-                if (!shouldIntrospect(tc)) {
-                    continue;
-                }
-
-                progressCallback.startTask(getString("Progress.1", tc.getFullyQualifiedName())); //$NON-NLS-1$
-                List<IntrospectedTable> tables = databaseIntrospector
-                        .introspectTables(tc, contextValues.knownRuntime());
-                introspectedTables.addAll(tables);
-
-                progressCallback.checkCancel();
-            }
-
-            warnings.addAll(databaseIntrospector.getWarnings());
-        }
-
-        return introspectedTables;
+    public List<IntrospectedTable> introspectTables() throws SQLException, InterruptedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean shouldIntrospect(TableConfiguration tc) {
         if (isTableExcluded(tc.getFullyQualifiedName())) {
             return false;
         }
-
         if (contextValues.knownRuntime().isLegacyMyBatis3Based() && !tc.areAnyStatementsEnabled()) {
-            warnings.add(getString("Warning.0", tc.getFullyQualifiedName())); //$NON-NLS-1$
+            //$NON-NLS-1$
+            warnings.add(getString("Warning.0", tc.getFullyQualifiedName()));
             return false;
         }
-
         return true;
     }
 
@@ -111,29 +85,33 @@ public class IntrospectionEngine {
         if (fullyQualifiedTableNames.isEmpty()) {
             return true;
         }
-
         return fullyQualifiedTableNames.contains(tableName);
     }
 
     public static class Builder {
-        private @Nullable CalculatedContextValues contextValues;
-        private @Nullable ProgressCallback progressCallback;
-        private @Nullable List<String> warnings;
-        private @Nullable Set<String> fullyQualifiedTableNames;
+
+        @Nullable
+        private CalculatedContextValues contextValues;
+
+        @Nullable
+        private ProgressCallback progressCallback;
+
+        @Nullable
+        private List<String> warnings;
+
+        @Nullable
+        private Set<String> fullyQualifiedTableNames;
 
         public Builder withContextValues(CalculatedContextValues contextValues) {
-            this.contextValues = contextValues;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withProgressCallback(ProgressCallback progressCallback) {
-            this.progressCallback = progressCallback;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withWarnings(List<String> warnings) {
-            this.warnings = warnings;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -147,16 +125,14 @@ public class IntrospectionEngine {
          *            the Set is empty, then all tables in the configuration
          *            will be used for code generation.
          *
-         *
          * @return this builder
          */
         public Builder withFullyQualifiedTableNames(Set<String> fullyQualifiedTableNames) {
-            this.fullyQualifiedTableNames = fullyQualifiedTableNames;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public IntrospectionEngine build() {
-            return new IntrospectionEngine(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -16,7 +16,6 @@
 package org.mybatis.generator.maven;
 
 import java.io.File;
-
 import org.mybatis.generator.exception.ShellException;
 import org.mybatis.generator.internal.DefaultShellCallback;
 
@@ -26,6 +25,7 @@ import org.mybatis.generator.internal.DefaultShellCallback;
  * @author Jeff Butler
  */
 public class MavenShellCallback extends DefaultShellCallback {
+
     private final MyBatisGeneratorMojo mybatisGeneratorMojo;
 
     public MavenShellCallback(MyBatisGeneratorMojo mybatisGeneratorMojo) {
@@ -34,8 +34,6 @@ public class MavenShellCallback extends DefaultShellCallback {
 
     @Override
     public File getDirectory(String targetProject, String targetPackage) throws ShellException {
-        var calculatedTargetProject = ShellCallbackUtilities.calculateTargetProject(targetProject,
-                mybatisGeneratorMojo.getOutputDirectory());
-        return super.getDirectory(calculatedTargetProject, targetPackage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

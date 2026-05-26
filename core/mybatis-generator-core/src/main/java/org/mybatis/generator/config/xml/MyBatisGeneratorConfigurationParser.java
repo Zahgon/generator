@@ -19,7 +19,6 @@ import static org.mybatis.generator.internal.util.StringUtility.isTrue;
 import static org.mybatis.generator.internal.util.StringUtility.parseNullableBoolean;
 import static org.mybatis.generator.internal.util.StringUtility.trimToNull;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -29,7 +28,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Properties;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.IndentType;
 import org.mybatis.generator.config.ClientGeneratorConfiguration;
@@ -70,8 +68,11 @@ import org.w3c.dom.NodeList;
  * @author Jeff Butler
  */
 public class MyBatisGeneratorConfigurationParser {
+
     private final Properties extraProperties;
+
     private final Properties configurationProperties;
+
     private final List<String> warnings;
 
     public MyBatisGeneratorConfigurationParser(@Nullable Properties extraProperties, List<String> warnings) {
@@ -81,65 +82,22 @@ public class MyBatisGeneratorConfigurationParser {
     }
 
     public Configuration parseConfiguration(Element rootNode) throws XMLParserException {
-        Configuration.Builder configurationBuilder = new Configuration.Builder();
-
-        NodeList nodeList = rootNode.getChildNodes();
-        for (int i = 0; i < nodeList.getLength(); i++) {
-            Node childNode = nodeList.item(i);
-
-            if (childNode.getNodeType() != Node.ELEMENT_NODE) {
-                continue;
-            }
-
-            switch (childNode.getNodeName()) {
-            case "properties" -> //$NON-NLS-1$
-                    parsePropertiesElement(childNode);
-            case "classPathEntry" -> //$NON-NLS-1$
-                    configurationBuilder.withClassPathEntry(parseClassPathEntry(childNode));
-            case "context" -> //$NON-NLS-1$
-                    configurationBuilder.withContext(parseContext(childNode));
-            case "indentationConfiguration" -> //$NON-NLS-1$
-                    configurationBuilder.withIndentationConfiguration(parseIndentationConfiguration(childNode));
-            case "javaMergeConfiguration" -> //$NON-NLS-1$
-                    configurationBuilder.withJavaMergeConfiguration(parseJavaMergeConfiguration(childNode));
-            default -> {
-                // Ignore unrecognized elements
-            }
-            }
-        }
-
-        return configurationBuilder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void parsePropertiesElement(Node node) throws XMLParserException {
-        NullableProperties attributes = parseAttributes(node);
-        String resource = attributes.getProperty("resource"); //$NON-NLS-1$
-        String url = attributes.getProperty("url"); //$NON-NLS-1$
-
-        if (resource == null && url == null) {
-            throw new XMLParserException(getString("RuntimeError.14")); //$NON-NLS-1$
-        }
-
-        if (resource != null && url != null) {
-            throw new XMLParserException(getString("RuntimeError.14")); //$NON-NLS-1$
-        }
-
-        if (resource != null) {
-            loadPropertiesFromResource(resource);
-        } else {
-            loadPropertiesFromURL(url);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void loadPropertiesFromResource(String resource) throws XMLParserException {
         try {
-            URL resourceUrl = ObjectFactory.getResource(resource)
-                    .orElseThrow(() -> new XMLParserException(getString("RuntimeError.15", resource)));
+            URL resourceUrl = ObjectFactory.getResource(resource).orElseThrow(() -> new XMLParserException(getString("RuntimeError.15", resource)));
             InputStream inputStream = resourceUrl.openConnection().getInputStream();
             configurationProperties.load(inputStream);
             inputStream.close();
         } catch (IOException e) {
-            throw new XMLParserException(getString("RuntimeError.16", resource)); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new XMLParserException(getString("RuntimeError.16", resource));
         }
     }
 
@@ -150,452 +108,236 @@ public class MyBatisGeneratorConfigurationParser {
             configurationProperties.load(inputStream);
             inputStream.close();
         } catch (IOException e) {
-            throw new XMLParserException(getString("RuntimeError.17", url)); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new XMLParserException(getString("RuntimeError.17", url));
         }
     }
 
     private Context parseContext(Node node) {
         NullableProperties attributes = parseAttributes(node);
-        String defaultModelType = attributes.getProperty("defaultModelType"); //$NON-NLS-1$
-        String targetRuntime = attributes.getProperty("targetRuntime"); //$NON-NLS-1$
-        String introspectedColumnImpl = attributes.getProperty("introspectedColumnImpl"); //$NON-NLS-1$
-        String id = attributes.getProperty("id"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        String defaultModelType = attributes.getProperty("defaultModelType");
+        //$NON-NLS-1$
+        String targetRuntime = attributes.getProperty("targetRuntime");
+        //$NON-NLS-1$
+        String introspectedColumnImpl = attributes.getProperty("introspectedColumnImpl");
+        //$NON-NLS-1$
+        String id = attributes.getProperty("id");
         assert id != null;
-        ModelType dmt =
-                defaultModelType == null ? null : ModelType.getModelType(defaultModelType);
-
-        Context.Builder builder = new Context.Builder()
-                .withId(id)
-                .withDefaultModelType(dmt)
-                .withIntrospectedColumnImpl(introspectedColumnImpl)
-                .withTargetRuntime(targetRuntime);
-
+        ModelType dmt = defaultModelType == null ? null : ModelType.getModelType(defaultModelType);
+        Context.Builder builder = new Context.Builder().withId(id).withDefaultModelType(dmt).withIntrospectedColumnImpl(introspectedColumnImpl).withTargetRuntime(targetRuntime);
         NodeList nodeList = node.getChildNodes();
         for (int i = 0; i < nodeList.getLength(); i++) {
             Node childNode = nodeList.item(i);
-
             if (childNode.getNodeType() != Node.ELEMENT_NODE) {
                 continue;
             }
-
-            switch (childNode.getNodeName()) {
-            case "property" ->  //$NON-NLS-1$
+            switch(childNode.getNodeName()) {
+                case //$NON-NLS-1$
+                "property" ->
                     parseProperty(childNode).ifPresent(builder::withProperty);
-            case "plugin" ->  //$NON-NLS-1$
+                case //$NON-NLS-1$
+                "plugin" ->
                     builder.withPluginConfiguration(parsePlugin(childNode));
-            case "commentGenerator" ->  //$NON-NLS-1$
+                case //$NON-NLS-1$
+                "commentGenerator" ->
                     builder.withCommentGeneratorConfiguration(parseCommentGenerator(childNode));
-            case "jdbcConnection" ->  //$NON-NLS-1$
+                case //$NON-NLS-1$
+                "jdbcConnection" ->
                     builder.withJdbcConnectionConfiguration(parseJdbcConnection(childNode));
-            case "connectionFactory" ->  //$NON-NLS-1$
+                case //$NON-NLS-1$
+                "connectionFactory" ->
                     builder.withConnectionFactoryConfiguration(parseConnectionFactory(childNode));
-            case "modelGenerator" ->  //$NON-NLS-1$
+                case //$NON-NLS-1$
+                "modelGenerator" ->
                     builder.withModelGeneratorConfiguration(parseModelGenerator(childNode));
-            case "javaModelGenerator" -> { //$NON-NLS-1$
-                warnings.add(getString("Warning.33")); //$NON-NLS-1$
-                builder.withModelGeneratorConfiguration(parseModelGenerator(childNode));
-            }
-            case "javaTypeResolver" ->  //$NON-NLS-1$
+                case "javaModelGenerator" ->
+                    {
+                        //$NON-NLS-1$
+                        //$NON-NLS-1$
+                        warnings.add(getString("Warning.33"));
+                        builder.withModelGeneratorConfiguration(parseModelGenerator(childNode));
+                    }
+                case //$NON-NLS-1$
+                "javaTypeResolver" ->
                     builder.withJavaTypeResolverConfiguration(parseJavaTypeResolver(childNode));
-            case "sqlMapGenerator" ->  //$NON-NLS-1$
+                case //$NON-NLS-1$
+                "sqlMapGenerator" ->
                     builder.withSqlMapGeneratorConfiguration(parseSqlMapGenerator(childNode));
-            case "clientGenerator" ->  //$NON-NLS-1$
+                case //$NON-NLS-1$
+                "clientGenerator" ->
                     builder.withClientGeneratorConfiguration(parseClientGenerator(childNode, id));
-            case "javaClientGenerator" -> { //$NON-NLS-1$
-                warnings.add(getString("Warning.34")); //$NON-NLS-1$
-                builder.withClientGeneratorConfiguration(parseClientGenerator(childNode, id));
-            }
-            case "table" ->  //$NON-NLS-1$
+                case "javaClientGenerator" ->
+                    {
+                        //$NON-NLS-1$
+                        //$NON-NLS-1$
+                        warnings.add(getString("Warning.34"));
+                        builder.withClientGeneratorConfiguration(parseClientGenerator(childNode, id));
+                    }
+                case //$NON-NLS-1$
+                "table" ->
                     builder.withTableConfiguration(parseTable(childNode));
-            default -> {
-                // Ignore unrecognized elements
-            }
+                default ->
+                    {
+                        // Ignore unrecognized elements
+                    }
             }
         }
-
         return builder.build();
     }
 
     protected SqlMapGeneratorConfiguration parseSqlMapGenerator(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        String targetPackage = attributes.getProperty("targetPackage"); //$NON-NLS-1$
-        String targetProject = attributes.getProperty("targetProject"); //$NON-NLS-1$
-        Properties properties = parseProperties(node.getChildNodes());
-        return new SqlMapGeneratorConfiguration.Builder()
-                .withTargetPackage(targetPackage)
-                .withTargetProject(targetProject)
-                .withProperties(properties)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TableConfiguration parseTable(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        String catalog = attributes.getProperty("catalog"); //$NON-NLS-1$
-        String schema = attributes.getProperty("schema"); //$NON-NLS-1$
-        String tableName = attributes.getProperty("tableName"); //$NON-NLS-1$
-        String domainObjectName = attributes.getProperty("domainObjectName"); //$NON-NLS-1$
-        String alias = attributes.getProperty("alias"); //$NON-NLS-1$
-        String modelType = attributes.getProperty("modelType"); //$NON-NLS-1$
-        String mapperName = attributes.getProperty("mapperName"); //$NON-NLS-1$
-        String sqlProviderName = attributes.getProperty("sqlProviderName"); //$NON-NLS-1$
-
-        TableConfiguration.Builder builder = new TableConfiguration.Builder()
-                .withModelType(modelType)
-                .withCatalog(catalog)
-                .withSchema(schema)
-                .withTableName(tableName)
-                .withDomainObjectName(domainObjectName)
-                .withAlias(alias)
-                .withMapperName(mapperName)
-                .withSqlProviderName(sqlProviderName);
-
-        String enableInsert = attributes.getProperty("enableInsert"); //$NON-NLS-1$
-        if (enableInsert != null) {
-            builder.withInsertStatementEnabled(isTrue(enableInsert));
-        }
-
-        String enableSelectByPrimaryKey = attributes.getProperty("enableSelectByPrimaryKey"); //$NON-NLS-1$
-        if (enableSelectByPrimaryKey != null) {
-            builder.withSelectByPrimaryKeyStatementEnabled(isTrue(enableSelectByPrimaryKey));
-        }
-
-        String enableSelectByExample = attributes.getProperty("enableSelectByExample"); //$NON-NLS-1$
-        if (enableSelectByExample != null) {
-            builder.withSelectByExampleStatementEnabled(isTrue(enableSelectByExample));
-        }
-
-        String enableUpdateByPrimaryKey = attributes.getProperty("enableUpdateByPrimaryKey"); //$NON-NLS-1$
-        if (enableUpdateByPrimaryKey != null) {
-            builder.withUpdateByPrimaryKeyStatementEnabled(isTrue(enableUpdateByPrimaryKey));
-        }
-
-        String enableDeleteByPrimaryKey = attributes.getProperty("enableDeleteByPrimaryKey"); //$NON-NLS-1$
-        if (enableDeleteByPrimaryKey != null) {
-            builder.withDeleteByPrimaryKeyStatementEnabled(isTrue(enableDeleteByPrimaryKey));
-        }
-
-        String enableDeleteByExample = attributes.getProperty("enableDeleteByExample"); //$NON-NLS-1$
-        if (enableDeleteByExample != null) {
-            builder.withDeleteByExampleStatementEnabled(isTrue(enableDeleteByExample));
-        }
-
-        String enableCountByExample = attributes.getProperty("enableCountByExample"); //$NON-NLS-1$
-        if (enableCountByExample != null) {
-            builder.withCountByExampleStatementEnabled(isTrue(enableCountByExample));
-        }
-
-        String enableUpdateByExample = attributes.getProperty("enableUpdateByExample"); //$NON-NLS-1$
-        if (enableUpdateByExample != null) {
-            builder.withUpdateByExampleStatementEnabled(isTrue(enableUpdateByExample));
-        }
-
-        String escapeWildcards = attributes.getProperty("escapeWildcards"); //$NON-NLS-1$
-        if (escapeWildcards != null) {
-            builder.withWildcardEscapingEnabled(isTrue(escapeWildcards));
-        }
-
-        String delimitIdentifiers = attributes.getProperty("delimitIdentifiers"); //$NON-NLS-1$
-        if (delimitIdentifiers != null) {
-            builder.withDelimitIdentifiers(isTrue(delimitIdentifiers));
-        }
-
-        String delimitAllColumns = attributes.getProperty("delimitAllColumns"); //$NON-NLS-1$
-        if (delimitAllColumns != null) {
-            builder.withAllColumnDelimitingEnabled(isTrue(delimitAllColumns));
-        }
-
-        NodeList nodeList = node.getChildNodes();
-        for (int i = 0; i < nodeList.getLength(); i++) {
-            Node childNode = nodeList.item(i);
-
-            if (childNode.getNodeType() != Node.ELEMENT_NODE) {
-                continue;
-            }
-
-            switch (childNode.getNodeName()) {
-            case "property" ->  //$NON-NLS-1$
-                    parseProperty(childNode).ifPresent(builder::withProperty);
-            case "columnOverride" ->  //$NON-NLS-1$
-                    builder.withColumnOverride(parseColumnOverride(childNode));
-            case "ignoreColumn" ->  //$NON-NLS-1$
-                    builder.withIgnoredColumn(parseIgnoreColumn(childNode));
-            case "ignoreColumnsByRegex" ->  //$NON-NLS-1$
-                    builder.withIgnoredColumnPattern(parseIgnoreColumnByRegex(childNode));
-            case "generatedKey" ->  //$NON-NLS-1$
-                    builder.withGeneratedKey(parseGeneratedKey(childNode));
-            case "domainObjectRenamingRule" ->  //$NON-NLS-1$
-                    builder.withDomainObjectRenamingRule(parseDomainObjectRenamingRule(childNode));
-            case "columnRenamingRule" ->  //$NON-NLS-1$
-                    builder.withColumnRenamingRule(parseColumnRenamingRule(childNode));
-            default -> {
-                // Ignore unrecognized elements
-            }
-            }
-        }
-
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ColumnOverride parseColumnOverride(Node node) {
         NullableProperties attributes = parseAttributes(node);
-        String column = attributes.getProperty("column"); //$NON-NLS-1$
-        String javaProperty = attributes.getProperty("property"); //$NON-NLS-1$
-        String javaType = attributes.getProperty("javaType"); //$NON-NLS-1$
-        String jdbcType = attributes.getProperty("jdbcType"); //$NON-NLS-1$
-        String typeHandler = attributes.getProperty("typeHandler"); //$NON-NLS-1$
-        String delimitedColumnName = attributes.getProperty("delimitedColumnName"); //$NON-NLS-1$
-        String isGeneratedAlways = attributes.getProperty("isGeneratedAlways"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        String column = attributes.getProperty("column");
+        //$NON-NLS-1$
+        String javaProperty = attributes.getProperty("property");
+        //$NON-NLS-1$
+        String javaType = attributes.getProperty("javaType");
+        //$NON-NLS-1$
+        String jdbcType = attributes.getProperty("jdbcType");
+        //$NON-NLS-1$
+        String typeHandler = attributes.getProperty("typeHandler");
+        //$NON-NLS-1$
+        String delimitedColumnName = attributes.getProperty("delimitedColumnName");
+        //$NON-NLS-1$
+        String isGeneratedAlways = attributes.getProperty("isGeneratedAlways");
         Properties properties = parseProperties(node.getChildNodes());
-
-        return new ColumnOverride.Builder()
-                .withColumnName(column)
-                .withJavaProperty(javaProperty)
-                .withJavaType(javaType)
-                .withJdbcType(jdbcType)
-                .withTypeHandler(typeHandler)
-                .withColumnNameDelimited(parseNullableBoolean(delimitedColumnName))
-                .withGeneratedAlways(isTrue(isGeneratedAlways))
-                .withProperties(properties)
-                .build();
+        return new ColumnOverride.Builder().withColumnName(column).withJavaProperty(javaProperty).withJavaType(javaType).withJdbcType(jdbcType).withTypeHandler(typeHandler).withColumnNameDelimited(parseNullableBoolean(delimitedColumnName)).withGeneratedAlways(isTrue(isGeneratedAlways)).withProperties(properties).build();
     }
 
     private GeneratedKey parseGeneratedKey(Node node) {
         NullableProperties attributes = parseAttributes(node);
-        String column = attributes.getProperty("column"); //$NON-NLS-1$
-        boolean identity = isTrue(attributes.getProperty("identity")); //$NON-NLS-1$
-        String sqlStatement = attributes.getProperty("sqlStatement"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        String column = attributes.getProperty("column");
+        //$NON-NLS-1$
+        boolean identity = isTrue(attributes.getProperty("identity"));
+        //$NON-NLS-1$
+        String sqlStatement = attributes.getProperty("sqlStatement");
         return new GeneratedKey(column, sqlStatement, identity);
     }
 
     private IgnoredColumn parseIgnoreColumn(Node node) {
         NullableProperties attributes = parseAttributes(node);
-        String column = attributes.getProperty("column"); //$NON-NLS-1$
-        String delimitedColumnName = attributes.getProperty("delimitedColumnName"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        String column = attributes.getProperty("column");
+        //$NON-NLS-1$
+        String delimitedColumnName = attributes.getProperty("delimitedColumnName");
         return new IgnoredColumn(column, isTrue(delimitedColumnName));
     }
 
     private IgnoredColumnPattern parseIgnoreColumnByRegex(Node node) {
         NullableProperties attributes = parseAttributes(node);
-        String pattern = attributes.getProperty("pattern"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        String pattern = attributes.getProperty("pattern");
         IgnoredColumnPattern.Builder builder = new IgnoredColumnPattern.Builder().withPattern(pattern);
-
         NodeList nodeList = node.getChildNodes();
         for (int i = 0; i < nodeList.getLength(); i++) {
             Node childNode = nodeList.item(i);
-
             if (childNode.getNodeType() != Node.ELEMENT_NODE) {
                 continue;
             }
-
             if ("except".equals(childNode.getNodeName())) {
                 builder.addException(parseException(childNode));
             }
         }
-
         return builder.build();
     }
 
     private IgnoredColumnException parseException(Node node) {
         NullableProperties attributes = parseAttributes(node);
-        String column = attributes.getProperty("column"); //$NON-NLS-1$
-        String delimitedColumnName = attributes.getProperty("delimitedColumnName"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        String column = attributes.getProperty("column");
+        //$NON-NLS-1$
+        String delimitedColumnName = attributes.getProperty("delimitedColumnName");
         return new IgnoredColumnException(column, isTrue(delimitedColumnName));
     }
 
     private DomainObjectRenamingRule parseDomainObjectRenamingRule(Node node) {
         NullableProperties attributes = parseAttributes(node);
-        String searchString = attributes.getProperty("searchString"); //$NON-NLS-1$
-        String replaceString = attributes.getProperty("replaceString"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        String searchString = attributes.getProperty("searchString");
+        //$NON-NLS-1$
+        String replaceString = attributes.getProperty("replaceString");
         return new DomainObjectRenamingRule(searchString, replaceString);
     }
 
     private ColumnRenamingRule parseColumnRenamingRule(Node node) {
         NullableProperties attributes = parseAttributes(node);
-        String searchString = attributes.getProperty("searchString"); //$NON-NLS-1$
-        String replaceString = attributes.getProperty("replaceString"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        String searchString = attributes.getProperty("searchString");
+        //$NON-NLS-1$
+        String replaceString = attributes.getProperty("replaceString");
         return new ColumnRenamingRule(searchString, replaceString);
     }
 
     protected JavaTypeResolverConfiguration parseJavaTypeResolver(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        String type = attributes.getProperty("type"); //$NON-NLS-1$
-        Properties properties = parseProperties(node.getChildNodes());
-        return new JavaTypeResolverConfiguration.Builder()
-                .withConfigurationType(type)
-                .withProperties(properties)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private PluginConfiguration parsePlugin(Node node) {
         NullableProperties attributes = parseAttributes(node);
-        String type = attributes.getProperty("type"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        String type = attributes.getProperty("type");
         Properties properties = parseProperties(node.getChildNodes());
-        return new PluginConfiguration.Builder()
-                .withConfigurationType(type)
-                .withProperties(properties)
-                .build();
+        return new PluginConfiguration.Builder().withConfigurationType(type).withProperties(properties).build();
     }
 
     protected ModelGeneratorConfiguration parseModelGenerator(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        String targetPackage = attributes.getProperty("targetPackage"); //$NON-NLS-1$
-        String targetProject = attributes.getProperty("targetProject"); //$NON-NLS-1$
-        Properties properties = parseProperties(node.getChildNodes());
-        return new ModelGeneratorConfiguration.Builder()
-                .withTargetPackage(targetPackage)
-                .withTargetProject(targetProject)
-                .withProperties(properties)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ClientGeneratorConfiguration parseClientGenerator(Node node, String contextId) {
         NullableProperties attributes = parseAttributes(node);
-        String type = attributes.getProperty("type"); //$NON-NLS-1$
-        String targetPackage = attributes.getProperty("targetPackage"); //$NON-NLS-1$
-        String targetProject = attributes.getProperty("targetProject"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        String type = attributes.getProperty("type");
+        //$NON-NLS-1$
+        String targetPackage = attributes.getProperty("targetPackage");
+        //$NON-NLS-1$
+        String targetProject = attributes.getProperty("targetProject");
         Properties properties = parseProperties(node.getChildNodes());
         ClientGeneratorConfiguration.LegacyClientType legacyClientType = null;
         if (type != null) {
             legacyClientType = ClientGeneratorConfiguration.LegacyClientType.getByAlias(type);
             if (legacyClientType == null) {
-                warnings.add(getString("ValidationError.31", type, contextId)); //$NON-NLS-1$
+                //$NON-NLS-1$
+                warnings.add(getString("ValidationError.31", type, contextId));
             }
         }
-
-        return new ClientGeneratorConfiguration.Builder()
-                .withLegacyClientType(legacyClientType)
-                .withTargetPackage(targetPackage)
-                .withTargetProject(targetProject)
-                .withProperties(properties)
-                .build();
+        return new ClientGeneratorConfiguration.Builder().withLegacyClientType(legacyClientType).withTargetPackage(targetPackage).withTargetProject(targetProject).withProperties(properties).build();
     }
 
     protected JDBCConnectionConfiguration parseJdbcConnection(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        String driverClass = attributes.getProperty("driverClass"); //$NON-NLS-1$
-        String connectionURL = attributes.getProperty("connectionURL"); //$NON-NLS-1$
-        String userId = attributes.getProperty("userId"); //$NON-NLS-1$
-        String password = attributes.getProperty("password"); //$NON-NLS-1$
-        Properties properties = parseProperties(node.getChildNodes());
-        return new JDBCConnectionConfiguration.Builder()
-                .withDriverClass(driverClass)
-                .withConnectionURL(connectionURL)
-                .withUserId(userId)
-                .withPassword(password)
-                .withProperties(properties)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected @Nullable String parseClassPathEntry(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        return attributes.getProperty("location"); //$NON-NLS-1$
+    @Nullable
+    protected String parseClassPathEntry(Node node) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Properties parseProperties(NodeList nodeList) {
-        Properties properties = new Properties();
-        for (int i = 0; i < nodeList.getLength(); i++) {
-            Node childNode = nodeList.item(i);
-
-            if (childNode.getNodeType() != Node.ELEMENT_NODE) {
-                continue;
-            }
-
-            if ("property".equals(childNode.getNodeName())) { //$NON-NLS-1$
-                parseProperty(childNode).ifPresent(p -> properties.setProperty(p.name(), p.value()));
-            }
-        }
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Optional<Property> parseProperty(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        String name = attributes.getProperty("name"); //$NON-NLS-1$
-        String value = attributes.getProperty("value"); //$NON-NLS-1$
-
-        if (name == null || value == null) {
-            return Optional.empty();
-        } else {
-            return Optional.of(new Property(name, value));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected IndentationConfiguration parseIndentationConfiguration(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        IndentationConfiguration.Builder builder = new IndentationConfiguration.Builder();
-
-        String javaIndentType = attributes.getProperty("javaIndentType"); //$NON-NLS-1$
-        if (javaIndentType != null) {
-            IndentType indentType = IndentType.getByAlias(javaIndentType);
-            if (indentType == null) {
-                warnings.add(getString("ValidationError.33", "Java")); //$NON-NLS-1$ //$NON-NLS-2$
-            } else {
-                builder.withJavaIndentType(indentType);
-            }
-        }
-
-        String javaIndentAmount = attributes.getProperty("javaIndentAmount"); //$NON-NLS-1$
-        if (javaIndentAmount != null) {
-            try {
-                Integer indentAmount = Integer.valueOf(javaIndentAmount);
-                builder.withJavaIndentAmount(indentAmount);
-            } catch (NumberFormatException e) {
-                warnings.add(getString("ValidationError.34", "Java")); //$NON-NLS-1$ //$NON-NLS-2$
-            }
-        }
-
-        String xmlIndentType = attributes.getProperty("xmlIndentType"); //$NON-NLS-1$
-        if (xmlIndentType != null) {
-            IndentType indentType = IndentType.getByAlias(xmlIndentType);
-            if (indentType == null) {
-                warnings.add(getString("ValidationError.33", "XML")); //$NON-NLS-1$ //$NON-NLS-2$
-            } else {
-                builder.withXmlIndentType(indentType);
-            }
-        }
-
-        String xmlIndentAmount = attributes.getProperty("xmlIndentAmount"); //$NON-NLS-1$
-        if (xmlIndentAmount != null) {
-            try {
-                Integer indentAmount = Integer.valueOf(xmlIndentAmount);
-                builder.withXmlIndentAmount(indentAmount);
-            } catch (NumberFormatException e) {
-                warnings.add(getString("ValidationError.34", "XML")); //$NON-NLS-1$ //$NON-NLS-2$
-            }
-        }
-
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected JavaMergeConfiguration parseJavaMergeConfiguration(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        String lexicalPreserving = attributes.getProperty("lexicalPreserving"); //$NON-NLS-1$
-        String sortType = attributes.getProperty("importSortStrategy"); //$NON-NLS-1$
-        String mergeType = attributes.getProperty("mergeStrategy"); //$NON-NLS-1$
-
-        JavaMergeConfiguration.Builder builder = new JavaMergeConfiguration.Builder();
-
-        builder.isLexicalPreserving(Boolean.TRUE.equals(parseNullableBoolean(lexicalPreserving)));
-
-        if (sortType != null) {
-            ImportSortStrategy importSortStrategy = ImportSortStrategy.getByAlias(sortType);
-            if (importSortStrategy == null) {
-                warnings.add(getString("ValidationError.36")); //$NON-NLS-1$
-            } else {
-                builder.withImportSortType(importSortStrategy);
-            }
-        }
-
-        if (mergeType != null) {
-            MergeStrategy mergeStrategy = MergeStrategy.getByAlias(mergeType);
-            if (mergeStrategy == null) {
-                warnings.add(getString("ValidationError.37")); //$NON-NLS-1$
-            } else {
-                builder.withMergeStrategy(mergeStrategy);
-            }
-        }
-
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -607,91 +349,19 @@ public class MyBatisGeneratorConfigurationParser {
      * @return properties containing all non-empty attributes
      */
     protected NullableProperties parseAttributes(Node node) {
-        NullableProperties attributes = new NullableProperties();
-        NamedNodeMap nnm = node.getAttributes();
-        for (int i = 0; i < nnm.getLength(); i++) {
-            Node attribute = nnm.item(i);
-            String value = parsePropertyTokens(attribute.getNodeValue());
-            attributes.put(attribute.getNodeName(), trimToNull(value));
-        }
-
-        return attributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String parsePropertyTokens(String s) {
-        final String OPEN = "${"; //$NON-NLS-1$
-        final String CLOSE = "}"; //$NON-NLS-1$
-        int currentIndex = 0;
-
-        List<String> answer = new ArrayList<>();
-
-        int markerStartIndex = s.indexOf(OPEN);
-        if (markerStartIndex < 0) {
-            // no parameter markers
-            answer.add(s);
-            currentIndex = s.length();
-        }
-
-        while (markerStartIndex > -1) {
-            if (markerStartIndex > currentIndex) {
-                // add the characters before the next parameter marker
-                answer.add(s.substring(currentIndex, markerStartIndex));
-                currentIndex = markerStartIndex;
-            }
-
-            int markerEndIndex = s.indexOf(CLOSE, currentIndex);
-            int nestedStartIndex = s.indexOf(OPEN, markerStartIndex + OPEN.length());
-            while (nestedStartIndex > -1 && markerEndIndex > -1 && nestedStartIndex < markerEndIndex) {
-                nestedStartIndex = s.indexOf(OPEN, nestedStartIndex + OPEN.length());
-                markerEndIndex = s.indexOf(CLOSE, markerEndIndex + CLOSE.length());
-            }
-
-            if (markerEndIndex < 0) {
-                // no closing delimiter, just move to the end of the string
-                answer.add(s.substring(markerStartIndex));
-                currentIndex = s.length();
-                break;
-            }
-
-            // we have a valid property marker...
-            String property = s.substring(markerStartIndex + OPEN.length(), markerEndIndex);
-            String propertyValue = resolveProperty(parsePropertyTokens(property));
-            if (propertyValue == null) {
-                // add the property marker back into the stream
-                answer.add(s.substring(markerStartIndex, markerEndIndex + 1));
-            } else {
-                answer.add(propertyValue);
-            }
-
-            currentIndex = markerEndIndex + CLOSE.length();
-            markerStartIndex = s.indexOf(OPEN, currentIndex);
-        }
-
-        if (currentIndex < s.length()) {
-            answer.add(s.substring(currentIndex));
-        }
-
-        return String.join("", answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected CommentGeneratorConfiguration parseCommentGenerator(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        String type = attributes.getProperty("type"); //$NON-NLS-1$
-        Properties properties = parseProperties(node.getChildNodes());
-        return new CommentGeneratorConfiguration.Builder()
-                .withConfigurationType(type)
-                .withProperties(properties)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ConnectionFactoryConfiguration parseConnectionFactory(Node node) {
-        NullableProperties attributes = parseAttributes(node);
-        String type = attributes.getProperty("type"); //$NON-NLS-1$
-        Properties properties = parseProperties(node.getChildNodes());
-        return new ConnectionFactoryConfiguration.Builder()
-                .withConfigurationType(type)
-                .withProperties(properties)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -706,17 +376,15 @@ public class MyBatisGeneratorConfigurationParser {
      * @return the resolved property.  This method will return null if the property is
      *     undefined in any of the sources.
      */
-    private @Nullable String resolveProperty(String key) {
+    @Nullable
+    private String resolveProperty(String key) {
         String property = System.getProperty(key);
-
         if (property == null) {
             property = configurationProperties.getProperty(key);
         }
-
         if (property == null) {
             property = extraProperties.getProperty(key);
         }
-
         return property;
     }
 }

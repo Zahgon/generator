@@ -24,15 +24,23 @@ import java.util.Set;
 public class KotlinType extends KotlinNamedItemContainer {
 
     public static final String DEFAULT_COMPANION_OBJECT_NAME = "companion";
+
     private final List<KotlinProperty> constructorProperties = new ArrayList<>();
+
     private final Type type;
+
     private final Set<String> superTypes = new HashSet<>();
 
     public enum Type {
-        CLASS("class"), //$NON-NLS-1$
-        INTERFACE("interface"), //$NON-NLS-1$
-        OBJECT("object"), //$NON-NLS-1$
-        COMPANION_OBJECT("companion object"); //$NON-NLS-1$
+
+        //$NON-NLS-1$
+        CLASS("class"),
+        //$NON-NLS-1$
+        INTERFACE("interface"),
+        //$NON-NLS-1$
+        OBJECT("object"),
+        //$NON-NLS-1$
+        COMPANION_OBJECT("companion object");
 
         private final String value;
 
@@ -41,7 +49,7 @@ public class KotlinType extends KotlinNamedItemContainer {
         }
 
         public String getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -53,53 +61,56 @@ public class KotlinType extends KotlinNamedItemContainer {
     }
 
     public List<KotlinProperty> getConstructorProperties() {
-        return constructorProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getSuperTypes() {
-        return superTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addConstructorProperty(KotlinProperty property) {
-        constructorProperties.add(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSuperType(String superType) {
-        superTypes.add(superType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> R accept(KotlinNamedItemVisitor<R> visitor) {
-        return visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder newClass(String name) {
-        return new Builder(Type.CLASS, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder newInterface(String name) {
-        return new Builder(Type.INTERFACE, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder newObject(String name) {
-        return new Builder(Type.OBJECT, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder newCompanionObject() {
-        return new Builder(Type.COMPANION_OBJECT, DEFAULT_COMPANION_OBJECT_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder newCompanionObject(String name) {
-        return new Builder(Type.COMPANION_OBJECT, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends NamedItemContainerBuilder<Builder> {
+
         private final Type type;
+
         private final List<KotlinProperty> constructorProperties = new ArrayList<>();
+
         private final List<String> superTypes = new ArrayList<>();
 
         private Builder(Type type, String name) {
@@ -108,22 +119,20 @@ public class KotlinType extends KotlinNamedItemContainer {
         }
 
         public Builder withConstructorProperty(KotlinProperty kotlinProperty) {
-            constructorProperties.add(kotlinProperty);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withSuperType(String superType) {
-            superTypes.add(superType);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public KotlinType build() {
-            return new KotlinType(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -18,7 +18,6 @@ package org.mybatis.generator.runtime.mybatis3.javamapper.elements;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
-
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.api.dom.java.JavaVisibility;
@@ -34,54 +33,23 @@ public class SelectByExampleWithBLOBsMethodGenerator extends AbstractJavaMapperM
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!introspectedTable.getRules().generateSelectByExampleWithBLOBs()) {
-            return Optional.empty();
-        }
-
-        Set<FullyQualifiedJavaType> importedTypes = new TreeSet<>();
-        FullyQualifiedJavaType type = new FullyQualifiedJavaType(introspectedTable.getExampleType());
-        importedTypes.add(type);
-        importedTypes.add(FullyQualifiedJavaType.getNewListInstance());
-
-        Method method = new Method(introspectedTable.getSelectByExampleWithBLOBsStatementId());
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setAbstract(true);
-
-        FullyQualifiedJavaType returnType = FullyQualifiedJavaType.getNewListInstance();
-        FullyQualifiedJavaType listType;
-        if (introspectedTable.getRules().generateRecordWithBLOBsClass()) {
-            listType = new FullyQualifiedJavaType(introspectedTable.getRecordWithBLOBsType());
-        } else {
-            // the blob fields must be rolled up into the base class
-            listType = new FullyQualifiedJavaType(introspectedTable.getBaseRecordType());
-        }
-
-        importedTypes.add(listType);
-        returnType.addTypeArgument(listType);
-        method.setReturnType(returnType);
-        method.addParameter(new Parameter(type, "example")); //$NON-NLS-1$
-
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, importedTypes);
-
-        return JavaMethodAndImports.withMethod(method)
-                .withImports(importedTypes)
-                .withExtraMethodParts(extraMethodParts())
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientSelectByExampleWithBLOBsMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SelectByExampleWithBLOBsMethodGenerator build() {
-            return new SelectByExampleWithBLOBsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

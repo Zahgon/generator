@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InnerInterface extends AbstractJavaType {
+
     private final List<TypeParameter> typeParameters = new ArrayList<>();
 
     public InnerInterface(FullyQualifiedJavaType type) {
@@ -30,10 +31,10 @@ public class InnerInterface extends AbstractJavaType {
     }
 
     public List<TypeParameter> getTypeParameters() {
-        return this.typeParameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTypeParameter(TypeParameter typeParameter) {
-        this.typeParameters.add(typeParameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

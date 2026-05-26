@@ -16,61 +16,44 @@
 package org.mybatis.generator.internal;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.sql.Connection;
 import java.sql.Driver;
 import java.sql.SQLException;
 import java.util.Objects;
 import java.util.Properties;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.ConnectionFactory;
 import org.mybatis.generator.exception.InternalException;
 
 public class GenericConnectionFactory implements ConnectionFactory {
-    private @Nullable String connectionURL;
-    private @Nullable String driverClass;
+
+    @Nullable
+    private String connectionURL;
+
+    @Nullable
+    private String driverClass;
+
     private final Properties otherProperties = new Properties();
 
     @Override
     public Connection getConnection() throws SQLException {
-
-        Properties props = new Properties();
-
-        props.putAll(otherProperties);
-
-        Driver driver = getDriver();
-        Connection conn = driver.connect(connectionURL, props);
-
-        if (conn == null) {
-            throw new SQLException(getString("RuntimeError.7")); //$NON-NLS-1$
-        }
-
-        return conn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addConfigurationProperties(Properties properties) {
-        connectionURL = properties.getProperty("connectionURL"); //$NON-NLS-1$
-        driverClass = properties.getProperty("driverClass"); //$NON-NLS-1$
-
-        otherProperties.putAll(properties);
-
-        // remove all the properties that we have specific attributes for
-        otherProperties.remove("connectionURL"); //$NON-NLS-1$
-        otherProperties.remove("driverClass"); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Driver getDriver() {
         Driver driver;
-
         try {
             Class<Driver> clazz = ObjectFactory.externalClassForName(Objects.requireNonNull(driverClass));
             driver = clazz.getConstructor().newInstance();
         } catch (Exception e) {
-            throw new InternalException(getString("RuntimeError.8"), e); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new InternalException(getString("RuntimeError.8"), e);
         }
-
         return driver;
     }
 }

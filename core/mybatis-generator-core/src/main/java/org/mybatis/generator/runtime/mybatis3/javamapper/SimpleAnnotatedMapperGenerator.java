@@ -30,53 +30,39 @@ public class SimpleAnnotatedMapperGenerator extends SimpleJavaMapperGenerator {
 
     @Override
     protected void addDeleteByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedDeleteByPrimaryKeyMethodGenerator.AnnotatedBuilder())
-                .isSimple(true)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addInsertMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedInsertMethodGenerator.AnnotatedBuilder())
-                .isSimple(true)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addSelectByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedSelectByPrimaryKeyMethodGenerator.AnnotatedBuilder())
-                .isSimple(true)
-                .useResultMapIfAvailable(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addSelectAllMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedSelectAllMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedUpdateByPrimaryKeyWithoutBLOBsMethodGenerator.AnnotatedBuilder())
-                .isSimple(true)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends SimpleJavaMapperGenerator.Builder {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SimpleAnnotatedMapperGenerator build() {
-            return new SimpleAnnotatedMapperGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

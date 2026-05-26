@@ -18,58 +18,43 @@ package org.mybatis.generator.api.dom.kotlin.render;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import org.mybatis.generator.api.dom.kotlin.KotlinFunction;
 
 public class KotlinFunctionRenderer {
+
     public List<String> render(KotlinFunction function) {
-
-        List<String> answer = new ArrayList<>(function.getAnnotations());
-
-        answer.add(renderFirstLine(function));
-
-        answer.addAll(function.getCodeLines().stream().map(KotlinRenderingUtilities::kotlinIndent)
-                        .toList());
-
-        if (!function.getCodeLines().isEmpty() && !function.isOneLineFunction()) {
-            answer.add("}"); //$NON-NLS-1$
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String renderFirstLine(KotlinFunction function) {
-        String firstLine = KotlinRenderingUtilities.renderModifiers(function.getModifiers())
-                + "fun " //$NON-NLS-1$
-                + function.getName()
-                + "("; //$NON-NLS-1$
-
+        String firstLine = KotlinRenderingUtilities.renderModifiers(function.getModifiers()) + //$NON-NLS-1$
+        "fun " + function.getName() + //$NON-NLS-1$
+        "(";
         firstLine += renderArguments(function);
-        firstLine += ")"; //$NON-NLS-1$
+        //$NON-NLS-1$
+        firstLine += ")";
         firstLine += renderReturnType(function);
-
         if (!function.getCodeLines().isEmpty()) {
             if (function.isOneLineFunction()) {
-                firstLine += " ="; //$NON-NLS-1$
+                //$NON-NLS-1$
+                firstLine += " =";
             } else {
-                firstLine += " {"; //$NON-NLS-1$
+                //$NON-NLS-1$
+                firstLine += " {";
             }
         }
-
         return firstLine;
     }
 
     private String renderArguments(KotlinFunction function) {
         KotlinArgRenderer argRenderer = new KotlinArgRenderer();
-
-        return function.getArguments().stream()
-                .map(argRenderer::render)
-                .collect(Collectors.joining(", ")); //$NON-NLS-1$
+        return function.getArguments().stream().map(argRenderer::render).collect(//$NON-NLS-1$
+        Collectors.joining(", "));
     }
 
     private String renderReturnType(KotlinFunction function) {
-        return function.getExplicitReturnType()
-                .map(s -> ": " + s) //$NON-NLS-1$
-                .orElse(""); //$NON-NLS-1$
+        return function.getExplicitReturnType().map(//$NON-NLS-1$
+        s -> ": " + s).orElse(//$NON-NLS-1$
+        "");
     }
 }

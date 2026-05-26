@@ -19,14 +19,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 
 public class KotlinArg {
 
     private final String name;
-    private final @Nullable String dataType;
-    private final @Nullable String initializationString;
+
+    @Nullable
+    private final String dataType;
+
+    @Nullable
+    private final String initializationString;
+
     private final List<String> annotations;
 
     private KotlinArg(Builder builder) {
@@ -37,29 +41,35 @@ public class KotlinArg {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getInitializationString() {
-        return Optional.ofNullable(initializationString);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getDataType() {
-        return Optional.ofNullable(dataType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder newArg(String name) {
-        return new Builder(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private final String name;
-        private @Nullable String dataType;
-        private @Nullable String initializationString;
+
+        @Nullable
+        private String dataType;
+
+        @Nullable
+        private String initializationString;
+
         private final List<String> annotations = new ArrayList<>();
 
         private Builder(String name) {
@@ -67,22 +77,19 @@ public class KotlinArg {
         }
 
         public Builder withInitializationString(String initializationString) {
-            this.initializationString = initializationString;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withDataType(String dataType) {
-            this.dataType = dataType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withAnnotation(String annotation) {
-            annotations.add(annotation);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public KotlinArg build() {
-            return new KotlinArg(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

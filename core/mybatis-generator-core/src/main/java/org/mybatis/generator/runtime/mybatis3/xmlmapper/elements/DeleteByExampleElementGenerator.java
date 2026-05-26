@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.xmlmapper.elements;
 
 import java.util.Optional;
-
 import org.mybatis.generator.api.dom.xml.Attribute;
 import org.mybatis.generator.api.dom.xml.TextElement;
 import org.mybatis.generator.api.dom.xml.XmlElement;
@@ -29,37 +28,23 @@ public class DeleteByExampleElementGenerator extends AbstractXmlMapperElementGen
 
     @Override
     public Optional<XmlElement> generateElement() {
-        if (!introspectedTable.getRules().generateDeleteByExample()) {
-            return Optional.empty();
-        }
-
-        XmlElement answer = new XmlElement("delete"); //$NON-NLS-1$
-
-        answer.addAttribute(new Attribute("id", introspectedTable.getDeleteByExampleStatementId())); //$NON-NLS-1$
-        answer.addAttribute(new Attribute("parameterType", introspectedTable.getExampleType())); //$NON-NLS-1$
-
-        commentGenerator.addComment(answer);
-
-        String s = "delete from " + introspectedTable.getAliasedFullyQualifiedRuntimeTableName(); //$NON-NLS-1$
-        answer.addElement(new TextElement(s));
-        answer.addElement(getExampleIncludeElement());
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(XmlElement element) {
-        return pluginAggregator.sqlMapDeleteByExampleElementGenerated(element, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public DeleteByExampleElementGenerator build() {
-            return new DeleteByExampleElementGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -18,8 +18,8 @@ package org.mybatis.generator.config;
 import org.jspecify.annotations.Nullable;
 
 public enum MergeStrategy {
-    MERGE_INTO_EXISTING("Merge_Into_Existing"),
-    MERGE_INTO_NEW("Merge_Into_New");
+
+    MERGE_INTO_EXISTING("Merge_Into_Existing"), MERGE_INTO_NEW("Merge_Into_New");
 
     private final String alias;
 
@@ -27,13 +27,8 @@ public enum MergeStrategy {
         this.alias = alias;
     }
 
-    public static @Nullable MergeStrategy getByAlias(String alias) {
-        for (MergeStrategy mergeStrategy : values()) {
-            if (mergeStrategy.alias.equalsIgnoreCase(alias)) {
-                return mergeStrategy;
-            }
-        }
-
-        return null;
+    @Nullable
+    public static MergeStrategy getByAlias(String alias) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

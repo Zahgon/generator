@@ -18,7 +18,6 @@ package org.mybatis.generator.ant;
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.StringUtility.tokenize;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -28,7 +27,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 import java.util.Set;
-
 import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.Project;
 import org.apache.tools.ant.Task;
@@ -81,61 +79,31 @@ import org.mybatis.generator.internal.DefaultShellCallback;
  *     </li>
  * </ul>
  *
- *
  * @author Jeff Butler
  */
 public class GeneratorAntTask extends Task {
 
-    private @Nullable String configfile;
+    @Nullable
+    private String configfile;
+
     private boolean overwrite;
-    private @Nullable PropertySet propertyset;
+
+    @Nullable
+    private PropertySet propertyset;
+
     private boolean verbose;
-    private @Nullable String contextIds;
-    private @Nullable String fullyQualifiedTableNames;
+
+    @Nullable
+    private String contextIds;
+
+    @Nullable
+    private String fullyQualifiedTableNames;
+
     private boolean javaMergeEnabled;
 
     @Override
     public void execute() {
-        File configurationFile = calculateConfigurationFile();
-        Set<String> fullyQualifiedTables = calculateTables();
-        Set<String> contexts = calculateContexts();
-
-        List<String> warnings = new ArrayList<>();
-        try {
-            Properties p = propertyset == null ? null : propertyset.getProperties();
-
-            ConfigurationParser cp = new ConfigurationParser(p);
-            Configuration config = cp.parseConfiguration(configurationFile);
-            warnings.addAll(cp.getWarnings());
-
-            MyBatisGenerator myBatisGenerator = new MyBatisGenerator.Builder()
-                    .withConfiguration(config)
-                    .withShellCallback(new DefaultShellCallback())
-                    .withProgressCallback(new AntProgressCallback(this, verbose))
-                    .withContextIds(contexts)
-                    .withFullyQualifiedTableNames(fullyQualifiedTables)
-                    .withJavaFileMergeEnabled(javaMergeEnabled)
-                    .withOverwriteEnabled(overwrite)
-                    .build();
-
-            warnings.addAll(myBatisGenerator.generateAndWrite());
-        } catch (XMLParserException | InvalidConfigurationException e) {
-            for (String error : e.getExtraMessages()) {
-                log(error, Project.MSG_ERR);
-            }
-            throw new BuildException(e.getMessage(), e);
-        } catch (SQLException | IOException e) {
-            throw new BuildException(e.getMessage(), e);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        } catch (Exception e) {
-            log(e, Project.MSG_ERR);
-            throw new BuildException(e.getMessage(), e);
-        }
-
-        for (String error : warnings) {
-            log(error, Project.MSG_WARN);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Set<String> calculateContexts() {
@@ -148,69 +116,69 @@ public class GeneratorAntTask extends Task {
 
     private File calculateConfigurationFile() {
         if (!stringHasValue(configfile)) {
-            throw new BuildException(getString("RuntimeError.0")); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new BuildException(getString("RuntimeError.0"));
         }
-
         Path configurationFile = Path.of(configfile);
         if (Files.notExists(configurationFile)) {
-            throw new BuildException(getString("RuntimeError.1", configfile)); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new BuildException(getString("RuntimeError.1", configfile));
         }
         return configurationFile.toFile();
     }
 
-    public @Nullable String getConfigfile() {
-        return configfile;
+    @Nullable
+    public String getConfigfile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConfigfile(String configfile) {
-        this.configfile = configfile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOverwrite() {
-        return overwrite;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOverwrite(boolean overwrite) {
-        this.overwrite = overwrite;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PropertySet createPropertyset() {
-        if (propertyset == null) {
-            propertyset = new PropertySet();
-        }
-
-        return propertyset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isVerbose() {
-        return verbose;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVerbose(boolean verbose) {
-        this.verbose = verbose;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getContextIds() {
-        return contextIds;
+    @Nullable
+    public String getContextIds() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setContextIds(String contextIds) {
-        this.contextIds = contextIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getFullyQualifiedTableNames() {
-        return fullyQualifiedTableNames;
+    @Nullable
+    public String getFullyQualifiedTableNames() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFullyQualifiedTableNames(String fullyQualifiedTableNames) {
-        this.fullyQualifiedTableNames = fullyQualifiedTableNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isJavaMergeEnabled() {
-        return javaMergeEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJavaMergeEnabled(boolean javaMergeEnabled) {
-        this.javaMergeEnabled = javaMergeEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

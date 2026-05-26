@@ -17,11 +17,11 @@ package org.mybatis.generator.codegen;
 
 import java.util.List;
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
 
 public abstract class AbstractKotlinGenerator extends AbstractGenerator {
+
     public abstract List<KotlinFile> getKotlinFiles();
 
     private final String project;
@@ -32,16 +32,16 @@ public abstract class AbstractKotlinGenerator extends AbstractGenerator {
     }
 
     public String getProject() {
-        return project;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public abstract static class AbstractKotlinGeneratorBuilder<T extends AbstractKotlinGeneratorBuilder<T>>
-            extends AbstractGeneratorBuilder<T> {
-        private @Nullable String project;
+    public abstract static class AbstractKotlinGeneratorBuilder<T extends AbstractKotlinGeneratorBuilder<T>> extends AbstractGeneratorBuilder<T> {
+
+        @Nullable
+        private String project;
 
         public T withProject(String project) {
-            this.project = project;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public abstract AbstractKotlinGenerator build();

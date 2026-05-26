@@ -19,11 +19,9 @@ import static org.mybatis.generator.internal.util.JavaBeansUtil.getCallingGetter
 import static org.mybatis.generator.internal.util.StringUtility.escapeStringForJava;
 import static org.mybatis.generator.runtime.mybatis3.MyBatis3FormattingUtilities.getEscapedColumnName;
 import static org.mybatis.generator.runtime.mybatis3.MyBatis3FormattingUtilities.getParameterClause;
-
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.JavaVisibility;
@@ -36,83 +34,30 @@ import org.mybatis.generator.runtime.mybatis3.ListUtilities;
 import org.mybatis.generator.runtime.mybatis3.MyBatis3FormattingUtilities;
 
 public class ProviderUpdateByPrimaryKeySelectiveMethodGenerator extends AbstractJavaClassMethodGenerator {
+
     protected ProviderUpdateByPrimaryKeySelectiveMethodGenerator(Builder builder) {
         super(builder);
     }
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!introspectedTable.getRules().generateUpdateByPrimaryKeySelective()) {
-            return Optional.empty();
-        }
-
-        FullyQualifiedJavaType fqjt = introspectedTable.getRules().calculateAllFieldsClass();
-        Set<FullyQualifiedJavaType> importedTypes = new HashSet<>();
-        importedTypes.add(MyBatis3FormattingUtilities.BUILDER_IMPORT);
-        importedTypes.add(fqjt);
-
-        Method method = new Method(introspectedTable.getUpdateByPrimaryKeySelectiveStatementId());
-        method.setReturnType(FullyQualifiedJavaType.getStringInstance());
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.addParameter(new Parameter(fqjt, "row")); //$NON-NLS-1$
-
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, importedTypes);
-
-        method.addBodyLine("SQL sql = new SQL();"); //$NON-NLS-1$
-
-        method.addBodyLine(String.format("sql.UPDATE(\"%s\");", //$NON-NLS-1$
-                escapeStringForJava(introspectedTable.getFullyQualifiedTableNameAtRuntime())));
-        method.addBodyLine(""); //$NON-NLS-1$
-
-        for (IntrospectedColumn introspectedColumn :
-                ListUtilities.filterColumnsForUpdate(introspectedTable.getNonPrimaryKeyColumns())) {
-            if (!introspectedColumn.getFullyQualifiedJavaType().isPrimitive()) {
-                method.addBodyLine(String.format("if (row.%s() != null) {", //$NON-NLS-1$
-                        getCallingGetterMethodName(introspectedColumn)));
-            }
-
-            method.addBodyLine(String.format("sql.SET(\"%s = %s\");", //$NON-NLS-1$
-                    escapeStringForJava(getEscapedColumnName(introspectedColumn)),
-                    getParameterClause(introspectedColumn)));
-
-            if (!introspectedColumn.getFullyQualifiedJavaType().isPrimitive()) {
-                method.addBodyLine("}"); //$NON-NLS-1$
-            }
-
-            method.addBodyLine(""); //$NON-NLS-1$
-        }
-
-        for (IntrospectedColumn introspectedColumn : introspectedTable.getPrimaryKeyColumns()) {
-            method.addBodyLine(String.format("sql.WHERE(\"%s = %s\");", //$NON-NLS-1$
-                    escapeStringForJava(getEscapedColumnName(introspectedColumn)),
-                    getParameterClause(introspectedColumn)));
-        }
-
-        method.addBodyLine(""); //$NON-NLS-1$
-
-        method.addBodyLine("return sql.toString();"); //$NON-NLS-1$
-
-        JavaMethodAndImports answer = JavaMethodAndImports.withMethod(method)
-                .withImports(importedTypes)
-                .build();
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, TopLevelClass topLevelClass) {
-        return pluginAggregator
-                .providerUpdateByPrimaryKeySelectiveMethodGenerated(method, topLevelClass, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ProviderUpdateByPrimaryKeySelectiveMethodGenerator build() {
-            return new ProviderUpdateByPrimaryKeySelectiveMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

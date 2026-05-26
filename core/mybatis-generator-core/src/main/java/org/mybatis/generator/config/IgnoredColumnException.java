@@ -17,9 +17,7 @@ package org.mybatis.generator.config;
 
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.List;
-
 import org.jspecify.annotations.Nullable;
 
 public class IgnoredColumnException extends IgnoredColumn {
@@ -30,8 +28,6 @@ public class IgnoredColumnException extends IgnoredColumn {
 
     @Override
     public void validate(List<String> errors, String tableName) {
-        if (!stringHasValue(columnName)) {
-            errors.add(getString("ValidationError.26", tableName)); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

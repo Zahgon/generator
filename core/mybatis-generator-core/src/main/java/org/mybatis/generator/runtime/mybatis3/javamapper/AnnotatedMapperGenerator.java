@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.javamapper;
 
 import java.util.List;
-
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.runtime.mybatis3.javamapper.elements.annotated.AnnotatedCountByExampleMethodGenerator;
@@ -42,123 +41,89 @@ public class AnnotatedMapperGenerator extends JavaMapperGenerator {
 
     @Override
     protected void addCountByExampleMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedCountByExampleMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addDeleteByExampleMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedDeleteByExampleMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addDeleteByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedDeleteByPrimaryKeyMethodGenerator.AnnotatedBuilder())
-                .isSimple(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addInsertMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedInsertMethodGenerator.AnnotatedBuilder())
-                .isSimple(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addInsertSelectiveMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedInsertSelectiveMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addSelectByExampleWithBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedSelectByExampleWithBLOBsMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addSelectByExampleWithoutBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedSelectByExampleWithoutBLOBsMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addSelectByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedSelectByPrimaryKeyMethodGenerator.AnnotatedBuilder())
-                .isSimple(false)
-                .useResultMapIfAvailable(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByExampleSelectiveMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedUpdateByExampleSelectiveMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByExampleWithBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedUpdateByExampleWithBLOBsMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByExampleWithoutBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedUpdateByExampleWithoutBLOBsMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByPrimaryKeySelectiveMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedUpdateByPrimaryKeySelectiveMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByPrimaryKeyWithBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedUpdateByPrimaryKeyWithBLOBsMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByPrimaryKeyWithoutBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedUpdateByPrimaryKeyWithoutBLOBsMethodGenerator.AnnotatedBuilder())
-                .isSimple(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<CompilationUnit> getExtraCompilationUnits() {
-        return initializeSubBuilder(new SqlProviderGenerator.Builder().withProject(getProject()))
-                .build()
-                .getCompilationUnits();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends JavaMapperGenerator.Builder {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AnnotatedMapperGenerator build() {
-            return new AnnotatedMapperGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

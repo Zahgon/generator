@@ -21,6 +21,7 @@ import org.mybatis.generator.runtime.common.RecordModelGenerator;
 import org.mybatis.generator.runtime.common.SimpleModelGenerator;
 
 public class JavaDynamicSqlRuntime extends AbstractRuntime {
+
     protected JavaDynamicSqlRuntime(Builder builder) {
         super(builder);
         calculateGenerators();
@@ -34,32 +35,23 @@ public class JavaDynamicSqlRuntime extends AbstractRuntime {
     }
 
     protected AbstractJavaGenerator calculateClientGenerator(String clientProject) {
-        return initializeSubBuilder(new DynamicSqlMapperGenerator.Builder())
-                .withProject(clientProject)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected AbstractJavaGenerator calculateModelGenerator() {
-        if (introspectedTable.isRecordBased()) {
-            return initializeSubBuilder(new RecordModelGenerator.Builder())
-                    .withProject(getModelProject())
-                    .build();
-        } else {
-            return initializeSubBuilder(new SimpleModelGenerator.Builder())
-                    .withProject(getModelProject())
-                    .build();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractRuntimeBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public JavaDynamicSqlRuntime build() {
-            return new JavaDynamicSqlRuntime(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -19,8 +19,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class KotlinNamedItem {
+
     private final String name;
+
     private final List<KotlinModifier> modifiers = new ArrayList<>();
+
     private final List<String> annotations = new ArrayList<>();
 
     protected KotlinNamedItem(AbstractBuilder<?> builder) {
@@ -30,26 +33,29 @@ public abstract class KotlinNamedItem {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<KotlinModifier> getModifiers() {
-        return modifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addAnnotation(String annotation) {
-        annotations.add(annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract <R> R accept(KotlinNamedItemVisitor<R> visitor);
 
     public abstract static class AbstractBuilder<T extends AbstractBuilder<T>> {
+
         private final String name;
+
         private final List<KotlinModifier> modifiers = new ArrayList<>();
+
         private final List<String> annotations = new ArrayList<>();
 
         protected AbstractBuilder(String name) {
@@ -57,13 +63,11 @@ public abstract class KotlinNamedItem {
         }
 
         public T withModifier(KotlinModifier modifier) {
-            modifiers.add(modifier);
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T withAnnotation(String annotation) {
-            annotations.add(annotation);
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract T getThis();

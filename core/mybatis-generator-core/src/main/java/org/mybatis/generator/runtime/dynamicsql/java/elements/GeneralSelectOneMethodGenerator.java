@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -29,7 +28,9 @@ import org.mybatis.generator.runtime.AbstractJavaInterfaceMethodGenerator;
 import org.mybatis.generator.runtime.JavaMethodAndImports;
 
 public class GeneralSelectOneMethodGenerator extends AbstractJavaInterfaceMethodGenerator {
+
     private final FullyQualifiedJavaType recordType;
+
     private final String tableFieldName;
 
     private GeneralSelectOneMethodGenerator(Builder builder) {
@@ -40,62 +41,37 @@ public class GeneralSelectOneMethodGenerator extends AbstractJavaInterfaceMethod
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        Set<FullyQualifiedJavaType> imports = new HashSet<>();
-
-        FullyQualifiedJavaType parameterType = new FullyQualifiedJavaType(
-                "org.mybatis.dynamic.sql.dsl.SelectDSLCompleter"); //$NON-NLS-1$
-
-        imports.add(parameterType);
-        imports.add(new FullyQualifiedJavaType("org.mybatis.dynamic.sql.util.mybatis3.MyBatis3Utils")); //$NON-NLS-1$
-
-        FullyQualifiedJavaType returnType = new FullyQualifiedJavaType("java.util.Optional"); //$NON-NLS-1$
-        returnType.addTypeArgument(recordType);
-
-        imports.add(returnType);
-
-        Method method = new Method("selectOne"); //$NON-NLS-1$
-        method.setDefault(true);
-        method.addParameter(new Parameter(parameterType, "completer")); //$NON-NLS-1$
-
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, imports);
-
-        method.setReturnType(returnType);
-        method.addBodyLine("return MyBatis3Utils.selectOne(this::selectOne, selectList, " //$NON-NLS-1$
-                + tableFieldName + ", completer);"); //$NON-NLS-1$
-
-        JavaMethodAndImports answer = JavaMethodAndImports.withMethod(method)
-                .withImports(imports)
-                .build();
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientSelectOneMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FullyQualifiedJavaType recordType;
-        private @Nullable String tableFieldName;
+
+        @Nullable
+        private FullyQualifiedJavaType recordType;
+
+        @Nullable
+        private String tableFieldName;
 
         public Builder withRecordType(FullyQualifiedJavaType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withTableFieldName(String tableFieldName) {
-            this.tableFieldName = tableFieldName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GeneralSelectOneMethodGenerator build() {
-            return new GeneralSelectOneMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

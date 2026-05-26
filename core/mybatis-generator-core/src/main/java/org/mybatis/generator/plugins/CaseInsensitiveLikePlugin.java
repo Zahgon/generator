@@ -16,7 +16,6 @@
 package org.mybatis.generator.plugins;
 
 import java.util.List;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
@@ -37,7 +36,6 @@ import org.mybatis.generator.runtime.mybatis3.MyBatis3FormattingUtilities;
  * type (CHAR, VARCHAR, etc.)
  *
  * @author Jeff Butler
- *
  */
 public class CaseInsensitiveLikePlugin extends PluginAdapter {
 
@@ -47,59 +45,52 @@ public class CaseInsensitiveLikePlugin extends PluginAdapter {
 
     @Override
     public boolean validate(List<String> warnings) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean modelExampleClassGenerated(TopLevelClass topLevelClass,
-            IntrospectedTable introspectedTable) {
-
-        topLevelClass.getInnerClasses().stream()
-        .filter(this::isGeneratedCriteria)
-        .findFirst()
-        .ifPresent(c -> addMethods(introspectedTable, c));
-
-        return true;
+    public boolean modelExampleClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isGeneratedCriteria(InnerClass innerClass) {
-        return "GeneratedCriteria".equals(innerClass.getType().getShortName()); //$NON-NLS-1$
+        //$NON-NLS-1$
+        return "GeneratedCriteria".equals(innerClass.getType().getShortName());
     }
 
     private void addMethods(IntrospectedTable introspectedTable, InnerClass criteria) {
-        introspectedTable.getNonBLOBColumns().stream()
-        .filter(this::isEligibleColumn)
-        .map(this::toMethod)
-        .forEach(criteria::addMethod);
+        introspectedTable.getNonBLOBColumns().stream().filter(this::isEligibleColumn).map(this::toMethod).forEach(criteria::addMethod);
     }
 
     private boolean isEligibleColumn(IntrospectedColumn introspectedColumn) {
-        return introspectedColumn.isJdbcCharacterColumn()
-                && introspectedColumn.isStringColumn();
+        return introspectedColumn.isJdbcCharacterColumn() && introspectedColumn.isStringColumn();
     }
 
     private Method toMethod(IntrospectedColumn introspectedColumn) {
         StringBuilder sb = new StringBuilder();
         sb.append(introspectedColumn.getJavaProperty());
         sb.setCharAt(0, Character.toUpperCase(sb.charAt(0)));
-        sb.insert(0, "and"); //$NON-NLS-1$
-        sb.append("LikeInsensitive"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.insert(0, "and");
+        //$NON-NLS-1$
+        sb.append("LikeInsensitive");
         Method method = new Method(sb.toString());
         method.setVisibility(JavaVisibility.PUBLIC);
-        method.addParameter(new Parameter(introspectedColumn
-                .getFullyQualifiedJavaType(), "value")); //$NON-NLS-1$
-
+        method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(), //$NON-NLS-1$
+        "value"));
         method.setReturnType(FullyQualifiedJavaType.getCriteriaInstance());
-
         sb.setLength(0);
-        sb.append("addCriterion(\"upper("); //$NON-NLS-1$
-        sb.append(MyBatis3FormattingUtilities
-                .getAliasedActualColumnName(introspectedColumn));
-        sb.append(") like\", value.toUpperCase(), \""); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("addCriterion(\"upper(");
+        sb.append(MyBatis3FormattingUtilities.getAliasedActualColumnName(introspectedColumn));
+        //$NON-NLS-1$
+        sb.append(") like\", value.toUpperCase(), \"");
         sb.append(introspectedColumn.getJavaProperty());
-        sb.append("\");"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("\");");
         method.addBodyLine(sb.toString());
-        method.addBodyLine("return (Criteria) this;"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addBodyLine("return (Criteria) this;");
         return method;
     }
 }

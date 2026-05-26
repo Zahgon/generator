@@ -16,11 +16,9 @@
 package org.mybatis.generator.runtime.common;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
@@ -37,6 +35,7 @@ import org.mybatis.generator.codegen.AbstractJavaGenerator;
  * @author Jeff Butler
  */
 public class RecordModelGenerator extends AbstractJavaGenerator {
+
     private final boolean includeNonBlobsConstructor;
 
     public RecordModelGenerator(Builder builder) {
@@ -46,27 +45,7 @@ public class RecordModelGenerator extends AbstractJavaGenerator {
 
     @Override
     public List<CompilationUnit> getCompilationUnits() {
-        progressCallback.startTask(getString("Progress.8", //$NON-NLS-1$
-                introspectedTable.getFullyQualifiedTable().toString()));
-
-        FullyQualifiedJavaType type = new FullyQualifiedJavaType(introspectedTable.getBaseRecordType());
-
-        TopLevelRecord topLevelRecord = new TopLevelRecord(type);
-        topLevelRecord.setVisibility(JavaVisibility.PUBLIC);
-        commentGenerator.addJavaFileComment(topLevelRecord);
-        commentGenerator.addRecordAnnotation(topLevelRecord, introspectedTable, topLevelRecord.getImportedTypes());
-
-        addParameters(topLevelRecord);
-
-        if (introspectedTable.hasBLOBColumns() && includeNonBlobsConstructor) {
-            addNonBlobsConstructor(type.getShortName(), topLevelRecord);
-        }
-
-        List<CompilationUnit> answer = new ArrayList<>();
-        if (pluginAggregator.modelRecordGenerated(topLevelRecord, introspectedTable)) {
-            answer.add(topLevelRecord);
-        }
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addParameters(TopLevelRecord topLevelRecord) {
@@ -81,7 +60,6 @@ public class RecordModelGenerator extends AbstractJavaGenerator {
         Method method = new Method(methodName);
         method.setVisibility(JavaVisibility.PUBLIC);
         method.setConstructor(true);
-
         for (IntrospectedColumn introspectedColumn : introspectedTable.getAllColumns()) {
             if (!introspectedColumn.isBLOBColumn()) {
                 FullyQualifiedJavaType parameterType = introspectedColumn.getFullyQualifiedJavaType();
@@ -89,7 +67,6 @@ public class RecordModelGenerator extends AbstractJavaGenerator {
             }
         }
         method.addBodyLine(calculateNonBlobsConstructorBodyLine());
-
         commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelRecord.getImportedTypes());
         topLevelRecord.addMethod(method);
     }
@@ -97,29 +74,31 @@ public class RecordModelGenerator extends AbstractJavaGenerator {
     private String calculateNonBlobsConstructorBodyLine() {
         return introspectedTable.getAllColumns().stream().map(introspectedColumn -> {
             if (introspectedColumn.isBLOBColumn()) {
-                return "null"; //$NON-NLS-1$
+                //$NON-NLS-1$
+                return "null";
             } else {
                 return introspectedColumn.getJavaProperty();
             }
-        }).collect(Collectors.joining(", ", "this(", ");")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        }).collect(//$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        Collectors.joining(", ", "this(", ");"));
     }
 
     public static class Builder extends AbstractJavaGeneratorBuilder<Builder> {
+
         private boolean includeNonBlobsConstructor;
 
         public Builder includeNonBlobsConstructor(boolean includeNonBlobsConstructor) {
-            this.includeNonBlobsConstructor = includeNonBlobsConstructor;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public RecordModelGenerator build() {
-            return new RecordModelGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

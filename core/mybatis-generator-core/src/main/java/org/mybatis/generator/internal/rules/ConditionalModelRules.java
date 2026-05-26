@@ -37,7 +37,7 @@ public class ConditionalModelRules extends BaseRules {
      */
     @Override
     public boolean generatePrimaryKeyClass() {
-        return introspectedTable.getPrimaryKeyColumns().size() > 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,9 +50,7 @@ public class ConditionalModelRules extends BaseRules {
      */
     @Override
     public boolean generateBaseRecordClass() {
-        return introspectedTable.hasBaseColumns()
-                || introspectedTable.getPrimaryKeyColumns().size() == 1
-                || blobsAreInBaseRecord();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,10 +71,6 @@ public class ConditionalModelRules extends BaseRules {
      */
     @Override
     public boolean generateRecordWithBLOBsClass() {
-        int otherColumnCount = introspectedTable.getPrimaryKeyColumns().size()
-                + introspectedTable.getBaseColumns().size();
-
-        return otherColumnCount > 1
-                && introspectedTable.getBLOBColumns().size() > 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

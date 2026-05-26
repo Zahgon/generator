@@ -19,11 +19,9 @@ import static org.mybatis.generator.internal.util.JavaBeansUtil.getJavaBeansFiel
 import static org.mybatis.generator.internal.util.JavaBeansUtil.getJavaBeansGetter;
 import static org.mybatis.generator.internal.util.JavaBeansUtil.getJavaBeansSetter;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.mybatis.generator.api.FullyQualifiedTable;
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.Plugin;
@@ -46,69 +44,7 @@ public class PrimaryKeyGenerator extends AbstractJavaGenerator {
 
     @Override
     public List<CompilationUnit> getCompilationUnits() {
-        FullyQualifiedTable table = introspectedTable.getFullyQualifiedTable();
-        progressCallback.startTask(getString("Progress.7", table.toString())); //$NON-NLS-1$
-
-        TopLevelClass topLevelClass = new TopLevelClass(introspectedTable.getPrimaryKeyType());
-        topLevelClass.setVisibility(JavaVisibility.PUBLIC);
-        commentGenerator.addJavaFileComment(topLevelClass);
-
-        RootClassAndInterfaceUtility.getRootClass(introspectedTable).ifPresent(rc -> {
-            topLevelClass.setSuperClass(rc);
-            topLevelClass.addImportedType(rc);
-        });
-
-        if (introspectedTable.isConstructorBased()) {
-            addParameterizedConstructor(topLevelClass);
-
-            if (!introspectedTable.isImmutable()) {
-                Method method = topLevelClass.generateBasicConstructor();
-                commentGenerator.addGeneralMethodAnnotation(method, introspectedTable,
-                        topLevelClass.getImportedTypes());
-                topLevelClass.addMethod(method);
-            }
-        }
-
-        commentGenerator.addModelClassComment(topLevelClass, introspectedTable);
-
-        Optional<RootClassInfo> rootClassInfo = RootClassAndInterfaceUtility.getRootClass(introspectedTable)
-                .map(rc -> RootClassInfo.getInstance(rc, warnings));
-        for (IntrospectedColumn introspectedColumn : introspectedTable.getPrimaryKeyColumns()) {
-            if (rootClassInfo.map(rci -> rci.containsProperty(introspectedColumn)).orElse(false)) {
-                continue;
-            }
-
-            Field field = getJavaBeansField(introspectedColumn, commentGenerator, introspectedTable,
-                    topLevelClass.getImportedTypes());
-            if (pluginAggregator.modelFieldGenerated(field, topLevelClass, introspectedColumn, introspectedTable,
-                    Plugin.ModelClassType.PRIMARY_KEY)) {
-                topLevelClass.addField(field);
-                topLevelClass.addImportedType(field.getType());
-            }
-
-            Method method = getJavaBeansGetter(introspectedColumn, commentGenerator, introspectedTable,
-                    topLevelClass.getImportedTypes());
-            if (pluginAggregator.modelGetterMethodGenerated(method, topLevelClass, introspectedColumn,
-                    introspectedTable, Plugin.ModelClassType.PRIMARY_KEY)) {
-                topLevelClass.addMethod(method);
-            }
-
-            if (!introspectedTable.isImmutable()) {
-                method = getJavaBeansSetter(introspectedColumn, commentGenerator, introspectedTable,
-                        topLevelClass.getImportedTypes());
-                if (pluginAggregator.modelSetterMethodGenerated(method, topLevelClass, introspectedColumn,
-                        introspectedTable, Plugin.ModelClassType.PRIMARY_KEY)) {
-                    topLevelClass.addMethod(method);
-                }
-            }
-        }
-
-        List<CompilationUnit> answer = new ArrayList<>();
-        if (pluginAggregator.modelPrimaryKeyClassGenerated(topLevelClass, introspectedTable)) {
-            answer.add(topLevelClass);
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addParameterizedConstructor(TopLevelClass topLevelClass) {
@@ -116,25 +52,23 @@ public class PrimaryKeyGenerator extends AbstractJavaGenerator {
         method.setVisibility(JavaVisibility.PUBLIC);
         method.setConstructor(true);
         commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-
         for (IntrospectedColumn introspectedColumn : introspectedTable.getPrimaryKeyColumns()) {
-            method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(),
-                    introspectedColumn.getJavaProperty()));
+            method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(), introspectedColumn.getJavaProperty()));
             method.addBodyLine(JavaBeansUtil.generateFieldSetterForConstructor(introspectedColumn));
         }
-
         topLevelClass.addMethod(method);
     }
 
     public static class Builder extends AbstractJavaGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public PrimaryKeyGenerator build() {
-            return new PrimaryKeyGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

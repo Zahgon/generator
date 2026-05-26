@@ -16,12 +16,10 @@
 package org.mybatis.generator.internal;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.sql.Connection;
 import java.sql.Driver;
 import java.sql.SQLException;
 import java.util.Properties;
-
 import org.mybatis.generator.config.JDBCConnectionConfiguration;
 import org.mybatis.generator.exception.InternalException;
 
@@ -49,33 +47,18 @@ public class JDBCConnectionFactory {
     }
 
     public Connection getConnection() throws SQLException {
-
-        Properties props = new Properties();
-
-        config.getUserId().ifPresent(s -> props.setProperty("user", s)); //$NON-NLS-1$
-        config.getPassword().ifPresent(s -> props.setProperty("password", s)); //$NON-NLS-1$
-        props.putAll(config.getProperties());
-
-        Driver driver = getDriver();
-        Connection conn = driver.connect(config.getConnectionURL(), props);
-
-        if (conn == null) {
-            throw new SQLException(getString("RuntimeError.7")); //$NON-NLS-1$
-        }
-
-        return conn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Driver getDriver() {
         Driver driver;
-
         try {
             Class<Driver> clazz = ObjectFactory.externalClassForName(config.getDriverClass());
             driver = clazz.getConstructor().newInstance();
         } catch (Exception e) {
-            throw new InternalException(getString("RuntimeError.8"), e); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new InternalException(getString("RuntimeError.8"), e);
         }
-
         return driver;
     }
 }

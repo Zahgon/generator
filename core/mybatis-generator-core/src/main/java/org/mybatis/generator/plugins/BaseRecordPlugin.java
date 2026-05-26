@@ -16,17 +16,18 @@
 package org.mybatis.generator.plugins;
 
 import java.util.List;
-
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
 import org.mybatis.generator.api.dom.java.TopLevelRecord;
 
 public abstract class BaseRecordPlugin extends PluginAdapter {
-    private static final String MESSAGE_TEMPLATE =
-            "Invalid fieldCountTrigger property value for plugin %s in context %s. " //$NON-NLS-1$
-                    + "Using default value of 4."; //$NON-NLS-1$
+
+    private static final String MESSAGE_TEMPLATE = //$NON-NLS-1$
+    "Invalid fieldCountTrigger property value for plugin %s in context %s. " + //$NON-NLS-1$
+    "Using default value of 4.";
 
     private final String skipProperty;
+
     private int fieldCountTrigger = 4;
 
     protected BaseRecordPlugin(String skipProperty) {
@@ -35,25 +36,12 @@ public abstract class BaseRecordPlugin extends PluginAdapter {
 
     @Override
     public boolean validate(List<String> warnings) {
-        if (properties.containsKey("fieldCountTrigger")) { //$NON-NLS-1$
-            try {
-                fieldCountTrigger = Integer.parseInt(properties.getProperty("fieldCountTrigger")); //$NON-NLS-1$
-            } catch (NumberFormatException e) {
-                warnings.add(String.format(MESSAGE_TEMPLATE, getClass().getName(), context.getId())); //$NON-NLS-1$
-            }
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean modelRecordGenerated(TopLevelRecord topLevelRecord, IntrospectedTable introspectedTable) {
-        if (!Boolean.parseBoolean(introspectedTable.getTableConfigurationProperty(skipProperty))
-                && introspectedTable.getColumnCount() >= fieldCountTrigger) {
-            execute(topLevelRecord, introspectedTable);
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract void execute(TopLevelRecord topLevelRecord, IntrospectedTable introspectedTable);

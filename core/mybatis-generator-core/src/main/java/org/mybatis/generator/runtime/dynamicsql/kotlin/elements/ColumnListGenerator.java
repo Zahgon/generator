@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
@@ -32,7 +31,9 @@ import org.mybatis.generator.runtime.dynamicsql.kotlin.elements.KotlinFragmentGe
 public class ColumnListGenerator extends AbstractGenerator {
 
     private final String supportObjectImport;
+
     private final String tableFieldName;
+
     private final KotlinFragmentGenerator fragmentGenerator;
 
     private ColumnListGenerator(Builder builder) {
@@ -43,23 +44,7 @@ public class ColumnListGenerator extends AbstractGenerator {
     }
 
     public KotlinPropertyAndImports generatePropertyAndImports() {
-        List<FieldNameAndImport> fieldsAndImports = introspectedTable.getAllColumns().stream()
-                .map(this::calculateFieldAndImport)
-                .toList();
-
-        KotlinProperty property = KotlinProperty.newVal("columnList") //$NON-NLS-1$
-                .withModifier(KotlinModifier.PRIVATE)
-                .withInitializationString(getInitializationString(fieldsAndImports))
-                .build();
-
-        Set<String> imports = new HashSet<>();
-
-        commentGenerator.addGeneralPropertyComment(property, introspectedTable, imports);
-
-        return KotlinPropertyAndImports.withProperty(property)
-                .withImports(imports)
-                .withImports(getImports(fieldsAndImports))
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private FieldNameAndImport calculateFieldAndImport(IntrospectedColumn column) {
@@ -67,48 +52,48 @@ public class ColumnListGenerator extends AbstractGenerator {
     }
 
     private String getInitializationString(List<FieldNameAndImport> fieldsAndImports) {
-        return fieldsAndImports.stream()
-                .map(FieldNameAndImport::fieldName)
-                .collect(Collectors.joining(", ", "listOf(", ")")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        return fieldsAndImports.stream().map(FieldNameAndImport::fieldName).collect(//$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        Collectors.joining(", ", "listOf(", ")"));
     }
 
     private Set<String> getImports(List<FieldNameAndImport> fieldsAndImports) {
-        return fieldsAndImports.stream()
-                .map(FieldNameAndImport::importString)
-                .collect(Collectors.toSet());
+        return fieldsAndImports.stream().map(FieldNameAndImport::importString).collect(Collectors.toSet());
     }
 
     public boolean callPlugins(KotlinProperty kotlinProperty, KotlinFile kotlinFile) {
-        return pluginAggregator.clientColumnListPropertyGenerated(kotlinProperty, kotlinFile, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable String supportObjectImport;
-        private @Nullable String tableFieldName;
-        private @Nullable KotlinFragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private String supportObjectImport;
+
+        @Nullable
+        private String tableFieldName;
+
+        @Nullable
+        private KotlinFragmentGenerator fragmentGenerator;
 
         public Builder withSupportObjectImport(String supportObjectImport) {
-            this.supportObjectImport = supportObjectImport;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withTableFieldName(String tableFieldName) {
-            this.tableFieldName = tableFieldName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(KotlinFragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ColumnListGenerator build() {
-            return new ColumnListGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

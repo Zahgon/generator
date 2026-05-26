@@ -27,29 +27,19 @@ public class AnnotatedCountByExampleMethodGenerator extends CountByExampleMethod
 
     @Override
     protected JavaMethodParts extraMethodParts() {
-        FullyQualifiedJavaType fqjt = new FullyQualifiedJavaType(introspectedTable.getMyBatis3SqlProviderType());
-
-        String annotation = "@SelectProvider(type=" //$NON-NLS-1$
-                + fqjt.getShortName()
-                + ".class, method=\"" //$NON-NLS-1$
-                + introspectedTable.getCountByExampleStatementId()
-                + "\")"; //$NON-NLS-1$
-
-        return new JavaMethodParts.Builder()
-                .withAnnotation(annotation)
-                .withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.SelectProvider")) //$NON-NLS-1$
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class AnnotatedBuilder extends CountByExampleMethodGenerator.Builder {
+
         @Override
         protected AnnotatedBuilder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AnnotatedCountByExampleMethodGenerator build() {
-            return new AnnotatedCountByExampleMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

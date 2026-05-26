@@ -38,18 +38,18 @@ public class InnerEnum extends AbstractJavaType {
     }
 
     public List<String> getEnumConstants() {
-        return enumConstants;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addEnumConstant(String enumConstant) {
-        enumConstants.add(enumConstant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<InitializationBlock> getInitializationBlocks() {
-        return initializationBlocks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInitializationBlock(InitializationBlock initializationBlock) {
-        initializationBlocks.add(initializationBlock);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

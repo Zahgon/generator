@@ -22,63 +22,69 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
-
 import org.jspecify.annotations.Nullable;
 
 public class KotlinFile {
+
     private final String fileName;
+
     private final List<String> fileCommentLines = new ArrayList<>();
+
     private final Set<String> imports = new TreeSet<>();
-    private @Nullable String packageDefinition;
+
+    @Nullable
+    private String packageDefinition;
+
     private final List<KotlinNamedItem> namedItems = new ArrayList<>();
 
     public KotlinFile(String fileName) {
         Objects.requireNonNull(fileName);
-
-        if (fileName.endsWith(".kt")) { //$NON-NLS-1$
+        if (fileName.endsWith(".kt")) {
+            //$NON-NLS-1$
             this.fileName = fileName;
         } else {
-            this.fileName = fileName + ".kt"; //$NON-NLS-1$
+            //$NON-NLS-1$
+            this.fileName = fileName + ".kt";
         }
     }
 
     public String getFileName() {
-        return fileName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getFileCommentLines() {
-        return fileCommentLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addFileCommentLine(String fileCommentLine) {
-        fileCommentLines.add(fileCommentLine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addImport(String i) {
-        imports.add(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addImports(Collection<String> imports) {
-        this.imports.addAll(imports);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getPackage() {
-        return Optional.ofNullable(packageDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPackage(String p) {
-        this.packageDefinition = p;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addNamedItem(KotlinNamedItem namedItem) {
-        namedItems.add(namedItem);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<KotlinNamedItem> getNamedItems() {
-        return namedItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,7 +17,6 @@ package org.mybatis.generator.api;
 
 import java.util.Properties;
 import java.util.Set;
-
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.java.Field;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
@@ -68,7 +67,9 @@ public interface CommentGenerator {
      * @param introspectedTable
      *            the introspected table
      */
-    default void addModelClassComment(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {}
+    default void addModelClassComment(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Adds a comment for a model class.
@@ -78,7 +79,9 @@ public interface CommentGenerator {
      * @param introspectedTable
      *            the introspected table
      */
-    default void addModelClassComment(KotlinType modelClass, IntrospectedTable introspectedTable) {}
+    default void addModelClassComment(KotlinType modelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * This method is called to add a file level comment to a generated java file. This method
@@ -91,7 +94,9 @@ public interface CommentGenerator {
      * @param compilationUnit
      *            the compilation unit
      */
-    default void addJavaFileComment(CompilationUnit compilationUnit) {}
+    default void addJavaFileComment(CompilationUnit compilationUnit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * This method should add a suitable comment as a child element of the specified xmlElement to warn users that the
@@ -100,7 +105,9 @@ public interface CommentGenerator {
      * @param xmlElement
      *            the xml element
      */
-    default void addComment(XmlElement xmlElement) {}
+    default void addComment(XmlElement xmlElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * This method is called to add a comment as the first child of the root element. This method
@@ -113,7 +120,9 @@ public interface CommentGenerator {
      * @param rootElement
      *            the root element
      */
-    default void addRootComment(XmlElement rootElement) {}
+    default void addRootComment(XmlElement rootElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Adds a @Generated annotation to a method.
@@ -127,8 +136,9 @@ public interface CommentGenerator {
      *
      * @since 1.3.6
      */
-    default void addGeneralMethodAnnotation(Method method, IntrospectedTable introspectedTable,
-            Set<FullyQualifiedJavaType> imports) {}
+    default void addGeneralMethodAnnotation(Method method, IntrospectedTable introspectedTable, Set<FullyQualifiedJavaType> imports) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Adds a @Generated annotation to a method.
@@ -144,8 +154,9 @@ public interface CommentGenerator {
      *
      * @since 1.3.6
      */
-    default void addGeneralMethodAnnotation(Method method, IntrospectedTable introspectedTable,
-            IntrospectedColumn introspectedColumn, Set<FullyQualifiedJavaType> imports) {}
+    default void addGeneralMethodAnnotation(Method method, IntrospectedTable introspectedTable, IntrospectedColumn introspectedColumn, Set<FullyQualifiedJavaType> imports) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Adds a @Generated annotation to a field.
@@ -159,8 +170,9 @@ public interface CommentGenerator {
      *
      * @since 1.3.6
      */
-    default void addFieldAnnotation(Field field, IntrospectedTable introspectedTable,
-            Set<FullyQualifiedJavaType> imports) {}
+    default void addFieldAnnotation(Field field, IntrospectedTable introspectedTable, Set<FullyQualifiedJavaType> imports) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Adds a @Generated annotation to a field.
@@ -176,8 +188,9 @@ public interface CommentGenerator {
      *
      * @since 1.3.6
      */
-    default void addFieldAnnotation(Field field, IntrospectedTable introspectedTable,
-            IntrospectedColumn introspectedColumn, Set<FullyQualifiedJavaType> imports) {}
+    default void addFieldAnnotation(Field field, IntrospectedTable introspectedTable, IntrospectedColumn introspectedColumn, Set<FullyQualifiedJavaType> imports) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Adds a @Generated annotation to a class.
@@ -191,8 +204,9 @@ public interface CommentGenerator {
      *
      * @since 1.3.6
      */
-    default void addClassAnnotation(InnerClass innerClass, IntrospectedTable introspectedTable,
-            Set<FullyQualifiedJavaType> imports) {}
+    default void addClassAnnotation(InnerClass innerClass, IntrospectedTable introspectedTable, Set<FullyQualifiedJavaType> imports) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Adds a @Generated annotation to a class and marks it as do not delete. This means that the class should survive
@@ -203,8 +217,9 @@ public interface CommentGenerator {
      * @param imports
      *     the comment generator may add a required imported type to this list
      */
-    default void addClassAnnotationAndMarkAsDoNotDelete(InnerClass innerClass, IntrospectedTable introspectedTable,
-                                                        Set<FullyQualifiedJavaType> imports) { }
+    default void addClassAnnotationAndMarkAsDoNotDelete(InnerClass innerClass, IntrospectedTable introspectedTable, Set<FullyQualifiedJavaType> imports) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Adds a @Generated annotation to a record.
@@ -218,8 +233,9 @@ public interface CommentGenerator {
      *
      * @since 2.0.0
      */
-    default void addRecordAnnotation(InnerRecord innerRecord, IntrospectedTable introspectedTable,
-                                     Set<FullyQualifiedJavaType> imports) {}
+    default void addRecordAnnotation(InnerRecord innerRecord, IntrospectedTable introspectedTable, Set<FullyQualifiedJavaType> imports) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Adds a @Generated annotation to an enum.
@@ -231,8 +247,9 @@ public interface CommentGenerator {
      *
      * @since 2.0.0
      */
-    default void addEnumAnnotation(InnerEnum innerEnum, IntrospectedTable introspectedTable,
-                                   Set<FullyQualifiedJavaType> imports) {}
+    default void addEnumAnnotation(InnerEnum innerEnum, IntrospectedTable introspectedTable, Set<FullyQualifiedJavaType> imports) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * This method is called to add a file level comment to a generated Kotlin file. This method
@@ -243,11 +260,15 @@ public interface CommentGenerator {
      * @param kotlinFile
      *            the Kotlin file
      */
-    default void addFileComment(KotlinFile kotlinFile) {}
+    default void addFileComment(KotlinFile kotlinFile) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    default void addGeneralFunctionComment(KotlinFunction kf, IntrospectedTable introspectedTable,
-            Set<String> imports) {}
+    default void addGeneralFunctionComment(KotlinFunction kf, IntrospectedTable introspectedTable, Set<String> imports) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    default void addGeneralPropertyComment(KotlinProperty property, IntrospectedTable introspectedTable,
-            Set<String> imports) {}
+    default void addGeneralPropertyComment(KotlinProperty property, IntrospectedTable introspectedTable, Set<String> imports) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

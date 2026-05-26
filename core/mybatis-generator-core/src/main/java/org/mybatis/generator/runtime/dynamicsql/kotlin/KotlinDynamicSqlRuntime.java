@@ -19,9 +19,10 @@ import org.mybatis.generator.api.AbstractRuntime;
 import org.mybatis.generator.codegen.AbstractKotlinGenerator;
 
 public class KotlinDynamicSqlRuntime extends AbstractRuntime {
+
     public static final String V1_DEPRECATED_ANNOTATION = """
-            @Deprecated("Please remove the setting \\"generateKotlinV1Model\\" from your \
-            generator configuration and regenerate.")""";
+        @Deprecated("Please remove the setting \\"generateKotlinV1Model\\" from your \
+        generator configuration and regenerate.")""";
 
     public KotlinDynamicSqlRuntime(Builder builder) {
         super(builder);
@@ -36,26 +37,23 @@ public class KotlinDynamicSqlRuntime extends AbstractRuntime {
     }
 
     protected AbstractKotlinGenerator calculateKotlinMapperAndExtensionsGenerator(String clientProject) {
-        return initializeSubBuilder(new KotlinMapperAndExtensionsGenerator.Builder())
-                .withProject(clientProject)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected AbstractKotlinGenerator calculateKotlinDataClassGenerator() {
-        return initializeSubBuilder(new KotlinDataClassGenerator.Builder())
-                .withProject(getModelProject())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractRuntimeBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public KotlinDynamicSqlRuntime build() {
-            return new KotlinDynamicSqlRuntime(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

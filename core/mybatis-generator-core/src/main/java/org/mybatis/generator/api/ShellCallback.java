@@ -16,7 +16,6 @@
 package org.mybatis.generator.api;
 
 import java.io.File;
-
 import org.mybatis.generator.exception.ShellException;
 
 /**
@@ -54,8 +53,7 @@ public interface ShellCallback {
      *             generator will not save the file it is currently working on. The generator will add the exception
      *             message to the list of warnings automatically.
      */
-    File getDirectory(String targetProject, String targetPackage)
-            throws ShellException;
+    File getDirectory(String targetProject, String targetPackage) throws ShellException;
 
     /**
      * After all files are saved to the file system, this method is called
@@ -67,5 +65,7 @@ public interface ShellCallback {
      *
      * @param project the project to be refreshed
      */
-    default void refreshProject(String project) {}
+    default void refreshProject(String project) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

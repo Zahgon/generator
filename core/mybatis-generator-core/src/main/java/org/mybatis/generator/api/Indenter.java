@@ -16,101 +16,112 @@
 package org.mybatis.generator.api;
 
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 
 public class Indenter {
+
     // Kotlin indents are always four spaces per level (from the published Kotlin code conventions)
-    private static final String kotlinIndent = "    "; //$NON-NLS-1$
+    //$NON-NLS-1$
+    private static final String kotlinIndent = "    ";
 
     private final String javaIndent;
+
     private final String xmlIndent;
+
     private final IndentType javaIndentType;
+
     private final Integer javaIndentAmount;
+
     private final IndentType xmlIndentType;
+
     private final Integer xmlIndentAmount;
 
     private Indenter(Builder builder) {
         javaIndentType = Objects.requireNonNullElse(builder.javaIndentType, IndentType.SPACES);
-        javaIndentAmount = Objects.requireNonNullElseGet(builder.javaIndentAmount, () -> switch (javaIndentType) {
-        case SPACES -> 4;
-        case TABS -> 1;
+        javaIndentAmount = Objects.requireNonNullElseGet(builder.javaIndentAmount, () -> switch(javaIndentType) {
+            case SPACES ->
+                4;
+            case TABS ->
+                1;
         });
-
         xmlIndentType = Objects.requireNonNullElse(builder.xmlIndentType, IndentType.SPACES);
-        xmlIndentAmount = Objects.requireNonNullElseGet(builder.xmlIndentAmount, () -> switch (xmlIndentType) {
-        case SPACES -> 2;
-        case TABS -> 1;
+        xmlIndentAmount = Objects.requireNonNullElseGet(builder.xmlIndentAmount, () -> switch(xmlIndentType) {
+            case SPACES ->
+                2;
+            case TABS ->
+                1;
         });
-
         javaIndent = calculateIndent(javaIndentType, javaIndentAmount);
         xmlIndent = calculateIndent(xmlIndentType, xmlIndentAmount);
     }
 
     private String calculateIndent(IndentType indentType, Integer amount) {
-        return switch (indentType) {
-        case SPACES -> " ".repeat(amount); //$NON-NLS-1$
-        case TABS -> "\t".repeat(amount); //$NON-NLS-1$
+        return switch(indentType) {
+            //$NON-NLS-1$
+            case SPACES ->
+                " ".repeat(amount);
+            //$NON-NLS-1$
+            case TABS ->
+                "\t".repeat(amount);
         };
     }
 
     public IndentType javaIndentType() {
-        return javaIndentType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer javaIndentAmount() {
-        return javaIndentAmount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String javaIndent(int indentLevel) {
-        return javaIndent.repeat(indentLevel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String kotlinIndent(int indentLevel) {
-        return kotlinIndent.repeat(indentLevel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String xmlIndent(int indentLevel) {
-        return xmlIndent.repeat(indentLevel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Indenter defaultIndenter() {
-        return new Indenter.Builder()
-                .withJavaIndentType(IndentType.SPACES)
-                .withJavaIndentAmount(4)
-                .withXmlIndentType(IndentType.SPACES)
-                .withXmlIndentAmount(2)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable IndentType javaIndentType;
-        private @Nullable Integer javaIndentAmount;
-        private @Nullable IndentType xmlIndentType;
-        private @Nullable Integer xmlIndentAmount;
+
+        @Nullable
+        private IndentType javaIndentType;
+
+        @Nullable
+        private Integer javaIndentAmount;
+
+        @Nullable
+        private IndentType xmlIndentType;
+
+        @Nullable
+        private Integer xmlIndentAmount;
 
         public Builder withJavaIndentType(@Nullable IndentType javaIndentType) {
-            this.javaIndentType = javaIndentType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withJavaIndentAmount(@Nullable Integer javaIndentAmount) {
-            this.javaIndentAmount = javaIndentAmount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withXmlIndentType(@Nullable IndentType xmlIndentType) {
-            this.xmlIndentType = xmlIndentType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withXmlIndentAmount(@Nullable Integer xmlIndentAmount) {
-            this.xmlIndentAmount = xmlIndentAmount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Indenter build() {
-            return new Indenter(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

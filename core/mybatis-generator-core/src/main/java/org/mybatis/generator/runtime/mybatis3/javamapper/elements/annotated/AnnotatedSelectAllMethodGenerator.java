@@ -17,7 +17,6 @@ package org.mybatis.generator.runtime.mybatis3.javamapper.elements.annotated;
 
 import static org.mybatis.generator.internal.util.StringUtility.escapeStringForJava;
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.config.PropertyRegistry;
@@ -32,40 +31,30 @@ public class AnnotatedSelectAllMethodGenerator extends SelectAllMethodGenerator 
 
     @Override
     protected JavaMethodParts extraMethodParts() {
-        var builder = new JavaMethodParts.Builder();
-        addAnnotations(builder);
-        addImports(builder);
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addAnnotations(JavaMethodParts.Builder builder) {
         builder.withAnnotations(buildInitialSelectAnnotationStrings());
-
         StringBuilder sb = new StringBuilder();
         sb.append(indenter.javaIndent(1));
-        sb.append("\"from "); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("\"from ");
         sb.append(escapeStringForJava(introspectedTable.getAliasedFullyQualifiedRuntimeTableName()));
         sb.append('\"');
-
-        String orderByClause =
-                introspectedTable.getTableConfigurationProperty(PropertyRegistry.TABLE_SELECT_ALL_ORDER_BY_CLAUSE);
+        String orderByClause = introspectedTable.getTableConfigurationProperty(PropertyRegistry.TABLE_SELECT_ALL_ORDER_BY_CLAUSE);
         boolean hasOrderBy = stringHasValue(orderByClause);
         if (hasOrderBy) {
             sb.append(',');
         }
-
         builder.withAnnotation(sb.toString());
-
         if (hasOrderBy) {
-            String orderByPhrase = indenter.javaIndent(1)
-                    + "\"order by " //$NON-NLS-1$
-                    + orderByClause
-                    + '\"';
+            String orderByPhrase = indenter.javaIndent(1) + //$NON-NLS-1$
+            "\"order by " + orderByClause + '\"';
             builder.withAnnotation(orderByPhrase);
         }
-
-        builder.withAnnotation("})"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        builder.withAnnotation("})");
         builder.withAnnotations(getAnnotatedResultAnnotations(true));
     }
 
@@ -74,19 +63,20 @@ public class AnnotatedSelectAllMethodGenerator extends SelectAllMethodGenerator 
         for (IntrospectedColumn introspectedColumn : introspectedTable.getNonPrimaryKeyColumns()) {
             builder.withImports(getAnnotatedResultImports(introspectedColumn));
         }
-
-        builder.withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.Select")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        builder.withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.Select"));
     }
 
     public static class AnnotatedBuilder extends SelectAllMethodGenerator.Builder {
+
         @Override
         protected AnnotatedBuilder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AnnotatedSelectAllMethodGenerator build() {
-            return new AnnotatedSelectAllMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

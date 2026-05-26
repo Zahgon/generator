@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.xmlmapper.elements;
 
 import java.util.Optional;
-
 import org.mybatis.generator.api.dom.xml.Attribute;
 import org.mybatis.generator.api.dom.xml.XmlElement;
 
@@ -28,34 +27,23 @@ public class BaseColumnListElementGenerator extends AbstractXmlMapperElementGene
 
     @Override
     public Optional<XmlElement> generateElement() {
-        if (!introspectedTable.getRules().generateBaseColumnList()) {
-            return Optional.empty();
-        }
-
-        XmlElement answer = new XmlElement("sql"); //$NON-NLS-1$
-
-        answer.addAttribute(new Attribute("id", introspectedTable.getBaseColumnListId())); //$NON-NLS-1$
-
-        commentGenerator.addComment(answer);
-
-        buildSelectList(introspectedTable.getNonBLOBColumns()).forEach(answer::addElement);
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(XmlElement element) {
-        return pluginAggregator.sqlMapBaseColumnListElementGenerated(element, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public BaseColumnListElementGenerator build() {
-            return new BaseColumnListElementGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -17,18 +17,13 @@ package org.mybatis.generator.internal.types;
 
 import java.sql.Types;
 import java.util.Date;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 
 public class DateForcingJavaTypeResolver extends JavaTypeResolverDefaultImpl {
+
     @Override
-    protected JdbcTypeInformation overrideDefault(IntrospectedColumn column,
-                                                  JdbcTypeInformation defaultTypeInformation) {
-        return switch (column.getJdbcType()) {
-        case Types.DATE, Types.TIME, Types.TIMESTAMP ->
-                defaultTypeInformation.withJavaType(new FullyQualifiedJavaType(Date.class.getName()));
-        default -> super.overrideDefault(column, defaultTypeInformation);
-        };
+    protected JdbcTypeInformation overrideDefault(IntrospectedColumn column, JdbcTypeInformation defaultTypeInformation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

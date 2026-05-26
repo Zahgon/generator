@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.javamapper.elements.annotated;
 
 import static org.mybatis.generator.internal.util.StringUtility.escapeStringForJava;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.runtime.JavaMethodParts;
@@ -33,25 +32,18 @@ public class AnnotatedSelectByPrimaryKeyMethodGenerator extends SelectByPrimaryK
 
     @Override
     protected JavaMethodParts extraMethodParts() {
-        var builder = new JavaMethodParts.Builder();
-        addAnnotations(builder);
-        addImports(builder);
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addAnnotations(JavaMethodParts.Builder builder) {
         builder.withAnnotations(buildInitialSelectAnnotationStrings());
-
-        String annotation = indenter.javaIndent(1)
-                + "\"from " //$NON-NLS-1$
-                + escapeStringForJava(introspectedTable.getAliasedFullyQualifiedRuntimeTableName())
-                + "\","; //$NON-NLS-1$
+        String annotation = indenter.javaIndent(1) + //$NON-NLS-1$
+        "\"from " + escapeStringForJava(introspectedTable.getAliasedFullyQualifiedRuntimeTableName()) + //$NON-NLS-1$
+        "\",";
         builder.withAnnotation(annotation);
-
         builder.withAnnotations(buildByPrimaryKeyWhereClause());
-
-        builder.withAnnotation("})"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        builder.withAnnotation("})");
         if (useResultMapAnnotation()) {
             builder.withAnnotation(getResultMapAnnotation());
         } else {
@@ -60,47 +52,45 @@ public class AnnotatedSelectByPrimaryKeyMethodGenerator extends SelectByPrimaryK
     }
 
     private boolean useResultMapAnnotation() {
-        return useResultMapIfAvailable
-                && (introspectedTable.getRules().generateBaseResultMap()
-                || introspectedTable.getRules().generateResultMapWithBLOBs());
+        return useResultMapIfAvailable && (introspectedTable.getRules().generateBaseResultMap() || introspectedTable.getRules().generateResultMapWithBLOBs());
     }
 
     private String getResultMapAnnotation() {
-        return String.format("@ResultMap(\"%s.%s\")", //$NON-NLS-1$
-                introspectedTable.getMyBatis3SqlMapNamespace(),
-                introspectedTable.getRules().generateResultMapWithBLOBs()
-                    ? introspectedTable.getResultMapWithBLOBsId() : introspectedTable.getBaseResultMapId());
+        return //$NON-NLS-1$
+        String.//$NON-NLS-1$
+        format(//$NON-NLS-1$
+        "@ResultMap(\"%s.%s\")", introspectedTable.getMyBatis3SqlMapNamespace(), introspectedTable.getRules().generateResultMapWithBLOBs() ? introspectedTable.getResultMapWithBLOBsId() : introspectedTable.getBaseResultMapId());
     }
 
     private void addImports(JavaMethodParts.Builder builder) {
-        builder.withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.Select")); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        builder.withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.Select"));
         if (useResultMapAnnotation()) {
-            builder.withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.ResultMap")); //$NON-NLS-1$
+            //$NON-NLS-1$
+            builder.withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.ResultMap"));
         } else {
             builder.withImports(getAnnotatedSelectImports());
             for (IntrospectedColumn introspectedColumn : introspectedTable.getNonPrimaryKeyColumns()) {
-                builder.withImports(
-                        getAnnotatedResultImports(introspectedColumn));
+                builder.withImports(getAnnotatedResultImports(introspectedColumn));
             }
         }
     }
 
     public static class AnnotatedBuilder extends SelectByPrimaryKeyMethodGenerator.AbstractBuilder<AnnotatedBuilder> {
+
         private boolean useResultMapIfAvailable;
 
         public AnnotatedBuilder useResultMapIfAvailable(boolean useResultMapIfAvailable) {
-            this.useResultMapIfAvailable = useResultMapIfAvailable;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected AnnotatedBuilder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public AnnotatedSelectByPrimaryKeyMethodGenerator build() {
-            return new AnnotatedSelectByPrimaryKeyMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

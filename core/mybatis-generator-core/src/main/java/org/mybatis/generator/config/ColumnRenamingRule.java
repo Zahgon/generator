@@ -17,9 +17,7 @@ package org.mybatis.generator.config;
 
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.List;
-
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -51,17 +49,15 @@ import org.jspecify.annotations.Nullable;
  * language used in Java.
  *
  * @author Jeff Butler
- *
  */
 public class ColumnRenamingRule extends AbstractRenamingRule {
+
     public ColumnRenamingRule(@Nullable String searchString, @Nullable String replaceString) {
         super(searchString, replaceString);
     }
 
     @Override
     public void validate(List<String> errors, String tableName) {
-        if (!stringHasValue(searchString)) {
-            errors.add(getString("ValidationError.14", tableName)); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

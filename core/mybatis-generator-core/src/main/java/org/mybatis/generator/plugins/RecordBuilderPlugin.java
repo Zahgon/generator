@@ -17,7 +17,6 @@ package org.mybatis.generator.plugins;
 
 import java.util.List;
 import java.util.stream.Collectors;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.dom.java.Field;
@@ -29,55 +28,40 @@ import org.mybatis.generator.api.dom.java.Parameter;
 import org.mybatis.generator.api.dom.java.TopLevelRecord;
 
 public class RecordBuilderPlugin extends BaseRecordPlugin {
-    private static final FullyQualifiedJavaType BUILDER_TYPE = new FullyQualifiedJavaType("Builder"); //$NON-NLS-1$
+
+    //$NON-NLS-1$
+    private static final FullyQualifiedJavaType BUILDER_TYPE = new FullyQualifiedJavaType("Builder");
 
     public RecordBuilderPlugin() {
-        super("skipRecordBuilderPlugin"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        super("skipRecordBuilderPlugin");
     }
 
     @Override
     protected void execute(TopLevelRecord topLevelRecord, IntrospectedTable introspectedTable) {
-        boolean jspecifyEnabled = JSpecifyPlugin.isEnabled(introspectedTable);
-        if (jspecifyEnabled) {
-            topLevelRecord.addImportedType(JSpecifyPlugin.NULLABLE_IMPORT);
-
-            if (introspectedTable.getAllColumns().stream().anyMatch(c -> !c.isNullable())) {
-                topLevelRecord.addImportedType("java.util.Objects"); //$NON-NLS-1$
-            }
-        }
-
-        List<IntrospectedColumn> allColumns = introspectedTable.getAllColumns();
-        Method newBuilder = generateNewBuilderMethod();
-        commentGenerator.addGeneralMethodAnnotation(newBuilder, introspectedTable, topLevelRecord.getImportedTypes());
-        topLevelRecord.addMethod(newBuilder);
-
-        InnerClass innerClass = generateBuilderClass(introspectedTable, allColumns, jspecifyEnabled);
-        commentGenerator.addClassAnnotation(innerClass, introspectedTable, topLevelRecord.getImportedTypes());
-        topLevelRecord.addInnerClass(innerClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Method generateNewBuilderMethod() {
-        Method method = new Method("newBuilder"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        Method method = new Method("newBuilder");
         method.setStatic(true);
         method.setVisibility(JavaVisibility.PUBLIC);
         method.setReturnType(BUILDER_TYPE);
-        method.addBodyLine("return new Builder();"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addBodyLine("return new Builder();");
         return method;
     }
 
-    private InnerClass generateBuilderClass(IntrospectedTable table, List<IntrospectedColumn> columns,
-                                            boolean jspecifyEnabled) {
+    private InnerClass generateBuilderClass(IntrospectedTable table, List<IntrospectedColumn> columns, boolean jspecifyEnabled) {
         InnerClass innerClass = new InnerClass(BUILDER_TYPE);
         innerClass.setStatic(true);
         innerClass.setVisibility(JavaVisibility.PUBLIC);
-
         for (IntrospectedColumn column : columns) {
             innerClass.addField(generateBuilderField(column, jspecifyEnabled));
             innerClass.addMethod(generateBuilderMethod(column));
         }
-
         innerClass.addMethod(generateBuildMethod(table, columns, jspecifyEnabled));
-
         return innerClass;
     }
 
@@ -95,36 +79,39 @@ public class RecordBuilderPlugin extends BaseRecordPlugin {
         method.setReturnType(BUILDER_TYPE);
         method.setVisibility(JavaVisibility.PUBLIC);
         method.addParameter(new Parameter(column.getFullyQualifiedJavaType(), column.getJavaProperty()));
-        method.addBodyLine(String.format("this.%s = %s;", column.getJavaProperty(), //$NON-NLS-1$
-                column.getJavaProperty()));
-        method.addBodyLine("return this;"); //$NON-NLS-1$
+        method.addBodyLine(//$NON-NLS-1$
+        String.//$NON-NLS-1$
+        format(//$NON-NLS-1$
+        "this.%s = %s;", //$NON-NLS-1$
+        column.getJavaProperty(), column.getJavaProperty()));
+        //$NON-NLS-1$
+        method.addBodyLine("return this;");
         return method;
     }
 
-    private Method generateBuildMethod(IntrospectedTable table, List<IntrospectedColumn> columns,
-                                       boolean jspecifyEnabled) {
+    private Method generateBuildMethod(IntrospectedTable table, List<IntrospectedColumn> columns, boolean jspecifyEnabled) {
         FullyQualifiedJavaType returnType = new FullyQualifiedJavaType(table.getBaseRecordType());
-        Method method = new Method("build"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        Method method = new Method("build");
         method.setReturnType(returnType);
         method.setVisibility(JavaVisibility.PUBLIC);
         method.addBodyLine(calculateReturnNewLine(columns, returnType, jspecifyEnabled));
         return method;
     }
 
-    private String calculateReturnNewLine(List<IntrospectedColumn> columns, FullyQualifiedJavaType returnType,
-                                          boolean jspecifyEnabled) {
-        String prefix = "return new " + returnType.getShortName() + "("; //$NON-NLS-1$ //$NON-NLS-2$
-        return columns.stream()
-                .map(c -> calculateParameter(c, jspecifyEnabled))
-                .collect(Collectors.joining(", ", prefix, ");")); //$NON-NLS-1$ //$NON-NLS-2$
-
+    private String calculateReturnNewLine(List<IntrospectedColumn> columns, FullyQualifiedJavaType returnType, boolean jspecifyEnabled) {
+        //$NON-NLS-1$ //$NON-NLS-2$
+        String prefix = "return new " + returnType.getShortName() + "(";
+        return columns.stream().map(c -> calculateParameter(c, jspecifyEnabled)).collect(//$NON-NLS-1$ //$NON-NLS-2$
+        Collectors.joining(", ", prefix, ");"));
     }
 
     private String calculateParameter(IntrospectedColumn column, boolean jspecifyEnabled) {
         if (column.isNullable() || !jspecifyEnabled) {
             return column.getJavaProperty();
         } else {
-            return "Objects.requireNonNull(" + column.getJavaProperty() + ")"; //$NON-NLS-1$ //$NON-NLS-2$
+            //$NON-NLS-1$ //$NON-NLS-2$
+            return "Objects.requireNonNull(" + column.getJavaProperty() + ")";
         }
     }
 }

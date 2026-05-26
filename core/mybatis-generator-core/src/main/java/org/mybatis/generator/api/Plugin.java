@@ -18,7 +18,6 @@ package org.mybatis.generator.api;
 import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
-
 import org.mybatis.generator.api.dom.java.Field;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.api.dom.java.Method;
@@ -74,9 +73,8 @@ import org.mybatis.generator.config.Context;
 public interface Plugin {
 
     enum ModelClassType {
-        PRIMARY_KEY,
-        BASE_RECORD,
-        RECORD_WITH_BLOBS
+
+        PRIMARY_KEY, BASE_RECORD, RECORD_WITH_BLOBS
     }
 
     /**
@@ -123,7 +121,9 @@ public interface Plugin {
      * @param introspectedTable
      *            the introspected table
      */
-    default void initialized(IntrospectedTable introspectedTable) {}
+    default void initialized(IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * This method is called after all the setXXX methods are called, but before
@@ -150,7 +150,7 @@ public interface Plugin {
      *         with the other files from this run.
      */
     default List<GeneratedJavaFile> contextGenerateAdditionalJavaFiles() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,23 +165,23 @@ public interface Plugin {
      *         with the other files from this run.
      */
     default List<GeneratedJavaFile> contextGenerateAdditionalJavaFiles(IntrospectedTable introspectedTable) {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default List<GeneratedKotlinFile> contextGenerateAdditionalKotlinFiles() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default List<GeneratedKotlinFile> contextGenerateAdditionalKotlinFiles(IntrospectedTable introspectedTable) {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default List<GenericGeneratedFile> contextGenerateAdditionalFiles() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default List<GenericGeneratedFile> contextGenerateAdditionalFiles(IntrospectedTable introspectedTable) {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,7 +193,7 @@ public interface Plugin {
      *         with the other files from this run.
      */
     default List<GeneratedXmlFile> contextGenerateAdditionalXmlFiles() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +208,7 @@ public interface Plugin {
      *         with the other files from this run.
      */
     default List<GeneratedXmlFile> contextGenerateAdditionalXmlFiles(IntrospectedTable introspectedTable) {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,7 +227,7 @@ public interface Plugin {
      *         plugins.
      */
     default boolean clientGenerated(Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,9 +246,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientBasicInsertMethodGenerated(Method method, Interface interfaze,
-                                                     IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientBasicInsertMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,9 +266,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientBasicInsertMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientBasicInsertMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,9 +286,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientBasicInsertMultipleMethodGenerated(Method method, Interface interfaze,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientBasicInsertMultipleMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,9 +306,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientBasicInsertMultipleMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientBasicInsertMultipleMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -329,14 +325,12 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientBasicSelectManyMethodGenerated(Method method, Interface interfaze,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientBasicSelectManyMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientBasicSelectManyMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientBasicSelectManyMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -354,14 +348,12 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientBasicSelectOneMethodGenerated(Method method, Interface interfaze,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientBasicSelectOneMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientBasicSelectOneMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientBasicSelectOneMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -382,9 +374,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientCountByExampleMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientCountByExampleMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -405,9 +396,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientDeleteByExampleMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientDeleteByExampleMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -428,14 +418,12 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientDeleteByPrimaryKeyMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientDeleteByPrimaryKeyMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientDeleteByPrimaryKeyMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientDeleteByPrimaryKeyMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -451,14 +439,12 @@ public interface Plugin {
      *            introspected from the database
      * @return true if the method should be generated
      */
-    default boolean clientGeneralCountMethodGenerated(Method method, Interface interfaze,
-                                                      IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientGeneralCountMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientGeneralCountMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientGeneralCountMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -474,14 +460,12 @@ public interface Plugin {
      *            introspected from the database
      * @return true if the method should be generated
      */
-    default boolean clientGeneralDeleteMethodGenerated(Method method, Interface interfaze,
-                                                       IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientGeneralDeleteMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientGeneralDeleteMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientGeneralDeleteMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -497,14 +481,12 @@ public interface Plugin {
      *            introspected from the database
      * @return true if the method should be generated
      */
-    default boolean clientGeneralSelectDistinctMethodGenerated(Method method, Interface interfaze,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientGeneralSelectDistinctMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientGeneralSelectDistinctMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientGeneralSelectDistinctMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -520,14 +502,12 @@ public interface Plugin {
      *            introspected from the database
      * @return true if the method should be generated
      */
-    default boolean clientGeneralSelectMethodGenerated(Method method, Interface interfaze,
-                                                       IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientGeneralSelectMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientGeneralSelectMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientGeneralSelectMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -543,14 +523,12 @@ public interface Plugin {
      *            introspected from the database
      * @return true if the method should be generated
      */
-    default boolean clientGeneralUpdateMethodGenerated(Method method, Interface interfaze,
-                                                       IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientGeneralUpdateMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientGeneralUpdateMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientGeneralUpdateMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -571,14 +549,12 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientInsertMethodGenerated(Method method, Interface interfaze,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientInsertMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientInsertMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientInsertMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -600,14 +576,12 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientInsertMultipleMethodGenerated(Method method, Interface interfaze,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientInsertMultipleMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientInsertMultipleMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientInsertMultipleMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -628,14 +602,12 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientInsertSelectiveMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientInsertSelectiveMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientInsertSelectiveMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientInsertSelectiveMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -656,9 +628,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientSelectByExampleWithBLOBsMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientSelectByExampleWithBLOBsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -679,9 +650,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientSelectByExampleWithoutBLOBsMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientSelectByExampleWithoutBLOBsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -702,14 +672,12 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientSelectByPrimaryKeyMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientSelectByPrimaryKeyMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientSelectByPrimaryKeyMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientSelectByPrimaryKeyMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -723,9 +691,8 @@ public interface Plugin {
      *            introspected from the database
      * @return true if the field should be generated
      */
-    default boolean clientSelectListFieldGenerated(Field field, Interface interfaze,
-                                                   IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientSelectListFieldGenerated(Field field, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -740,14 +707,12 @@ public interface Plugin {
      *            introspected from the database
      * @return true if the method should be generated
      */
-    default boolean clientSelectOneMethodGenerated(Method method, Interface interfaze,
-                                                   IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientSelectOneMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientSelectOneMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientSelectOneMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -768,9 +733,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientUpdateByExampleSelectiveMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateByExampleSelectiveMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -786,14 +750,12 @@ public interface Plugin {
      *            introspected from the database
      * @return true if the method should be generated
      */
-    default boolean clientUpdateAllColumnsMethodGenerated(Method method, Interface interfaze,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateAllColumnsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientUpdateAllColumnsMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateAllColumnsMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -809,14 +771,12 @@ public interface Plugin {
      *            introspected from the database
      * @return true if the method should be generated
      */
-    default boolean clientUpdateSelectiveColumnsMethodGenerated(Method method, Interface interfaze,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateSelectiveColumnsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientUpdateSelectiveColumnsMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateSelectiveColumnsMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -837,9 +797,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientUpdateByExampleWithBLOBsMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateByExampleWithBLOBsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -860,9 +819,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientUpdateByExampleWithoutBLOBsMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateByExampleWithoutBLOBsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -883,14 +841,12 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientUpdateByPrimaryKeySelectiveMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateByPrimaryKeySelectiveMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientUpdateByPrimaryKeySelectiveMethodGenerated(KotlinFunction kotlinFunction,
-            KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateByPrimaryKeySelectiveMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -911,9 +867,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientUpdateByPrimaryKeyWithBLOBsMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateByPrimaryKeyWithBLOBsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -934,9 +889,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientUpdateByPrimaryKeyWithoutBLOBsMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateByPrimaryKeyWithoutBLOBsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -958,9 +912,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientSelectAllMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientSelectAllMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -985,10 +938,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean modelFieldGenerated(Field field, TopLevelClass topLevelClass,
-            IntrospectedColumn introspectedColumn,
-            IntrospectedTable introspectedTable, ModelClassType modelClassType) {
-        return true;
+    default boolean modelFieldGenerated(Field field, TopLevelClass topLevelClass, IntrospectedColumn introspectedColumn, IntrospectedTable introspectedTable, ModelClassType modelClassType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1014,10 +965,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean modelGetterMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedColumn introspectedColumn,
-            IntrospectedTable introspectedTable, ModelClassType modelClassType) {
-        return true;
+    default boolean modelGetterMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedColumn introspectedColumn, IntrospectedTable introspectedTable, ModelClassType modelClassType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1043,10 +992,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean modelSetterMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedColumn introspectedColumn,
-            IntrospectedTable introspectedTable, ModelClassType modelClassType) {
-        return true;
+    default boolean modelSetterMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedColumn introspectedColumn, IntrospectedTable introspectedTable, ModelClassType modelClassType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1068,9 +1015,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean modelPrimaryKeyClassGenerated(TopLevelClass topLevelClass,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean modelPrimaryKeyClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1092,9 +1038,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean modelBaseRecordClassGenerated(TopLevelClass topLevelClass,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean modelBaseRecordClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1116,9 +1061,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean modelRecordWithBLOBsClassGenerated(TopLevelClass topLevelClass,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean modelRecordWithBLOBsClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1140,9 +1084,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean modelExampleClassGenerated(TopLevelClass topLevelClass,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean modelExampleClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1165,7 +1108,7 @@ public interface Plugin {
      *         plugins.
      */
     default boolean modelRecordGenerated(TopLevelRecord topLevelRecord, IntrospectedTable introspectedTable) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1182,9 +1125,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapGenerated(GeneratedXmlFile sqlMap,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapGenerated(GeneratedXmlFile sqlMap, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1205,7 +1147,7 @@ public interface Plugin {
      *         <code>sqlMapGenerated</code> method will not be called.
      */
     default boolean sqlMapDocumentGenerated(Document document, IntrospectedTable introspectedTable) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1221,9 +1163,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapResultMapWithoutBLOBsElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapResultMapWithoutBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1239,9 +1180,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapCountByExampleElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapCountByExampleElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1257,9 +1197,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapDeleteByExampleElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapDeleteByExampleElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1275,9 +1214,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapDeleteByPrimaryKeyElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapDeleteByPrimaryKeyElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1293,9 +1231,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapExampleWhereClauseElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapExampleWhereClauseElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1311,9 +1248,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapBaseColumnListElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapBaseColumnListElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1329,9 +1265,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapBlobColumnListElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapBlobColumnListElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1347,9 +1282,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapInsertElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapInsertElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1365,9 +1299,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapInsertSelectiveElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapInsertSelectiveElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1384,9 +1317,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapResultMapWithBLOBsElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapResultMapWithBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1402,9 +1334,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapSelectAllElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapSelectAllElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1420,9 +1351,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapSelectByPrimaryKeyElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapSelectByPrimaryKeyElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1438,9 +1368,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapSelectByExampleWithoutBLOBsElementGenerated(
-            XmlElement element, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapSelectByExampleWithoutBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1457,9 +1386,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapSelectByExampleWithBLOBsElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapSelectByExampleWithBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1476,9 +1404,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapUpdateByExampleSelectiveElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapUpdateByExampleSelectiveElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1495,9 +1422,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapUpdateByExampleWithBLOBsElementGenerated(XmlElement element,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapUpdateByExampleWithBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1514,9 +1440,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapUpdateByExampleWithoutBLOBsElementGenerated(
-            XmlElement element, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapUpdateByExampleWithoutBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1533,9 +1458,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapUpdateByPrimaryKeySelectiveElementGenerated(
-            XmlElement element, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapUpdateByPrimaryKeySelectiveElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1552,9 +1476,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapUpdateByPrimaryKeyWithBLOBsElementGenerated(
-            XmlElement element, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapUpdateByPrimaryKeyWithBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1571,9 +1494,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean sqlMapUpdateByPrimaryKeyWithoutBLOBsElementGenerated(
-            XmlElement element, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean sqlMapUpdateByPrimaryKeyWithoutBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1591,9 +1513,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerGenerated(TopLevelClass topLevelClass,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1614,9 +1535,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerApplyWhereMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerApplyWhereMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1637,9 +1557,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerCountByExampleMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerCountByExampleMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1660,9 +1579,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerDeleteByExampleMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerDeleteByExampleMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1683,9 +1601,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerInsertSelectiveMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerInsertSelectiveMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1706,9 +1623,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerSelectByExampleWithBLOBsMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerSelectByExampleWithBLOBsMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1729,9 +1645,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerSelectByExampleWithoutBLOBsMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerSelectByExampleWithoutBLOBsMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1752,9 +1667,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerUpdateByExampleSelectiveMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerUpdateByExampleSelectiveMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1775,9 +1689,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerUpdateByExampleWithBLOBsMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerUpdateByExampleWithBLOBsMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1798,9 +1711,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerUpdateByExampleWithoutBLOBsMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerUpdateByExampleWithoutBLOBsMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1821,9 +1733,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean providerUpdateByPrimaryKeySelectiveMethodGenerated(Method method,
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean providerUpdateByPrimaryKeySelectiveMethodGenerated(Method method, TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1843,7 +1754,7 @@ public interface Plugin {
      *         plugins.
      */
     default boolean dynamicSqlSupportGenerated(TopLevelClass supportClass, IntrospectedTable introspectedTable) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1859,33 +1770,28 @@ public interface Plugin {
      *                          introspected from the database
      * @return true if the generated file should be kept
      */
-    default boolean dynamicSqlSupportGenerated(KotlinFile kotlinFile, KotlinType outerSupportObject,
-                                               KotlinType innerSupportClass, IntrospectedTable introspectedTable) {
-        return true;
+    default boolean dynamicSqlSupportGenerated(KotlinFile kotlinFile, KotlinType outerSupportObject, KotlinType innerSupportClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean mapperGenerated(KotlinFile mapperFile, KotlinType mapper, IntrospectedTable introspectedTable) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean kotlinDataClassGenerated(KotlinFile kotlinFile, KotlinType dataClass,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean kotlinDataClassGenerated(KotlinFile kotlinFile, KotlinType dataClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientColumnListPropertyGenerated(KotlinProperty kotlinProperty, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientColumnListPropertyGenerated(KotlinProperty kotlinProperty, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientInsertMultipleVarargMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientInsertMultipleVarargMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    default boolean clientUpdateByPrimaryKeyMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile,
-            IntrospectedTable introspectedTable) {
-        return true;
+    default boolean clientUpdateByPrimaryKeyMethodGenerated(KotlinFunction kotlinFunction, KotlinFile kotlinFile, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1909,9 +1815,8 @@ public interface Plugin {
      *         first plugin returning false will disable the calling of further
      *         plugins.
      */
-    default boolean clientUpdateByPrimaryKeyMethodGenerated(Method method,
-            Interface interfaze, IntrospectedTable introspectedTable) {
-        return clientUpdateByPrimaryKeyWithBLOBsMethodGenerated(method, interfaze, introspectedTable);
+    default boolean clientUpdateByPrimaryKeyMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1921,6 +1826,6 @@ public interface Plugin {
      * @return true if code should be generated for this table, else false
      */
     default boolean shouldGenerate(IntrospectedTable introspectedTable) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

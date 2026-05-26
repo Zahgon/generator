@@ -36,7 +36,7 @@ public class FlatModelRules extends BaseRules {
      */
     @Override
     public boolean generatePrimaryKeyClass() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +46,7 @@ public class FlatModelRules extends BaseRules {
      */
     @Override
     public boolean generateBaseRecordClass() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,6 +56,6 @@ public class FlatModelRules extends BaseRules {
      */
     @Override
     public boolean generateRecordWithBLOBsClass() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

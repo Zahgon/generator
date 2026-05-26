@@ -18,7 +18,6 @@ package org.mybatis.generator.config;
 import static org.mybatis.generator.internal.util.StringUtility.composeFullyQualifiedTableName;
 import static org.mybatis.generator.internal.util.StringUtility.isTrue;
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -27,7 +26,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Properties;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.KnownRuntime;
@@ -35,38 +33,73 @@ import org.mybatis.generator.exception.InvalidConfigurationException;
 import org.mybatis.generator.internal.util.messages.Messages;
 
 public class TableConfiguration extends PropertyHolder {
+
     private final boolean insertStatementEnabled;
+
     private final boolean selectByPrimaryKeyStatementEnabled;
+
     private final boolean selectByExampleStatementEnabled;
+
     private final boolean updateByPrimaryKeyStatementEnabled;
+
     private final boolean deleteByPrimaryKeyStatementEnabled;
+
     private final boolean deleteByExampleStatementEnabled;
+
     private final boolean countByExampleStatementEnabled;
+
     private final boolean updateByExampleStatementEnabled;
+
     private final List<ColumnOverride> columnOverrides;
+
     // this is a Map for validation purposes. Initially, all items will be FALSE. When accessed, an item will
     // be made TRUE. This allows us to generate warning for columns configured to be ignored but not found.
     private final Map<IgnoredColumn, Boolean> ignoredColumns;
-    private @Nullable GeneratedKey generatedKey;
-    private final @Nullable String catalog;
-    private final @Nullable String schema;
+
+    @Nullable
+    private GeneratedKey generatedKey;
+
+    @Nullable
+    private final String catalog;
+
+    @Nullable
+    private final String schema;
+
     private final String tableName;
-    private final @Nullable String domainObjectName;
-    private final @Nullable String alias;
-    private final @Nullable ModelType modelType;
+
+    @Nullable
+    private final String domainObjectName;
+
+    @Nullable
+    private final String alias;
+
+    @Nullable
+    private final ModelType modelType;
+
     private final boolean wildcardEscapingEnabled;
+
     private final boolean delimitIdentifiers;
-    private final @Nullable DomainObjectRenamingRule domainObjectRenamingRule;
-    private final @Nullable ColumnRenamingRule columnRenamingRule;
+
+    @Nullable
+    private final DomainObjectRenamingRule domainObjectRenamingRule;
+
+    @Nullable
+    private final ColumnRenamingRule columnRenamingRule;
+
     private final boolean isAllColumnDelimitingEnabled;
-    private final @Nullable String mapperName;
-    private final @Nullable String sqlProviderName;
+
+    @Nullable
+    private final String mapperName;
+
+    @Nullable
+    private final String sqlProviderName;
+
     private final List<IgnoredColumnPattern> ignoredColumnPatterns;
+
     private final String fullyQualifiedName;
 
     protected TableConfiguration(Builder builder) {
         super(builder);
-
         catalog = builder.catalog;
         schema = builder.schema;
         tableName = Objects.requireNonNull(builder.tableName);
@@ -96,60 +129,37 @@ public class TableConfiguration extends PropertyHolder {
     }
 
     public boolean isDeleteByPrimaryKeyStatementEnabled() {
-        return deleteByPrimaryKeyStatementEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInsertStatementEnabled() {
-        return insertStatementEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSelectByPrimaryKeyStatementEnabled() {
-        return selectByPrimaryKeyStatementEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUpdateByPrimaryKeyStatementEnabled() {
-        return updateByPrimaryKeyStatementEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isColumnIgnored(String columnName) {
-        for (Map.Entry<IgnoredColumn, Boolean> entry : ignoredColumns.entrySet()) {
-            if (entry.getKey().matches(columnName)) {
-                entry.setValue(Boolean.TRUE);
-                return true;
-            }
-        }
-
-        for (IgnoredColumnPattern ignoredColumnPattern : ignoredColumnPatterns) {
-            if (ignoredColumnPattern.matches(columnName)) {
-                return true;
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (!(obj instanceof TableConfiguration other)) {
-            return false;
-        }
-
-        return Objects.equals(this.catalog, other.catalog)
-                && Objects.equals(this.schema, other.schema)
-                && Objects.equals(this.tableName, other.tableName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(catalog, schema, tableName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSelectByExampleStatementEnabled() {
-        return selectByExampleStatementEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,65 +170,51 @@ public class TableConfiguration extends PropertyHolder {
      * @return the column override (if any) related to this column
      */
     public Optional<ColumnOverride> getColumnOverride(String columnName) {
-        for (ColumnOverride co : columnOverrides) {
-            if (co.isColumnNameDelimited()) {
-                if (columnName.equals(co.getColumnName())) {
-                    return Optional.of(co);
-                }
-            } else {
-                if (columnName.equalsIgnoreCase(co.getColumnName())) {
-                    return Optional.of(co);
-                }
-            }
-        }
-
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<GeneratedKey> getGeneratedKey() {
-        return Optional.ofNullable(generatedKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDeleteByExampleStatementEnabled() {
-        return deleteByExampleStatementEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean areAnyStatementsEnabled() {
-        return selectByExampleStatementEnabled
-                || selectByPrimaryKeyStatementEnabled || insertStatementEnabled
-                || updateByPrimaryKeyStatementEnabled
-                || deleteByExampleStatementEnabled
-                || deleteByPrimaryKeyStatementEnabled
-                || countByExampleStatementEnabled
-                || updateByExampleStatementEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getAlias() {
-        return alias;
+    @Nullable
+    public String getAlias() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getCatalog() {
-        return catalog;
+    @Nullable
+    public String getCatalog() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getDomainObjectName() {
-        return domainObjectName;
+    @Nullable
+    public String getDomainObjectName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getSchema() {
-        return schema;
+    @Nullable
+    public String getSchema() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTableName() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFullyQualifiedName() {
-        return fullyQualifiedName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ColumnOverride> getColumnOverrides() {
-        return columnOverrides;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,336 +226,297 @@ public class TableConfiguration extends PropertyHolder {
      *         as ignored columns
      */
     public List<String> getIgnoredColumnsInError() {
-        List<String> answer = new ArrayList<>();
-
-        for (Map.Entry<IgnoredColumn, Boolean> entry : ignoredColumns.entrySet()) {
-            if (Boolean.FALSE.equals(entry.getValue())) {
-                answer.add(entry.getKey().getColumnName());
-            }
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<ModelType> getModelType() {
-        return Optional.ofNullable(modelType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWildcardEscapingEnabled() {
-        return wildcardEscapingEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return fullyQualifiedName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDelimitIdentifiers() {
-        return delimitIdentifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCountByExampleStatementEnabled() {
-        return countByExampleStatementEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUpdateByExampleStatementEnabled() {
-        return updateByExampleStatementEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void validate(List<String> errors, int listPosition, Context context, KnownRuntime knownRuntime) {
-        if (!stringHasValue(tableName)) {
-            errors.add(Messages.getString(
-                    "ValidationError.6", Integer.toString(listPosition))); //$NON-NLS-1$
-        }
-
-        if (generatedKey != null) {
-            errors.addAll(validateGeneratedKey(generatedKey, context, knownRuntime));
-        }
-
-        if (domainObjectRenamingRule != null) {
-            domainObjectRenamingRule.validate(errors, fullyQualifiedName);
-        }
-
-        if (columnRenamingRule != null) {
-            columnRenamingRule.validate(errors, fullyQualifiedName);
-        }
-
-        for (ColumnOverride columnOverride : columnOverrides) {
-            columnOverride.validate(errors, fullyQualifiedName);
-        }
-
-        for (IgnoredColumn ignoredColumn : ignoredColumns.keySet()) {
-            ignoredColumn.validate(errors, fullyQualifiedName);
-        }
-
-        for (IgnoredColumnPattern ignoredColumnPattern : ignoredColumnPatterns) {
-            ignoredColumnPattern.validate(errors, fullyQualifiedName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<String> validateGeneratedKey(GeneratedKey generatedKey, Context context, KnownRuntime knownRuntime) {
         List<String> errors = new ArrayList<>();
-
         // if the model type is immutable or record, then we cannot have generated keys
         ModelType mt = getModelType().orElseGet(context::getDefaultModelType);
         if (mt == ModelType.RECORD) {
-            errors.add(Messages.getString("ValidationError.30", fullyQualifiedName, context.getId(), //$NON-NLS-1$
-                    "record")); //$NON-NLS-1$
+            errors.add(//$NON-NLS-1$
+            Messages.//$NON-NLS-1$
+            getString(//$NON-NLS-1$
+            "ValidationError.30", //$NON-NLS-1$
+            fullyQualifiedName, //$NON-NLS-1$
+            context.getId(), //$NON-NLS-1$
+            "record"));
         }
-
         // we're going to allow generated keys for Kotlin even if the rest of the model is immutable
         if (isImmutable(context) && knownRuntime != KnownRuntime.MYBATIS3_KOTLIN) {
-            errors.add(Messages.getString("ValidationError.30", fullyQualifiedName, context.getId(), //$NON-NLS-1$
-                    "immutable")); //$NON-NLS-1$
+            errors.add(//$NON-NLS-1$
+            Messages.//$NON-NLS-1$
+            getString(//$NON-NLS-1$
+            "ValidationError.30", //$NON-NLS-1$
+            fullyQualifiedName, //$NON-NLS-1$
+            context.getId(), //$NON-NLS-1$
+            "immutable"));
         }
-
         generatedKey.validate(errors, fullyQualifiedName, context.getId());
-
         return errors;
-
     }
 
-    public void updateGeneratedKey(GeneratedKey generatedKey, IntrospectedColumn introspectedColumn, Context context,
-                                   KnownRuntime knownRuntime)
-            throws InvalidConfigurationException {
-        List<String> errors = validateGeneratedKey(generatedKey, context, knownRuntime);
-
-        if (errors.isEmpty()) {
-            this.generatedKey = generatedKey;
-            introspectedColumn.acceptGeneratedKey(generatedKey);
-        } else {
-            throw new InvalidConfigurationException(Messages.getString("ValidationError.35"), errors); //$NON-NLS-1$
-        }
+    public void updateGeneratedKey(GeneratedKey generatedKey, IntrospectedColumn introspectedColumn, Context context, KnownRuntime knownRuntime) throws InvalidConfigurationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isImmutable(Context context) {
-        Properties properties;
-
-        if (getProperties().containsKey(PropertyRegistry.ANY_IMMUTABLE)) {
-            properties = getProperties();
-        } else {
-            properties = context.getModelGeneratorConfiguration().getProperties();
-        }
-
-        return isTrue(properties.getProperty(PropertyRegistry.ANY_IMMUTABLE));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean generateKotlinV1Model(Context context) {
-        Properties properties;
-
-        if (getProperties().containsKey(PropertyRegistry.GENERATE_KOTLIN_V1_MODEL)) {
-            properties = getProperties();
-        } else {
-            properties = context.getModelGeneratorConfiguration().getProperties();
-        }
-
-        return isTrue(properties.getProperty(PropertyRegistry.GENERATE_KOTLIN_V1_MODEL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable DomainObjectRenamingRule getDomainObjectRenamingRule() {
-        return domainObjectRenamingRule;
+    @Nullable
+    public DomainObjectRenamingRule getDomainObjectRenamingRule() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<ColumnRenamingRule> getColumnRenamingRule() {
-        return Optional.ofNullable(columnRenamingRule);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAllColumnDelimitingEnabled() {
-        return isAllColumnDelimitingEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getMapperName() {
-        return mapperName;
+    @Nullable
+    public String getMapperName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getSqlProviderName() {
-        return sqlProviderName;
+    @Nullable
+    public String getSqlProviderName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getDynamicSqlSupportClassName() {
-        return getProperty(PropertyRegistry.TABLE_DYNAMIC_SQL_SUPPORT_CLASS_NAME);
+    @Nullable
+    public String getDynamicSqlSupportClassName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getDynamicSqlTableObjectName() {
-        return getProperty(PropertyRegistry.TABLE_DYNAMIC_SQL_TABLE_OBJECT_NAME);
+    @Nullable
+    public String getDynamicSqlTableObjectName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractBuilder<Builder> {
-        private @Nullable ModelType modelType;
-        private @Nullable String catalog;
-        private @Nullable String schema;
-        private @Nullable String tableName;
-        private @Nullable String domainObjectName;
-        private @Nullable String alias;
+
+        @Nullable
+        private ModelType modelType;
+
+        @Nullable
+        private String catalog;
+
+        @Nullable
+        private String schema;
+
+        @Nullable
+        private String tableName;
+
+        @Nullable
+        private String domainObjectName;
+
+        @Nullable
+        private String alias;
+
         private boolean insertStatementEnabled = true;
+
         private boolean selectByPrimaryKeyStatementEnabled = true;
+
         private boolean selectByExampleStatementEnabled = true;
+
         private boolean updateByPrimaryKeyStatementEnabled = true;
+
         private boolean deleteByPrimaryKeyStatementEnabled = true;
+
         private boolean deleteByExampleStatementEnabled = true;
+
         private boolean countByExampleStatementEnabled = true;
+
         private boolean updateByExampleStatementEnabled = true;
+
         private boolean wildcardEscapingEnabled;
+
         private boolean delimitIdentifiers;
+
         private boolean isAllColumnDelimitingEnabled;
-        private @Nullable String mapperName;
-        private @Nullable String sqlProviderName;
-        private @Nullable GeneratedKey generatedKey;
-        private @Nullable DomainObjectRenamingRule domainObjectRenamingRule;
-        private @Nullable ColumnRenamingRule columnRenamingRule;
+
+        @Nullable
+        private String mapperName;
+
+        @Nullable
+        private String sqlProviderName;
+
+        @Nullable
+        private GeneratedKey generatedKey;
+
+        @Nullable
+        private DomainObjectRenamingRule domainObjectRenamingRule;
+
+        @Nullable
+        private ColumnRenamingRule columnRenamingRule;
+
         private final List<IgnoredColumnPattern> ignoredColumnPatterns = new ArrayList<>();
+
         private final List<ColumnOverride> columnOverrides = new ArrayList<>();
+
         private final Map<IgnoredColumn, Boolean> ignoredColumns = new HashMap<>();
 
         public TableConfiguration build() {
-            return new TableConfiguration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withModelType(@Nullable String tableModelType) {
-            this.modelType = tableModelType == null ? null : ModelType.getModelType(tableModelType);
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withCatalog(@Nullable String catalog) {
-            this.catalog = catalog;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withSchema(@Nullable String schema) {
-            this.schema = schema;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withTableName(@Nullable String tableName) {
-            this.tableName = tableName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withDomainObjectName(@Nullable String domainObjectName) {
-            this.domainObjectName = domainObjectName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withAlias(@Nullable String alias) {
-            this.alias = alias;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withInsertStatementEnabled(boolean insertStatementEnabled) {
-            this.insertStatementEnabled = insertStatementEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withSelectByPrimaryKeyStatementEnabled(boolean selectByPrimaryKeyStatementEnabled) {
-            this.selectByPrimaryKeyStatementEnabled = selectByPrimaryKeyStatementEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withSelectByExampleStatementEnabled(boolean selectByExampleStatementEnabled) {
-            this.selectByExampleStatementEnabled = selectByExampleStatementEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withUpdateByPrimaryKeyStatementEnabled(boolean updateByPrimaryKeyStatementEnabled) {
-            this.updateByPrimaryKeyStatementEnabled = updateByPrimaryKeyStatementEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withDeleteByPrimaryKeyStatementEnabled(boolean deleteByPrimaryKeyStatementEnabled) {
-            this.deleteByPrimaryKeyStatementEnabled = deleteByPrimaryKeyStatementEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withDeleteByExampleStatementEnabled(boolean deleteByExampleStatementEnabled) {
-            this.deleteByExampleStatementEnabled = deleteByExampleStatementEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withCountByExampleStatementEnabled(boolean countByExampleStatementEnabled) {
-            this.countByExampleStatementEnabled = countByExampleStatementEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withUpdateByExampleStatementEnabled(boolean updateByExampleStatementEnabled) {
-            this.updateByExampleStatementEnabled = updateByExampleStatementEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withWildcardEscapingEnabled(boolean wildcardEscapingEnabled) {
-            this.wildcardEscapingEnabled = wildcardEscapingEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withDelimitIdentifiers(boolean delimitIdentifiers) {
-            this.delimitIdentifiers = delimitIdentifiers;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withAllColumnDelimitingEnabled(boolean isAllColumnDelimitingEnabled) {
-            this.isAllColumnDelimitingEnabled = isAllColumnDelimitingEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withMapperName(@Nullable String mapperName) {
-            this.mapperName = mapperName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withSqlProviderName(@Nullable String sqlProviderName) {
-            this.sqlProviderName = sqlProviderName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withGeneratedKey(@Nullable GeneratedKey generatedKey) {
-            this.generatedKey = generatedKey;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withDomainObjectRenamingRule(@Nullable DomainObjectRenamingRule domainObjectRenamingRule) {
-            this.domainObjectRenamingRule = domainObjectRenamingRule;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withColumnRenamingRule(@Nullable ColumnRenamingRule columnRenamingRule) {
-            this.columnRenamingRule = columnRenamingRule;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withIgnoredColumnPattern(IgnoredColumnPattern ignoredColumnPattern) {
-            this.ignoredColumnPatterns.add(ignoredColumnPattern);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withIgnoredColumn(IgnoredColumn ignoredColumn) {
-            this.ignoredColumns.put(ignoredColumn, Boolean.FALSE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withColumnOverride(ColumnOverride columnOverride) {
-            this.columnOverrides.add(columnOverride);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

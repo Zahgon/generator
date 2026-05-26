@@ -21,10 +21,15 @@ package org.mybatis.generator.api.dom.java;
  * @author Jeff Butler
  */
 public enum JavaVisibility {
-    PUBLIC("public "), //$NON-NLS-1$
-    PRIVATE("private "), //$NON-NLS-1$
-    PROTECTED("protected "), //$NON-NLS-1$
-    DEFAULT(""); //$NON-NLS-1$
+
+    //$NON-NLS-1$
+    PUBLIC("public "),
+    //$NON-NLS-1$
+    PRIVATE("private "),
+    //$NON-NLS-1$
+    PROTECTED("protected "),
+    //$NON-NLS-1$
+    DEFAULT("");
 
     private final String value;
 
@@ -33,6 +38,6 @@ public enum JavaVisibility {
     }
 
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,40 +18,63 @@ package org.mybatis.generator.config;
 import static org.mybatis.generator.internal.util.StringUtility.isTrue;
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.KnownRuntime;
 
 public class Context extends PropertyHolder {
+
     private final String id;
-    private final @Nullable JDBCConnectionConfiguration jdbcConnectionConfiguration;
-    private final @Nullable ConnectionFactoryConfiguration connectionFactoryConfiguration;
-    private final @Nullable SqlMapGeneratorConfiguration sqlMapGeneratorConfiguration;
-    private final @Nullable JavaTypeResolverConfiguration javaTypeResolverConfiguration;
+
+    @Nullable
+    private final JDBCConnectionConfiguration jdbcConnectionConfiguration;
+
+    @Nullable
+    private final ConnectionFactoryConfiguration connectionFactoryConfiguration;
+
+    @Nullable
+    private final SqlMapGeneratorConfiguration sqlMapGeneratorConfiguration;
+
+    @Nullable
+    private final JavaTypeResolverConfiguration javaTypeResolverConfiguration;
+
     private final ModelGeneratorConfiguration modelGeneratorConfiguration;
-    private final @Nullable ClientGeneratorConfiguration clientGeneratorConfiguration;
+
+    @Nullable
+    private final ClientGeneratorConfiguration clientGeneratorConfiguration;
+
     private final List<TableConfiguration> tableConfigurations;
+
     private final ModelType defaultModelType;
+
     private final String beginningDelimiter;
+
     private final String endingDelimiter;
-    private final @Nullable Boolean autoDelimitKeywords;
-    private final @Nullable CommentGeneratorConfiguration commentGeneratorConfiguration;
+
+    @Nullable
+    private final Boolean autoDelimitKeywords;
+
+    @Nullable
+    private final CommentGeneratorConfiguration commentGeneratorConfiguration;
+
     private final List<PluginConfiguration> pluginConfigurations;
-    private final @Nullable String targetRuntime;
-    private final @Nullable String introspectedColumnImpl;
+
+    @Nullable
+    private final String targetRuntime;
+
+    @Nullable
+    private final String introspectedColumnImpl;
 
     protected Context(Builder builder) {
         super(builder);
-        id = Objects.requireNonNull(builder.id, getString("ValidationError.16")); //$NON-NLS-1$
-        defaultModelType = Objects.requireNonNullElseGet(builder.defaultModelType,
-                () -> calculateDefaultModelType(builder.targetRuntime));
+        //$NON-NLS-1$
+        id = Objects.requireNonNull(builder.id, getString("ValidationError.16"));
+        defaultModelType = Objects.requireNonNullElseGet(builder.defaultModelType, () -> calculateDefaultModelType(builder.targetRuntime));
         tableConfigurations = Collections.unmodifiableList(builder.tableConfigurations);
         pluginConfigurations = Collections.unmodifiableList(builder.pluginConfigurations);
         commentGeneratorConfiguration = builder.commentGeneratorConfiguration;
@@ -60,24 +83,22 @@ public class Context extends PropertyHolder {
         sqlMapGeneratorConfiguration = builder.sqlMapGeneratorConfiguration;
         javaTypeResolverConfiguration = builder.javaTypeResolverConfiguration;
         introspectedColumnImpl = builder.introspectedColumnImpl;
-        modelGeneratorConfiguration = Objects.requireNonNull(builder.modelGeneratorConfiguration,
-                getString("ValidationError.8", id)); //$NON-NLS-1$
+        modelGeneratorConfiguration = Objects.requireNonNull(builder.modelGeneratorConfiguration, //$NON-NLS-1$
+        getString("ValidationError.8", id));
         clientGeneratorConfiguration = builder.clientGeneratorConfiguration;
         targetRuntime = builder.targetRuntime;
-
         String property = getProperty(PropertyRegistry.CONTEXT_BEGINNING_DELIMITER);
         beginningDelimiter = property == null ? Defaults.DEFAULT_BEGINNING_DELIMITER : property;
-
         property = getProperty(PropertyRegistry.CONTEXT_ENDING_DELIMITER);
         endingDelimiter = property == null ? Defaults.DEFAULT_ENDING_DELIMITER : property;
-
         property = getProperty(PropertyRegistry.CONTEXT_AUTO_DELIMIT_KEYWORDS);
         autoDelimitKeywords = isTrue(property);
     }
 
     private ModelType calculateDefaultModelType(@Nullable String targetRuntime) {
         if (targetRuntime == null) {
-            return ModelType.FLAT; // MyBatis Dynamic SQL is the default runtime
+            // MyBatis Dynamic SQL is the default runtime
+            return ModelType.FLAT;
         } else {
             KnownRuntime knownRuntime = KnownRuntime.getByAlias(targetRuntime);
             if (knownRuntime.isDynamicSqlBased() || knownRuntime == KnownRuntime.MYBATIS3_SIMPLE) {
@@ -89,19 +110,19 @@ public class Context extends PropertyHolder {
     }
 
     public Optional<ClientGeneratorConfiguration> getClientGeneratorConfiguration() {
-        return Optional.ofNullable(clientGeneratorConfiguration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelGeneratorConfiguration getModelGeneratorConfiguration() {
-        return Objects.requireNonNull(modelGeneratorConfiguration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<JavaTypeResolverConfiguration> getJavaTypeResolverConfiguration() {
-        return Optional.ofNullable(javaTypeResolverConfiguration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<SqlMapGeneratorConfiguration> getSqlMapGeneratorConfiguration() {
-        return Optional.ofNullable(sqlMapGeneratorConfiguration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,220 +133,168 @@ public class Context extends PropertyHolder {
      *            the errors
      */
     public void validate(List<String> errors) {
-        if (!stringHasValue(id)) {
-            errors.add(getString("ValidationError.16")); //$NON-NLS-1$
-        }
-
-        if (jdbcConnectionConfiguration == null && connectionFactoryConfiguration == null) {
-            // must specify one
-            errors.add(getString("ValidationError.10", id)); //$NON-NLS-1$
-        } else if (jdbcConnectionConfiguration != null && connectionFactoryConfiguration != null) {
-            // must not specify both
-            errors.add(getString("ValidationError.10", id)); //$NON-NLS-1$
-        } else if (jdbcConnectionConfiguration != null) {
-            jdbcConnectionConfiguration.validate(errors);
-        } else {
-            connectionFactoryConfiguration.validate(errors);
-        }
-
-        modelGeneratorConfiguration.validate(errors, id);
-
-        KnownRuntime knownRuntime = KnownRuntime.getByAlias(targetRuntime);
-        if (clientGeneratorConfiguration != null) {
-            clientGeneratorConfiguration.validate(errors, id, knownRuntime);
-        }
-
-        if (knownRuntime.isLegacyMyBatis3Based()
-                && clientGeneratorConfiguration != null
-                && clientGeneratorConfiguration.requiresXmlMapper()
-                && sqlMapGeneratorConfiguration == null) {
-            errors.add(getString("ValidationError.9", id)); //$NON-NLS-1$
-        }
-
-        if (knownRuntime == KnownRuntime.MYBATIS3_DYNAMIC_SQL || knownRuntime == KnownRuntime.MYBATIS3_SIMPLE) {
-            if (defaultModelType != ModelType.FLAT && defaultModelType != ModelType.RECORD) {
-                errors.add(getString("ValidationError.29", getId())); //$NON-NLS-1$
-            }
-        }
-
-        if (sqlMapGeneratorConfiguration != null) {
-            sqlMapGeneratorConfiguration.validate(errors, id);
-        }
-
-        if (tableConfigurations.isEmpty()) {
-            errors.add(getString("ValidationError.3", id)); //$NON-NLS-1$
-        } else {
-            for (int i = 0; i < tableConfigurations.size(); i++) {
-                TableConfiguration tc = tableConfigurations.get(i);
-
-                tc.validate(errors, i, this, knownRuntime);
-            }
-        }
-
-        for (PluginConfiguration pluginConfiguration : pluginConfigurations) {
-            pluginConfiguration.validate(errors, id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelType getDefaultModelType() {
-        return defaultModelType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBeginningDelimiter() {
-        return beginningDelimiter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEndingDelimiter() {
-        return endingDelimiter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<CommentGeneratorConfiguration> getCommentGeneratorConfiguration() {
-        return Optional.ofNullable(commentGeneratorConfiguration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getTargetRuntime() {
-        return Optional.ofNullable(targetRuntime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getIntrospectedColumnImpl() {
-        return Optional.ofNullable(introspectedColumnImpl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public int getIntrospectionSteps() {
-        int steps = 0;
-
-        steps++; // connect to database
-
-        // for each table:
-        //
-        // 1. Create introspected table implementation
-
-        steps += tableConfigurations.size();
-
-        return steps;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Stream<PluginConfiguration> pluginConfigurations() {
-        return pluginConfigurations.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TableConfiguration> tableConfigurations() {
-        return tableConfigurations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean autoDelimitKeywords() {
-        return autoDelimitKeywords != null && autoDelimitKeywords;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable ConnectionFactoryConfiguration getConnectionFactoryConfiguration() {
-        return connectionFactoryConfiguration;
+    @Nullable
+    public ConnectionFactoryConfiguration getConnectionFactoryConfiguration() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable JDBCConnectionConfiguration getJDBCConnectionConfiguration() {
-        return jdbcConnectionConfiguration;
+    @Nullable
+    public JDBCConnectionConfiguration getJDBCConnectionConfiguration() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractBuilder<Builder> {
-        private @Nullable String id;
-        private @Nullable ModelType defaultModelType;
-        private @Nullable String targetRuntime;
-        private @Nullable String introspectedColumnImpl;
+
+        @Nullable
+        private String id;
+
+        @Nullable
+        private ModelType defaultModelType;
+
+        @Nullable
+        private String targetRuntime;
+
+        @Nullable
+        private String introspectedColumnImpl;
+
         private final List<PluginConfiguration> pluginConfigurations = new ArrayList<>();
+
         private final ArrayList<TableConfiguration> tableConfigurations = new ArrayList<>();
-        private @Nullable CommentGeneratorConfiguration commentGeneratorConfiguration;
-        private @Nullable JDBCConnectionConfiguration jdbcConnectionConfiguration;
-        private @Nullable ConnectionFactoryConfiguration connectionFactoryConfiguration;
-        private @Nullable SqlMapGeneratorConfiguration sqlMapGeneratorConfiguration;
-        private @Nullable JavaTypeResolverConfiguration javaTypeResolverConfiguration;
-        private @Nullable ModelGeneratorConfiguration modelGeneratorConfiguration;
-        private @Nullable ClientGeneratorConfiguration clientGeneratorConfiguration;
+
+        @Nullable
+        private CommentGeneratorConfiguration commentGeneratorConfiguration;
+
+        @Nullable
+        private JDBCConnectionConfiguration jdbcConnectionConfiguration;
+
+        @Nullable
+        private ConnectionFactoryConfiguration connectionFactoryConfiguration;
+
+        @Nullable
+        private SqlMapGeneratorConfiguration sqlMapGeneratorConfiguration;
+
+        @Nullable
+        private JavaTypeResolverConfiguration javaTypeResolverConfiguration;
+
+        @Nullable
+        private ModelGeneratorConfiguration modelGeneratorConfiguration;
+
+        @Nullable
+        private ClientGeneratorConfiguration clientGeneratorConfiguration;
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Context build() {
-            return new Context(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withId(String id) {
-            this.id = id;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withDefaultModelType(@Nullable ModelType defaultModelType) {
-            this.defaultModelType = defaultModelType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withTargetRuntime(@Nullable String targetRuntime) {
-            this.targetRuntime = targetRuntime;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withIntrospectedColumnImpl(@Nullable String introspectedColumnImpl) {
-            this.introspectedColumnImpl = introspectedColumnImpl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withPluginConfiguration(PluginConfiguration pluginConfiguration) {
-            pluginConfigurations.add(pluginConfiguration);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withTableConfiguration(TableConfiguration tableConfiguration) {
-            tableConfigurations.add(tableConfiguration);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withCommentGeneratorConfiguration(CommentGeneratorConfiguration commentGeneratorConfiguration) {
-            this.commentGeneratorConfiguration = commentGeneratorConfiguration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withJdbcConnectionConfiguration(JDBCConnectionConfiguration jdbcConnectionConfiguration) {
-            this.jdbcConnectionConfiguration = jdbcConnectionConfiguration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withSqlMapGeneratorConfiguration(SqlMapGeneratorConfiguration sqlMapGeneratorConfiguration) {
-            this.sqlMapGeneratorConfiguration = sqlMapGeneratorConfiguration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public Builder withConnectionFactoryConfiguration(
-                ConnectionFactoryConfiguration connectionFactoryConfiguration) {
-            this.connectionFactoryConfiguration = connectionFactoryConfiguration;
-            return this;
+        public Builder withConnectionFactoryConfiguration(ConnectionFactoryConfiguration connectionFactoryConfiguration) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withJavaTypeResolverConfiguration(JavaTypeResolverConfiguration javaTypeResolverConfiguration) {
-            this.javaTypeResolverConfiguration = javaTypeResolverConfiguration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public Builder withModelGeneratorConfiguration(
-                ModelGeneratorConfiguration modelGeneratorConfiguration) {
-            this.modelGeneratorConfiguration = modelGeneratorConfiguration;
-            return this;
+        public Builder withModelGeneratorConfiguration(ModelGeneratorConfiguration modelGeneratorConfiguration) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("UnusedReturnValue")
         public Builder withClientGeneratorConfiguration(ClientGeneratorConfiguration clientGeneratorConfiguration) {
-            this.clientGeneratorConfiguration = clientGeneratorConfiguration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

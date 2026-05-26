@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.xmlmapper.elements;
 
 import java.util.Optional;
-
 import org.mybatis.generator.api.dom.xml.Attribute;
 import org.mybatis.generator.api.dom.xml.TextElement;
 import org.mybatis.generator.api.dom.xml.XmlElement;
@@ -31,48 +30,23 @@ public class SimpleSelectAllElementGenerator extends AbstractXmlMapperElementGen
 
     @Override
     public Optional<XmlElement> generateElement() {
-        XmlElement answer = new XmlElement("select"); //$NON-NLS-1$
-
-        answer.addAttribute(new Attribute(
-                "id", introspectedTable.getSelectAllStatementId())); //$NON-NLS-1$
-        answer.addAttribute(new Attribute("resultMap", //$NON-NLS-1$
-                introspectedTable.getBaseResultMapId()));
-
-        commentGenerator.addComment(answer);
-
-        buildSelectList("select ", introspectedTable.getAllColumns()).forEach(answer::addElement); //$NON-NLS-1$
-
-        StringBuilder sb = new StringBuilder();
-        sb.append("from "); //$NON-NLS-1$
-        sb.append(introspectedTable.getAliasedFullyQualifiedRuntimeTableName());
-        answer.addElement(new TextElement(sb.toString()));
-
-        String orderByClause = introspectedTable.getTableConfigurationProperty(
-                PropertyRegistry.TABLE_SELECT_ALL_ORDER_BY_CLAUSE);
-        boolean hasOrderBy = StringUtility.stringHasValue(orderByClause);
-        if (hasOrderBy) {
-            sb.setLength(0);
-            sb.append("order by "); //$NON-NLS-1$
-            sb.append(orderByClause);
-            answer.addElement(new TextElement(sb.toString()));
-        }
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(XmlElement element) {
-        return pluginAggregator.sqlMapSelectAllElementGenerated(element, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SimpleSelectAllElementGenerator build() {
-            return new SimpleSelectAllElementGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

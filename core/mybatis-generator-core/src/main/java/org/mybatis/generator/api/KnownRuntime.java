@@ -22,31 +22,31 @@ import org.mybatis.generator.runtime.mybatis3.LegacyJavaRuntime;
 import org.mybatis.generator.runtime.mybatis3.LegacySimpleJavaRuntime;
 
 public enum KnownRuntime {
-    MYBATIS3("MyBatis3", LegacyJavaRuntime.Builder.class.getName(), false, true),
-    MYBATIS3_SIMPLE("MyBatis3Simple", LegacySimpleJavaRuntime.Builder.class.getName(), false, true),
-    MYBATIS3_DYNAMIC_SQL("MyBatis3DynamicSql", JavaDynamicSqlRuntime.Builder.class.getName(), true, false),
-    MYBATIS3_KOTLIN("MyBatis3Kotlin", KotlinDynamicSqlRuntime.Builder.class.getName(), true, false),
-    UNKNOWN("Unknown", "Unknown", false, false);
+
+    MYBATIS3("MyBatis3", LegacyJavaRuntime.Builder.class.getName(), false, true), MYBATIS3_SIMPLE("MyBatis3Simple", LegacySimpleJavaRuntime.Builder.class.getName(), false, true), MYBATIS3_DYNAMIC_SQL("MyBatis3DynamicSql", JavaDynamicSqlRuntime.Builder.class.getName(), true, false), MYBATIS3_KOTLIN("MyBatis3Kotlin", KotlinDynamicSqlRuntime.Builder.class.getName(), true, false), UNKNOWN("Unknown", "Unknown", false, false);
 
     private final String alias;
+
     private final String builderClassName;
+
     private final boolean isDynamicSqlBased;
+
     private final boolean isLegacyMyBatis3Based;
 
     public String getBuilderClassName() {
-        return builderClassName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAlias() {
-        return alias;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDynamicSqlBased() {
-        return isDynamicSqlBased;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLegacyMyBatis3Based() {
-        return isLegacyMyBatis3Based;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     KnownRuntime(String alias, String builderClassName, boolean isDynamicSqlBased, boolean isLegacyMyBatis3Based) {
@@ -57,11 +57,6 @@ public enum KnownRuntime {
     }
 
     public static KnownRuntime getByAlias(@Nullable String alias) {
-        for (KnownRuntime rt : values()) {
-            if (rt.alias.equalsIgnoreCase(alias)) {
-                return rt;
-            }
-        }
-        return UNKNOWN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

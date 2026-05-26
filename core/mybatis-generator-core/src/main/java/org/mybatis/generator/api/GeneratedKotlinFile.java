@@ -18,6 +18,7 @@ package org.mybatis.generator.api;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
 
 public class GeneratedKotlinFile extends GeneratedFile {
+
     private final KotlinFile kotlinFile;
 
     public GeneratedKotlinFile(KotlinFile kotlinFile, String targetProject) {
@@ -27,20 +28,20 @@ public class GeneratedKotlinFile extends GeneratedFile {
 
     @Override
     public String getFileName() {
-        return kotlinFile.getFileName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTargetPackage() {
-        return kotlinFile.getPackage().orElse(""); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMergeable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public KotlinFile getKotlinFile() {
-        return kotlinFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

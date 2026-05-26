@@ -17,7 +17,6 @@ package org.mybatis.generator.config;
 
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.List;
 
 public class ConnectionFactoryConfiguration extends TypedPropertyHolder {
@@ -27,37 +26,22 @@ public class ConnectionFactoryConfiguration extends TypedPropertyHolder {
     }
 
     public void validate(List<String> errors) {
-        if (configurationType == null || "DEFAULT".equals(configurationType)) { //$NON-NLS-1$
-            if (!stringHasValue(getProperty("driverClass"))) { //$NON-NLS-1$
-                errors.add(getString("ValidationError.18", //$NON-NLS-1$
-                        "connectionFactory", //$NON-NLS-1$
-                        "driverClass")); //$NON-NLS-1$
-            }
-
-            if (!stringHasValue(getProperty("connectionURL"))) { //$NON-NLS-1$
-                errors.add(getString("ValidationError.18", //$NON-NLS-1$
-                        "connectionFactory", //$NON-NLS-1$
-                        "connectionURL")); //$NON-NLS-1$
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementationType() {
-        if (configurationType == null || "DEFAULT".equals(configurationType)) { //$NON-NLS-1$
-            return Defaults.DEFAULT_GENERIC_CONNECTION_FACTORY;
-        } else {
-            return configurationType;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends TypedBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ConnectionFactoryConfiguration build() {
-            return new ConnectionFactoryConfiguration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

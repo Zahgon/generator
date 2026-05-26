@@ -17,7 +17,6 @@ package org.mybatis.generator.runtime.dynamicsql.java.elements;
 
 import java.util.Objects;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.api.dom.java.Method;
@@ -25,6 +24,7 @@ import org.mybatis.generator.runtime.AbstractJavaInterfaceMethodGenerator;
 import org.mybatis.generator.runtime.JavaMethodAndImports;
 
 public class GeneralSelectMethodGenerator extends AbstractJavaInterfaceMethodGenerator {
+
     private final FragmentGenerator fragmentGenerator;
 
     private GeneralSelectMethodGenerator(Builder builder) {
@@ -34,29 +34,30 @@ public class GeneralSelectMethodGenerator extends AbstractJavaInterfaceMethodGen
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        return Optional.of(fragmentGenerator.generateGeneralSelectMethod(false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientGeneralSelectMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FragmentGenerator fragmentGenerator;
 
         public Builder withFragmentGenerator(FragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GeneralSelectMethodGenerator build() {
-            return new GeneralSelectMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -16,10 +16,8 @@
 package org.mybatis.generator.codegen;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.List;
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.CommentGenerator;
 import org.mybatis.generator.api.Indenter;
@@ -38,16 +36,29 @@ import org.mybatis.generator.internal.PluginAggregator;
  * This class holds common objects in a context that can be pre-calculated before code generation runs.
  */
 public class CalculatedContextValues {
+
     private final Context context;
+
     private final JavaFormatter javaFormatter;
+
     private final KotlinFormatter kotlinFormatter;
+
     private final XmlFormatter xmlFormatter;
+
     private final CommentGenerator commentGenerator;
-    private final @Nullable String javaFileEncoding;
-    private final @Nullable String kotlinFileEncoding;
+
+    @Nullable
+    private final String javaFileEncoding;
+
+    @Nullable
+    private final String kotlinFileEncoding;
+
     private final PluginAggregator pluginAggregator;
+
     private final KnownRuntime knownRuntime;
+
     private final String runtimeBuilderClassName;
+
     private final Indenter indenter;
 
     protected CalculatedContextValues(Builder builder) {
@@ -60,25 +71,22 @@ public class CalculatedContextValues {
         javaFileEncoding = context.getProperty(PropertyRegistry.CONTEXT_JAVA_FILE_ENCODING);
         kotlinFileEncoding = context.getProperty(PropertyRegistry.CONTEXT_KOTLIN_FILE_ENCODING);
         Objects.requireNonNull(builder.warnings);
-
         // this will either be the alias entered in the configuration, or the default if nothing was specified
         String builderAlias = context.getTargetRuntime().orElse(Defaults.DEFAULT_RUNTIME.getAlias());
         // this will either be a successful lookup by alias, or UNKNOWN
         knownRuntime = KnownRuntime.getByAlias(builderAlias);
-
         pluginAggregator = new PluginAggregator();
         context.pluginConfigurations().forEach(pluginConfiguration -> {
-            Plugin plugin = ObjectFactory.createPlugin(context, pluginConfiguration, commentGenerator, knownRuntime,
-                    indenter);
+            Plugin plugin = ObjectFactory.createPlugin(context, pluginConfiguration, commentGenerator, knownRuntime, indenter);
             if (plugin.validate(builder.warnings)) {
                 pluginAggregator.addPlugin(plugin);
             } else {
-                builder.warnings.add(getString("Warning.24", //$NON-NLS-1$
-                        pluginConfiguration.getConfigurationType()
-                                .orElse("Unknown Plugin Type"), context.getId())); //$NON-NLS-1$
+                builder.warnings.add(//$NON-NLS-1$
+                getString(//$NON-NLS-1$
+                "Warning.24", pluginConfiguration.getConfigurationType().orElse("Unknown Plugin Type"), //$NON-NLS-1$
+                context.getId()));
             }
         });
-
         if (knownRuntime == KnownRuntime.UNKNOWN) {
             runtimeBuilderClassName = builderAlias;
         } else {
@@ -87,71 +95,76 @@ public class CalculatedContextValues {
     }
 
     public Context context() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JavaFormatter javaFormatter() {
-        return javaFormatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public KotlinFormatter kotlinFormatter() {
-        return kotlinFormatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public XmlFormatter xmlFormatter() {
-        return xmlFormatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommentGenerator commentGenerator() {
-        return commentGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String javaFileEncoding() {
-        return javaFileEncoding;
+    @Nullable
+    public String javaFileEncoding() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String kotlinFileEncoding() {
-        return kotlinFileEncoding;
+    @Nullable
+    public String kotlinFileEncoding() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PluginAggregator pluginAggregator() {
-        return pluginAggregator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public KnownRuntime knownRuntime() {
-        return knownRuntime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String runtimeBuilderClassName() {
-        return runtimeBuilderClassName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Indenter indenter() {
-        return indenter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable Context context;
-        private @Nullable List<String> warnings;
-        private @Nullable Indenter indenter;
+
+        @Nullable
+        private Context context;
+
+        @Nullable
+        private List<String> warnings;
+
+        @Nullable
+        private Indenter indenter;
 
         public Builder withContext(Context context) {
-            this.context = context;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withWarnings(List<String> warnings) {
-            this.warnings = warnings;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withIndenter(Indenter indenter) {
-            this.indenter = indenter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public CalculatedContextValues build() {
-            return new CalculatedContextValues(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

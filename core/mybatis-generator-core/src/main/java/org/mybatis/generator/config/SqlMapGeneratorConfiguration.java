@@ -17,14 +17,14 @@ package org.mybatis.generator.config;
 
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.List;
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 
 public class SqlMapGeneratorConfiguration extends PropertyHolder {
+
     private final String targetPackage;
+
     private final String targetProject;
 
     protected SqlMapGeneratorConfiguration(Builder builder) {
@@ -34,45 +34,40 @@ public class SqlMapGeneratorConfiguration extends PropertyHolder {
     }
 
     public String getTargetProject() {
-        return targetProject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetPackage() {
-        return targetPackage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void validate(List<String> errors, String contextId) {
-        if (!stringHasValue(targetProject)) {
-            errors.add(getString("ValidationError.1", contextId)); //$NON-NLS-1$
-        }
-
-        if (!stringHasValue(targetPackage)) {
-            errors.add(getString("ValidationError.12", //$NON-NLS-1$
-                    "SQLMapGenerator", contextId)); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractBuilder<Builder> {
-        private @Nullable String targetPackage;
-        private @Nullable String targetProject;
+
+        @Nullable
+        private String targetPackage;
+
+        @Nullable
+        private String targetProject;
 
         public Builder withTargetPackage(@Nullable String targetPackage) {
-            this.targetPackage = targetPackage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withTargetProject(@Nullable String targetProject) {
-            this.targetProject = targetProject;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SqlMapGeneratorConfiguration build() {
-            return new SqlMapGeneratorConfiguration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

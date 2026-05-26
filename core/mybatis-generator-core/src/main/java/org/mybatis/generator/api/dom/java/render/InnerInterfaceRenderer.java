@@ -16,10 +16,8 @@
 package org.mybatis.generator.api.dom.java.render;
 
 import static org.mybatis.generator.internal.util.StringUtility.removeLastEmptyLine;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import org.mybatis.generator.api.Indenter;
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.java.InnerInterface;
@@ -27,48 +25,35 @@ import org.mybatis.generator.api.dom.java.JavaDomUtils;
 import org.mybatis.generator.internal.util.CustomCollectors;
 
 public class InnerInterfaceRenderer extends AbstractJavaRenderer {
+
     public InnerInterfaceRenderer(Indenter indenter) {
         super(indenter);
     }
 
     public List<String> render(InnerInterface innerInterface, CompilationUnit compilationUnit) {
-        List<String> lines = new ArrayList<>();
-
-        lines.addAll(innerInterface.getJavaDocLines());
-        lines.addAll(innerInterface.getAnnotations());
-        lines.add(renderFirstLine(innerInterface, compilationUnit));
-        lines.addAll(renderFields(innerInterface.getFields(), compilationUnit));
-        lines.addAll(renderInterfaceMethods(innerInterface.getMethods(), compilationUnit));
-        lines.addAll(renderInnerTypes(innerInterface, compilationUnit));
-        lines = removeLastEmptyLine(lines);
-
-        lines.add("}"); //$NON-NLS-1$
-
-        return lines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String renderFirstLine(InnerInterface innerInterface, CompilationUnit compilationUnit) {
         StringBuilder sb = new StringBuilder();
-
         sb.append(innerInterface.getVisibility().getValue());
-
         if (innerInterface.isStatic()) {
-            sb.append("static "); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("static ");
         }
-
-        sb.append("interface "); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("interface ");
         sb.append(innerInterface.getType().getShortName());
         sb.append(renderTypeParameters(innerInterface.getTypeParameters(), compilationUnit));
         sb.append(renderSuperInterfaces(innerInterface, compilationUnit));
-        sb.append(" {"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        sb.append(" {");
         return sb.toString();
     }
 
     // should return an empty string if no super interfaces
     private String renderSuperInterfaces(InnerInterface innerInterface, CompilationUnit compilationUnit) {
-        return innerInterface.getSuperInterfaceTypes().stream()
-                .map(tp -> JavaDomUtils.calculateTypeName(compilationUnit, tp))
-                .collect(CustomCollectors.joining(", ", " extends ", "")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        return innerInterface.getSuperInterfaceTypes().stream().map(tp -> JavaDomUtils.calculateTypeName(compilationUnit, tp)).collect(//$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        CustomCollectors.joining(", ", " extends ", ""));
     }
 }

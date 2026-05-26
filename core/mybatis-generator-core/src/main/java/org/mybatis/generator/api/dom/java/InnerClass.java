@@ -18,7 +18,6 @@ package org.mybatis.generator.api.dom.java;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -30,7 +29,8 @@ public class InnerClass extends AbstractJavaType {
 
     private final List<TypeParameter> typeParameters = new ArrayList<>();
 
-    private @Nullable FullyQualifiedJavaType superClass;
+    @Nullable
+    private FullyQualifiedJavaType superClass;
 
     private boolean isAbstract;
 
@@ -47,54 +47,50 @@ public class InnerClass extends AbstractJavaType {
     }
 
     public Optional<FullyQualifiedJavaType> getSuperClass() {
-        return Optional.ofNullable(superClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuperClass(FullyQualifiedJavaType superClass) {
-        this.superClass = superClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuperClass(String superClassType) {
-        this.superClass = new FullyQualifiedJavaType(superClassType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TypeParameter> getTypeParameters() {
-        return this.typeParameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTypeParameter(TypeParameter typeParameter) {
-        this.typeParameters.add(typeParameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<InitializationBlock> getInitializationBlocks() {
-        return initializationBlocks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInitializationBlock(InitializationBlock initializationBlock) {
-        initializationBlocks.add(initializationBlock);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbstract() {
-        return isAbstract;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAbstract(boolean isAbstract) {
-        this.isAbstract = isAbstract;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isFinal() {
-        return isFinal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFinal(boolean isFinal) {
-        this.isFinal = isFinal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Method generateBasicConstructor() {
-        Method method = new Method(getType().getShortName());
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setConstructor(true);
-        method.addBodyLine("super();"); //$NON-NLS-1$
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

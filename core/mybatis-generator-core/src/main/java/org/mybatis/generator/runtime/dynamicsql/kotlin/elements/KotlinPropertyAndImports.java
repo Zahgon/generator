@@ -18,13 +18,13 @@ package org.mybatis.generator.runtime.dynamicsql.kotlin.elements;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.KotlinProperty;
 
 public class KotlinPropertyAndImports {
 
     private final KotlinProperty property;
+
     private final Set<String> imports;
 
     private KotlinPropertyAndImports(Builder builder) {
@@ -33,33 +33,34 @@ public class KotlinPropertyAndImports {
     }
 
     public KotlinProperty getProperty() {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder withProperty(KotlinProperty property) {
-        return new Builder().withProperty(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable KotlinProperty property;
+
+        @Nullable
+        private KotlinProperty property;
+
         private final Set<String> imports = new HashSet<>();
 
         public Builder withProperty(KotlinProperty property) {
-            this.property = property;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImports(Set<String> imports) {
-            this.imports.addAll(imports);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public KotlinPropertyAndImports build() {
-            return new KotlinPropertyAndImports(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

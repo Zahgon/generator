@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -28,7 +27,9 @@ import org.mybatis.generator.runtime.AbstractJavaInterfaceMethodGenerator;
 import org.mybatis.generator.runtime.JavaMethodAndImports;
 
 public class SelectByPrimaryKeyMethodGenerator extends AbstractJavaInterfaceMethodGenerator {
+
     private final FullyQualifiedJavaType recordType;
+
     private final FragmentGenerator fragmentGenerator;
 
     private SelectByPrimaryKeyMethodGenerator(Builder builder) {
@@ -39,56 +40,37 @@ public class SelectByPrimaryKeyMethodGenerator extends AbstractJavaInterfaceMeth
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!introspectedTable.getRules().generateSelectByPrimaryKeyForDSQL()) {
-            return Optional.empty();
-        }
-
-        Set<FullyQualifiedJavaType> imports = new HashSet<>();
-
-        FullyQualifiedJavaType returnType = new FullyQualifiedJavaType("java.util.Optional"); //$NON-NLS-1$
-        returnType.addTypeArgument(recordType);
-        imports.add(returnType);
-
-        Method method = new Method("selectByPrimaryKey"); //$NON-NLS-1$
-        method.setDefault(true);
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, imports);
-        method.setReturnType(returnType);
-
-        method.addBodyLine("return selectOne(c ->"); //$NON-NLS-1$
-
-        return JavaMethodAndImports.withMethod(method)
-                .withStaticImport("org.mybatis.dynamic.sql.SqlBuilder.isEqualTo") //$NON-NLS-1$
-                .withImports(imports)
-                .withExtraMethodParts(fragmentGenerator.getPrimaryKeyWhereClauseAndParameters())
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientSelectByPrimaryKeyMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FullyQualifiedJavaType recordType;
-        private @Nullable FragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FullyQualifiedJavaType recordType;
+
+        @Nullable
+        private FragmentGenerator fragmentGenerator;
 
         public Builder withRecordType(FullyQualifiedJavaType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(FragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SelectByPrimaryKeyMethodGenerator build() {
-            return new SelectByPrimaryKeyMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

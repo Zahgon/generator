@@ -16,7 +16,6 @@
 package org.mybatis.generator.api.dom;
 
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.Indenter;
 import org.mybatis.generator.api.XmlFormatter;
@@ -30,21 +29,25 @@ import org.mybatis.generator.config.Context;
  * @author Jeff Butler
  */
 public class DefaultXmlFormatter implements XmlFormatter {
-    protected @Nullable Context context;
-    protected @Nullable Indenter indenter;
+
+    @Nullable
+    protected Context context;
+
+    @Nullable
+    protected Indenter indenter;
 
     @Override
     public String getFormattedContent(Document document) {
-        return new DocumentRenderer(Objects.requireNonNull(indenter)).render(document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setContext(Context context) {
-        this.context = context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setIndenter(Indenter indenter) {
-        this.indenter = indenter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

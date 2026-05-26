@@ -17,12 +17,12 @@ package org.mybatis.generator.runtime.mybatis3.xmlmapper.elements;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.xml.Attribute;
 import org.mybatis.generator.api.dom.xml.XmlElement;
 
 public class ResultMapWithoutBLOBsElementGenerator extends AbstractXmlMapperElementGenerator {
+
     private final boolean isSimple;
 
     protected ResultMapWithoutBLOBsElementGenerator(Builder builder) {
@@ -32,47 +32,17 @@ public class ResultMapWithoutBLOBsElementGenerator extends AbstractXmlMapperElem
 
     @Override
     public Optional<XmlElement> generateElement() {
-        if (!introspectedTable.getRules().generateBaseResultMap()) {
-            return Optional.empty();
-        }
-
-        XmlElement answer = new XmlElement("resultMap"); //$NON-NLS-1$
-        answer.addAttribute(new Attribute("id", introspectedTable.getBaseResultMapId())); //$NON-NLS-1$
-
-        String returnType;
-        if (isSimple) {
-            returnType = introspectedTable.getBaseRecordType();
-        } else {
-            if (introspectedTable.getRules().generateBaseRecordClass()) {
-                returnType = introspectedTable.getBaseRecordType();
-            } else {
-                returnType = introspectedTable.getPrimaryKeyType();
-            }
-        }
-
-        answer.addAttribute(new Attribute("type", returnType)); //$NON-NLS-1$
-
-        commentGenerator.addComment(answer);
-
-        if (introspectedTable.isConstructorBased() || introspectedTable.isRecordBased()) {
-            addResultMapConstructorElements(answer);
-        } else {
-            addResultMapElements(answer);
-        }
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addResultMapElements(XmlElement answer) {
         buildResultMapItems(ResultElementType.ID, introspectedTable.getPrimaryKeyColumns()).forEach(answer::addElement);
-
         List<IntrospectedColumn> columns;
         if (isSimple) {
             columns = introspectedTable.getNonPrimaryKeyColumns();
         } else {
             columns = introspectedTable.getBaseColumns();
         }
-
         buildResultMapItems(ResultElementType.RESULT, columns).forEach(answer::addElement);
     }
 
@@ -82,24 +52,24 @@ public class ResultMapWithoutBLOBsElementGenerator extends AbstractXmlMapperElem
 
     @Override
     public boolean callPlugins(XmlElement element) {
-        return pluginAggregator.sqlMapResultMapWithoutBLOBsElementGenerated(element, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         private boolean isSimple;
 
         public Builder isSimple(boolean isSimple) {
-            this.isSimple = isSimple;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ResultMapWithoutBLOBsElementGenerator build() {
-            return new ResultMapWithoutBLOBsElementGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

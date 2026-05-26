@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.xmlmapper.elements;
 
 import java.util.Optional;
-
 import org.mybatis.generator.api.dom.xml.Attribute;
 import org.mybatis.generator.api.dom.xml.XmlElement;
 
@@ -28,37 +27,7 @@ public class ResultMapWithBLOBsElementGenerator extends AbstractXmlMapperElement
 
     @Override
     public Optional<XmlElement> generateElement() {
-        if (!introspectedTable.getRules().generateResultMapWithBLOBs()) {
-            return Optional.empty();
-        }
-
-        XmlElement answer = new XmlElement("resultMap"); //$NON-NLS-1$
-
-        answer.addAttribute(new Attribute("id", //$NON-NLS-1$
-                introspectedTable.getResultMapWithBLOBsId()));
-
-        String returnType;
-        if (introspectedTable.getRules().generateRecordWithBLOBsClass()) {
-            returnType = introspectedTable.getRecordWithBLOBsType();
-        } else {
-            // table has BLOBs, but no BLOB class - BLOB fields must be
-            // in the base class
-            returnType = introspectedTable.getBaseRecordType();
-        }
-
-        answer.addAttribute(new Attribute("type", returnType)); //$NON-NLS-1$
-
-        commentGenerator.addComment(answer);
-
-        if (introspectedTable.isConstructorBased() || introspectedTable.isRecordBased()) {
-            addResultMapConstructorElements(answer);
-        } else {
-            answer.addAttribute(new Attribute("extends", //$NON-NLS-1$
-                    introspectedTable.getBaseResultMapId()));
-            addResultMapElements(answer);
-        }
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addResultMapElements(XmlElement answer) {
@@ -71,17 +40,18 @@ public class ResultMapWithBLOBsElementGenerator extends AbstractXmlMapperElement
 
     @Override
     public boolean callPlugins(XmlElement element) {
-        return pluginAggregator.sqlMapResultMapWithBLOBsElementGenerated(element, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ResultMapWithBLOBsElementGenerator build() {
-            return new ResultMapWithBLOBsElementGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

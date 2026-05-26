@@ -16,29 +16,27 @@
 package org.mybatis.generator.config;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.List;
 
 public class PluginConfiguration extends TypedPropertyHolder {
+
     protected PluginConfiguration(Builder builder) {
         super(builder);
     }
 
     public void validate(List<String> errors, String contextId) {
-        if (configurationType == null) {
-            errors.add(getString("ValidationError.17", contextId)); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends TypedBuilder<Builder> {
 
         public PluginConfiguration build() {
-            return new PluginConfiguration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

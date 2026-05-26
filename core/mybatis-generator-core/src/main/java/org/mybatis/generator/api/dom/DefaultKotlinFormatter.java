@@ -27,15 +27,17 @@ import org.mybatis.generator.config.Context;
  * @author Jeff Butler
  */
 public class DefaultKotlinFormatter implements KotlinFormatter {
-    protected @Nullable Context context;
+
+    @Nullable
+    protected Context context;
 
     @Override
     public String getFormattedContent(KotlinFile kotlinFile) {
-        return new KotlinFileRenderer().render(kotlinFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setContext(Context context) {
-        this.context = context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

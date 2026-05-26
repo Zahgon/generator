@@ -31,8 +31,11 @@ import org.mybatis.generator.runtime.mybatis3.ListUtilities;
  * @author Jeff Butler
  */
 public abstract class BaseRules implements Rules {
+
     protected final TableConfiguration tableConfiguration;
+
     protected final IntrospectedTable introspectedTable;
+
     protected final boolean isModelOnly;
 
     protected BaseRules(IntrospectedTable introspectedTable) {
@@ -51,11 +54,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateInsert() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isInsertStatementEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +66,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateInsertSelective() {
-        return generateInsert();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,18 +79,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public FullyQualifiedJavaType calculateAllFieldsClass() {
-
-        String answer;
-
-        if (generateRecordWithBLOBsClass()) {
-            answer = introspectedTable.getRecordWithBLOBsType();
-        } else if (generateBaseRecordClass()) {
-            answer = introspectedTable.getBaseRecordType();
-        } else {
-            answer = introspectedTable.getPrimaryKeyType();
-        }
-
-        return new FullyQualifiedJavaType(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,17 +92,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateUpdateByPrimaryKeyWithoutBLOBs() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        if (ListUtilities.filterColumnsForUpdate(introspectedTable.getBaseColumns()).isEmpty()) {
-            return false;
-        }
-
-        return tableConfiguration.isUpdateByPrimaryKeyStatementEnabled()
-                && introspectedTable.hasPrimaryKeyColumns()
-                && introspectedTable.hasBaseColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,17 +105,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateUpdateByPrimaryKeyWithBLOBs() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        if (ListUtilities.filterColumnsForUpdate(introspectedTable.getNonPrimaryKeyColumns()).isEmpty()) {
-            return false;
-        }
-
-        return tableConfiguration.isUpdateByPrimaryKeyStatementEnabled()
-                && introspectedTable.hasPrimaryKeyColumns()
-                && introspectedTable.hasBLOBColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,18 +118,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateUpdateByPrimaryKeySelective() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        if (ListUtilities.filterColumnsForUpdate(introspectedTable.getNonPrimaryKeyColumns()).isEmpty()) {
-            return false;
-        }
-
-        return tableConfiguration.isUpdateByPrimaryKeyStatementEnabled()
-                && introspectedTable.hasPrimaryKeyColumns()
-                && (introspectedTable.hasBLOBColumns() || introspectedTable
-                        .hasBaseColumns());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,12 +131,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateDeleteByPrimaryKey() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isDeleteByPrimaryKeyStatementEnabled()
-                && introspectedTable.hasPrimaryKeyColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,11 +143,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateDeleteByExample() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isDeleteByExampleStatementEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,12 +154,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateBaseResultMap() {
-        if (isModelOnly) {
-            return true;
-        }
-
-        return tableConfiguration.isSelectByExampleStatementEnabled()
-                || tableConfiguration.isSelectByPrimaryKeyStatementEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,20 +166,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateResultMapWithBLOBs() {
-        boolean rc;
-
-        if (introspectedTable.hasBLOBColumns()) {
-            if (isModelOnly) {
-                rc = true;
-            } else {
-                rc = tableConfiguration.isSelectByExampleStatementEnabled()
-                        || tableConfiguration.isSelectByPrimaryKeyStatementEnabled();
-            }
-        } else {
-            rc = false;
-        }
-
-        return rc;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,13 +179,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateSQLExampleWhereClause() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isSelectByExampleStatementEnabled()
-                || tableConfiguration.isDeleteByExampleStatementEnabled()
-                || tableConfiguration.isCountByExampleStatementEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -269,12 +193,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateMyBatis3UpdateByExampleWhereClause() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return introspectedTable.getKnownRuntime().isLegacyMyBatis3Based()
-                && tableConfiguration.isUpdateByExampleStatementEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,14 +206,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateSelectByPrimaryKey() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isSelectByPrimaryKeyStatementEnabled()
-                && introspectedTable.hasPrimaryKeyColumns()
-                && (introspectedTable.hasBaseColumns() || introspectedTable
-                        .hasBLOBColumns());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,11 +218,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateSelectByExampleWithoutBLOBs() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isSelectByExampleStatementEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -323,12 +231,7 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateSelectByExampleWithBLOBs() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isSelectByExampleStatementEnabled()
-                && introspectedTable.hasBLOBColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,120 +243,66 @@ public abstract class BaseRules implements Rules {
      */
     @Override
     public boolean generateExampleClass() {
-        if (introspectedTable.getContext().getSqlMapGeneratorConfiguration().isEmpty()
-                && introspectedTable.getContext().getClientGeneratorConfiguration().isEmpty()) {
-            // this is a model only context - don't generate the example class
-            return false;
-        }
-
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isSelectByExampleStatementEnabled()
-                || tableConfiguration.isDeleteByExampleStatementEnabled()
-                || tableConfiguration.isCountByExampleStatementEnabled()
-                || tableConfiguration.isUpdateByExampleStatementEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateCountByExample() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isCountByExampleStatementEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByExampleSelective() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isUpdateByExampleStatementEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByExampleWithoutBLOBs() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isUpdateByExampleStatementEnabled()
-                && (introspectedTable.hasPrimaryKeyColumns() || introspectedTable
-                        .hasBaseColumns());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByExampleWithBLOBs() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return tableConfiguration.isUpdateByExampleStatementEnabled()
-                && introspectedTable.hasBLOBColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntrospectedTable getIntrospectedTable() {
-        return introspectedTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateBaseColumnList() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return generateSelectByPrimaryKey()
-                || generateSelectByExampleWithoutBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateBlobColumnList() {
-        if (isModelOnly) {
-            return false;
-        }
-
-        return introspectedTable.hasBLOBColumns()
-                && (tableConfiguration.isSelectByExampleStatementEnabled() || tableConfiguration
-                        .isSelectByPrimaryKeyStatementEnabled());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateClient() {
-        return !isModelOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateDeleteByPrimaryKeyForDSQL() {
-        return introspectedTable.hasPrimaryKeyColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateMultipleRowInsertForDSQL() {
-        // multi row inserts work if we don't expect generated keys, or of the generated keys are
-        // JDBC standard.
-        return introspectedTable.getGeneratedKey().map(GeneratedKey::isJdbcStandard)
-                .orElse(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateSelectByPrimaryKeyForDSQL() {
-        return introspectedTable.hasPrimaryKeyColumns()
-                && (introspectedTable.hasBaseColumns() || introspectedTable
-                        .hasBLOBColumns());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean generateUpdateByPrimaryKeyForDSQL() {
-        if (ListUtilities.filterColumnsForUpdate(introspectedTable.getNonPrimaryKeyColumns()).isEmpty()) {
-            return false;
-        }
-
-        return introspectedTable.hasPrimaryKeyColumns()
-                && (introspectedTable.hasBLOBColumns() || introspectedTable
-                        .hasBaseColumns());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

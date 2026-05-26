@@ -18,31 +18,34 @@ package org.mybatis.generator.config;
 import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.internal.util.StringUtility;
 
 public abstract class AbstractRenamingRule {
+
     protected final String searchString;
+
     protected final String replaceString;
+
     protected final Pattern pattern;
 
     protected AbstractRenamingRule(@Nullable String searchString, @Nullable String replaceString) {
         this.searchString = Objects.requireNonNull(searchString);
-        this.replaceString = StringUtility.stringValueOrElse(replaceString, ""); //$NON-NLS-1$
+        //$NON-NLS-1$
+        this.replaceString = StringUtility.stringValueOrElse(replaceString, "");
         pattern = Pattern.compile(searchString);
     }
 
     public Pattern pattern() {
-        return pattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String searchString() {
-        return searchString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String replaceString() {
-        return replaceString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract void validate(List<String> errors, String tableName);

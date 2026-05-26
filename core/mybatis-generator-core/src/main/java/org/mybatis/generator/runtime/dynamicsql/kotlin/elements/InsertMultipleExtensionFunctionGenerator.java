@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.FullyQualifiedKotlinType;
 import org.mybatis.generator.api.dom.kotlin.KotlinArg;
@@ -29,8 +28,11 @@ import org.mybatis.generator.runtime.KotlinFunctionAndImports;
 import org.mybatis.generator.runtime.KotlinFunctionParts;
 
 public class InsertMultipleExtensionFunctionGenerator extends AbstractKotlinMapperFunctionGenerator {
+
     private final FullyQualifiedKotlinType recordType;
+
     private final String mapperName;
+
     private final KotlinFragmentGenerator fragmentGenerator;
 
     private InsertMultipleExtensionFunctionGenerator(Builder builder) {
@@ -42,76 +44,44 @@ public class InsertMultipleExtensionFunctionGenerator extends AbstractKotlinMapp
 
     @Override
     public Optional<KotlinFunctionAndImports> generateFunctionAndImports() {
-        if (!introspectedTable.getRules().generateMultipleRowInsertForDSQL()) {
-            return Optional.empty();
-        }
-
-        Set<String> imports = new HashSet<>();
-
-        // Kotlin type inference gets lost if we don't name the helper method something different from the
-        // regular mapper method
-        String functionShortName;
-        if (introspectedTable.getGeneratedKey().isPresent()) {
-            imports.add("org.mybatis.dynamic.sql.util.kotlin.mybatis3.insertMultipleWithGeneratedKeys"); //$NON-NLS-1$
-            functionShortName = "insertMultipleWithGeneratedKeys"; //$NON-NLS-1$
-        } else {
-            imports.add("org.mybatis.dynamic.sql.util.kotlin.mybatis3.insertMultiple"); //$NON-NLS-1$
-            functionShortName = "insertMultiple"; //$NON-NLS-1$
-        }
-
-        KotlinFunctionParts functionBody = fragmentGenerator.generateInsertMultipleBody(functionShortName);
-
-        KotlinFunction function = KotlinFunction.newOneLineFunction(mapperName + ".insertMultiple") //$NON-NLS-1$
-                .withArgument(KotlinArg.newArg("records") //$NON-NLS-1$
-                        .withDataType("Collection<" //$NON-NLS-1$
-                                + recordType.getShortNameWithTypeArguments()
-                                + ">") //$NON-NLS-1$
-                        .build())
-                .withCodeLines(functionBody.getCodeLines())
-                .build();
-
-        commentGenerator.addGeneralFunctionComment(function, introspectedTable, imports);
-
-        return KotlinFunctionAndImports.withFunction(function)
-                .withImports(imports)
-                .withImports(functionBody.getImports())
-                .withImports(recordType.getImportList())
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public boolean callPlugins(KotlinFunction kotlinFunction, KotlinFile kotlinFile) {
-        return pluginAggregator.clientInsertMultipleMethodGenerated(kotlinFunction, kotlinFile, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends BaseBuilder<Builder> {
-        private @Nullable FullyQualifiedKotlinType recordType;
-        private @Nullable String mapperName;
-        private @Nullable KotlinFragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FullyQualifiedKotlinType recordType;
+
+        @Nullable
+        private String mapperName;
+
+        @Nullable
+        private KotlinFragmentGenerator fragmentGenerator;
 
         public Builder withRecordType(FullyQualifiedKotlinType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withMapperName(String mapperName) {
-            this.mapperName = mapperName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(KotlinFragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public InsertMultipleExtensionFunctionGenerator build() {
-            return new InsertMultipleExtensionFunctionGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

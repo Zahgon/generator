@@ -17,7 +17,6 @@ package org.mybatis.generator.runtime.mybatis3.xmlmapper.elements;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.xml.XmlElement;
 
@@ -32,22 +31,7 @@ public class UpdateByPrimaryKeyWithoutBLOBsElementGenerator extends AbstractXmlM
 
     @Override
     public Optional<XmlElement> generateElement() {
-        if (!shouldGenerate()) {
-            return Optional.empty();
-        }
-
-        List<IntrospectedColumn> columns;
-        if (isSimple) {
-            columns = introspectedTable.getNonPrimaryKeyColumns();
-        } else {
-            columns = introspectedTable.getBaseColumns();
-        }
-
-        XmlElement answer = buildUpdateByPrimaryKeyElement(introspectedTable.getUpdateByPrimaryKeyStatementId(),
-                introspectedTable.getBaseRecordType(),
-                columns);
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean shouldGenerate() {
@@ -60,24 +44,24 @@ public class UpdateByPrimaryKeyWithoutBLOBsElementGenerator extends AbstractXmlM
 
     @Override
     public boolean callPlugins(XmlElement element) {
-        return pluginAggregator.sqlMapUpdateByPrimaryKeyWithoutBLOBsElementGenerated(element, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         private boolean isSimple;
 
         public Builder isSimple(boolean isSimple) {
-            this.isSimple = isSimple;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UpdateByPrimaryKeyWithoutBLOBsElementGenerator build() {
-            return new UpdateByPrimaryKeyWithoutBLOBsElementGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

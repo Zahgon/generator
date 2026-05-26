@@ -19,12 +19,10 @@ import static org.mybatis.generator.internal.util.JavaBeansUtil.getJavaBeansFiel
 import static org.mybatis.generator.internal.util.JavaBeansUtil.getJavaBeansGetter;
 import static org.mybatis.generator.internal.util.JavaBeansUtil.getJavaBeansSetter;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.Plugin;
 import org.mybatis.generator.api.dom.java.CompilationUnit;
@@ -47,72 +45,7 @@ public class BaseRecordGenerator extends AbstractJavaGenerator {
 
     @Override
     public List<CompilationUnit> getCompilationUnits() {
-        progressCallback.startTask(getString("Progress.8", //$NON-NLS-1$
-                introspectedTable.getFullyQualifiedTable().toString()));
-
-        FullyQualifiedJavaType type = new FullyQualifiedJavaType(introspectedTable.getBaseRecordType());
-        TopLevelClass topLevelClass = new TopLevelClass(type);
-        topLevelClass.setVisibility(JavaVisibility.PUBLIC);
-        commentGenerator.addJavaFileComment(topLevelClass);
-        commentGenerator.addModelClassComment(topLevelClass, introspectedTable);
-
-        getSuperClass().ifPresent(sc -> {
-            topLevelClass.setSuperClass(sc);
-            topLevelClass.addImportedType(sc);
-        });
-
-        if (introspectedTable.isConstructorBased()) {
-            addParameterizedConstructor(topLevelClass, introspectedTable.getNonBLOBColumns());
-
-            if (includeBLOBColumns()) {
-                addParameterizedConstructor(topLevelClass, introspectedTable.getAllColumns());
-            }
-
-            if (!introspectedTable.isImmutable()) {
-                Method method = topLevelClass.generateBasicConstructor();
-                commentGenerator.addGeneralMethodAnnotation(method, introspectedTable,
-                        topLevelClass.getImportedTypes());
-                topLevelClass.addMethod(method);
-            }
-        }
-
-        Optional<RootClassInfo> rootClassInfo = RootClassAndInterfaceUtility.getRootClass(introspectedTable)
-                .map(rc -> RootClassInfo.getInstance(rc, warnings));
-        for (IntrospectedColumn introspectedColumn : getColumnsInThisClass()) {
-            if (rootClassInfo.map(rci -> rci.containsProperty(introspectedColumn)).orElse(false)) {
-                continue;
-            }
-
-            Field field = getJavaBeansField(introspectedColumn, commentGenerator, introspectedTable,
-                    topLevelClass.getImportedTypes());
-            if (pluginAggregator.modelFieldGenerated(field, topLevelClass, introspectedColumn, introspectedTable,
-                    Plugin.ModelClassType.BASE_RECORD)) {
-                topLevelClass.addField(field);
-                topLevelClass.addImportedType(field.getType());
-            }
-
-            Method method = getJavaBeansGetter(introspectedColumn, commentGenerator, introspectedTable,
-                    topLevelClass.getImportedTypes());
-            if (pluginAggregator.modelGetterMethodGenerated(method, topLevelClass, introspectedColumn,
-                    introspectedTable, Plugin.ModelClassType.BASE_RECORD)) {
-                topLevelClass.addMethod(method);
-            }
-
-            if (!introspectedTable.isImmutable()) {
-                method = getJavaBeansSetter(introspectedColumn, commentGenerator, introspectedTable,
-                        topLevelClass.getImportedTypes());
-                if (pluginAggregator.modelSetterMethodGenerated(method, topLevelClass, introspectedColumn,
-                        introspectedTable, Plugin.ModelClassType.BASE_RECORD)) {
-                    topLevelClass.addMethod(method);
-                }
-            }
-        }
-
-        List<CompilationUnit> answer = new ArrayList<>();
-        if (pluginAggregator.modelBaseRecordClassGenerated(topLevelClass, introspectedTable)) {
-            answer.add(topLevelClass);
-        }
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<FullyQualifiedJavaType> getSuperClass() {
@@ -122,7 +55,6 @@ public class BaseRecordGenerator extends AbstractJavaGenerator {
         } else {
             superClass = RootClassAndInterfaceUtility.getRootClass(introspectedTable).map(FullyQualifiedJavaType::new);
         }
-
         return superClass;
     }
 
@@ -139,37 +71,35 @@ public class BaseRecordGenerator extends AbstractJavaGenerator {
         method.setVisibility(JavaVisibility.PUBLIC);
         method.setConstructor(true);
         commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-
         for (IntrospectedColumn introspectedColumn : constructorColumns) {
-            method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(),
-                    introspectedColumn.getJavaProperty()));
+            method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(), introspectedColumn.getJavaProperty()));
             topLevelClass.addImportedType(introspectedColumn.getFullyQualifiedJavaType());
         }
-
         StringBuilder sb = new StringBuilder();
         List<String> superColumns = new LinkedList<>();
         if (introspectedTable.getRules().generatePrimaryKeyClass()) {
             boolean comma = false;
-            sb.append("super("); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("super(");
             for (IntrospectedColumn introspectedColumn : introspectedTable.getPrimaryKeyColumns()) {
                 if (comma) {
-                    sb.append(", "); //$NON-NLS-1$
+                    //$NON-NLS-1$
+                    sb.append(", ");
                 } else {
                     comma = true;
                 }
                 sb.append(introspectedColumn.getJavaProperty());
                 superColumns.add(introspectedColumn.getActualColumnName());
             }
-            sb.append(");"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append(");");
             method.addBodyLine(sb.toString());
         }
-
         for (IntrospectedColumn introspectedColumn : constructorColumns) {
             if (!superColumns.contains(introspectedColumn.getActualColumnName())) {
                 method.addBodyLine(JavaBeansUtil.generateFieldSetterForConstructor(introspectedColumn));
             }
         }
-
         topLevelClass.addMethod(method);
     }
 
@@ -188,19 +118,19 @@ public class BaseRecordGenerator extends AbstractJavaGenerator {
                 introspectedColumns = introspectedTable.getBaseColumns();
             }
         }
-
         return introspectedColumns;
     }
 
     public static class Builder extends AbstractJavaGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BaseRecordGenerator build() {
-            return new BaseRecordGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

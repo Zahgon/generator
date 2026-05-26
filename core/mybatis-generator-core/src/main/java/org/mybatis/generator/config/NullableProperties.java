@@ -17,18 +17,18 @@ package org.mybatis.generator.config;
 
 import java.util.HashMap;
 import java.util.Map;
-
 import org.jspecify.annotations.Nullable;
 
 /**
  * NullableProperties is a utility class for handling properties that may be null.
- *
  */
 public class NullableProperties {
+
     private final Map<String, String> properties = new HashMap<>();
 
-    public @Nullable String getProperty(String key) {
-        return properties.getOrDefault(key, null);
+    @Nullable
+    public String getProperty(String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,8 +38,6 @@ public class NullableProperties {
      * @param value property value
      */
     public void put(String key, @Nullable String value) {
-        if (value != null) {
-            properties.put(key, value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

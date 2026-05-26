@@ -44,39 +44,39 @@ public class XmlElement implements VisitableElement {
     }
 
     public List<Attribute> getAttributes() {
-        return attributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addAttribute(Attribute attribute) {
-        attributes.add(attribute);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<VisitableElement> getElements() {
-        return elements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addElement(VisitableElement element) {
-        elements.add(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addElement(int index, VisitableElement element) {
-        elements.add(index, element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasChildren() {
-        return !elements.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> R accept(ElementVisitor<R> visitor) {
-        return visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

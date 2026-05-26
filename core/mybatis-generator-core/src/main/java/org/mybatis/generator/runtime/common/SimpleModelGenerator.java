@@ -19,11 +19,9 @@ import static org.mybatis.generator.internal.util.JavaBeansUtil.getJavaBeansFiel
 import static org.mybatis.generator.internal.util.JavaBeansUtil.getJavaBeansGetterWithGeneratedAnnotation;
 import static org.mybatis.generator.internal.util.JavaBeansUtil.getJavaBeansSetterWithGeneratedAnnotation;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.Plugin;
 import org.mybatis.generator.api.dom.java.CompilationUnit;
@@ -51,65 +49,7 @@ public class SimpleModelGenerator extends AbstractJavaGenerator {
 
     @Override
     public List<CompilationUnit> getCompilationUnits() {
-        progressCallback.startTask(getString("Progress.8", //$NON-NLS-1$
-                introspectedTable.getFullyQualifiedTable().toString()));
-
-        FullyQualifiedJavaType type = new FullyQualifiedJavaType(introspectedTable.getBaseRecordType());
-        TopLevelClass topLevelClass = new TopLevelClass(type);
-        topLevelClass.setVisibility(JavaVisibility.PUBLIC);
-        commentGenerator.addJavaFileComment(topLevelClass);
-        commentGenerator.addModelClassComment(topLevelClass, introspectedTable);
-
-        getSuperClass().ifPresent(sc -> {
-            topLevelClass.setSuperClass(sc);
-            topLevelClass.addImportedType(sc);
-        });
-
-        if (introspectedTable.isConstructorBased()) {
-            addParameterizedConstructor(topLevelClass);
-
-            if (!introspectedTable.isImmutable()) {
-                topLevelClass.addMethod(getDefaultConstructorWithGeneratedAnnotation(topLevelClass));
-            }
-        }
-
-        Optional<RootClassInfo> rootClassInfo = RootClassAndInterfaceUtility.getRootClass(introspectedTable)
-                .map(rc -> RootClassInfo.getInstance(rc, warnings));
-        for (IntrospectedColumn introspectedColumn : introspectedTable.getAllColumns()) {
-            if (rootClassInfo.map(rci -> rci.containsProperty(introspectedColumn)).orElse(false)) {
-                continue;
-            }
-
-            Field field = getJavaBeansFieldWithGeneratedAnnotation(introspectedColumn, commentGenerator,
-                    introspectedTable, topLevelClass);
-            if (pluginAggregator.modelFieldGenerated(field, topLevelClass, introspectedColumn, introspectedTable,
-                    Plugin.ModelClassType.BASE_RECORD)) {
-                topLevelClass.addField(field);
-                topLevelClass.addImportedType(field.getType());
-            }
-
-            Method method = getJavaBeansGetterWithGeneratedAnnotation(introspectedColumn, commentGenerator,
-                    introspectedTable, topLevelClass);
-            if (pluginAggregator.modelGetterMethodGenerated(method, topLevelClass, introspectedColumn,
-                    introspectedTable, Plugin.ModelClassType.BASE_RECORD)) {
-                topLevelClass.addMethod(method);
-            }
-
-            if (!introspectedTable.isImmutable()) {
-                method = getJavaBeansSetterWithGeneratedAnnotation(introspectedColumn, commentGenerator,
-                        introspectedTable, topLevelClass);
-                if (pluginAggregator.modelSetterMethodGenerated(method, topLevelClass, introspectedColumn,
-                        introspectedTable, Plugin.ModelClassType.BASE_RECORD)) {
-                    topLevelClass.addMethod(method);
-                }
-            }
-        }
-
-        List<CompilationUnit> answer = new ArrayList<>();
-        if (pluginAggregator.modelBaseRecordClassGenerated(topLevelClass, introspectedTable)) {
-            answer.add(topLevelClass);
-        }
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<FullyQualifiedJavaType> getSuperClass() {
@@ -118,8 +58,7 @@ public class SimpleModelGenerator extends AbstractJavaGenerator {
 
     private Method getDefaultConstructorWithGeneratedAnnotation(TopLevelClass topLevelClass) {
         Method method = topLevelClass.generateBasicConstructor();
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable,
-                topLevelClass.getImportedTypes());
+        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
         return method;
     }
 
@@ -128,25 +67,23 @@ public class SimpleModelGenerator extends AbstractJavaGenerator {
         method.setVisibility(JavaVisibility.PUBLIC);
         method.setConstructor(true);
         commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-
         for (IntrospectedColumn introspectedColumn : introspectedTable.getAllColumns()) {
-            method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(),
-                    introspectedColumn.getJavaProperty()));
+            method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(), introspectedColumn.getJavaProperty()));
             method.addBodyLine(JavaBeansUtil.generateFieldSetterForConstructor(introspectedColumn));
         }
-
         topLevelClass.addMethod(method);
     }
 
     public static class Builder extends AbstractJavaGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SimpleModelGenerator build() {
-            return new SimpleModelGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -16,11 +16,9 @@
 package org.mybatis.generator.runtime.mybatis3.javamapper;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -41,79 +39,43 @@ public class SimpleJavaMapperGenerator extends AbstractJavaGenerator {
 
     @Override
     public List<CompilationUnit> getCompilationUnits() {
-        progressCallback.startTask(getString("Progress.17", //$NON-NLS-1$
-                introspectedTable.getFullyQualifiedTable().toString()));
-
-        FullyQualifiedJavaType type = new FullyQualifiedJavaType(introspectedTable.getMyBatis3JavaMapperType());
-        Interface interfaze = new Interface(type);
-        interfaze.setVisibility(JavaVisibility.PUBLIC);
-        commentGenerator.addJavaFileComment(interfaze);
-
-        RootClassAndInterfaceUtility.addRootInterfaceIfNecessary(interfaze, introspectedTable);
-
-        addDeleteByPrimaryKeyMethod(interfaze);
-        addInsertMethod(interfaze);
-        addSelectByPrimaryKeyMethod(interfaze);
-        addSelectAllMethod(interfaze);
-        addUpdateByPrimaryKeyMethod(interfaze);
-
-        List<CompilationUnit> answer = new ArrayList<>();
-        if (pluginAggregator.clientGenerated(interfaze, introspectedTable)) {
-            answer.add(interfaze);
-        }
-
-        answer.addAll(getExtraCompilationUnits());
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addDeleteByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new DeleteByPrimaryKeyMethodGenerator.Builder())
-                .isSimple(true)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addInsertMethod(Interface interfaze) {
-        initializeSubBuilder(new InsertMethodGenerator.Builder())
-                .isSimple(true)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new SelectByPrimaryKeyMethodGenerator.Builder())
-                .isSimple(true)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectAllMethod(Interface interfaze) {
-        initializeSubBuilder(new SelectAllMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new UpdateByPrimaryKeyWithoutBLOBsMethodGenerator.Builder())
-                .isSimple(true)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CompilationUnit> getExtraCompilationUnits() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractJavaGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SimpleJavaMapperGenerator build() {
-            return new SimpleJavaMapperGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

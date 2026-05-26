@@ -16,10 +16,8 @@
 package org.mybatis.generator.runtime.dynamicsql.kotlin;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.Collections;
 import java.util.List;
-
 import org.mybatis.generator.api.FullyQualifiedTable;
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.kotlin.FullyQualifiedKotlinType;
@@ -38,72 +36,19 @@ public class KotlinDataClassGenerator extends AbstractKotlinGenerator {
 
     @Override
     public List<KotlinFile> getKotlinFiles() {
-        FullyQualifiedTable table = introspectedTable.getFullyQualifiedTable();
-        progressCallback.startTask(getString("Progress.8", table.toString())); //$NON-NLS-1$
-        FullyQualifiedKotlinType type = new FullyQualifiedKotlinType(introspectedTable.getKotlinRecordType());
-
-        KotlinFile kf = new KotlinFile(type.getShortNameWithoutTypeArguments());
-        kf.setPackage(type.getPackageName());
-
-        KotlinType dataClass = KotlinType.newClass(type.getShortNameWithoutTypeArguments())
-                .withModifier(KotlinModifier.DATA)
-                .build();
-        kf.addNamedItem(dataClass);
-
-        commentGenerator.addFileComment(kf);
-
-        commentGenerator.addModelClassComment(dataClass, introspectedTable);
-
-        List<IntrospectedColumn> introspectedColumns = introspectedTable.getAllColumns();
-
-        for (IntrospectedColumn introspectedColumn : introspectedColumns) {
-            FullyQualifiedKotlinType kotlinType =
-                    JavaToKotlinTypeConverter.convert(introspectedColumn.getFullyQualifiedJavaType());
-
-            KotlinProperty.Builder kpBuilder;
-            if (introspectedTable.generateKotlinV1Model()) {
-                if (introspectedTable.isImmutable()) {
-                    kpBuilder = KotlinProperty.newVal(introspectedColumn.getJavaProperty());
-                } else {
-                    kpBuilder = KotlinProperty.newVar(introspectedColumn.getJavaProperty());
-                }
-            } else {
-                if (introspectedColumn.isIdentity()) {
-                    kpBuilder = KotlinProperty.newVar(introspectedColumn.getJavaProperty());
-                } else {
-                    kpBuilder = KotlinProperty.newVal(introspectedColumn.getJavaProperty());
-                }
-            }
-
-            if (introspectedTable.generateKotlinV1Model() || introspectedColumn.isNullable()
-                    || introspectedColumn.isIdentity()) {
-                kpBuilder.withDataType(kotlinType.getShortNameWithTypeArguments() + "?") //$NON-NLS-1$
-                        .withInitializationString("null"); //$NON-NLS-1$
-            } else {
-                kpBuilder.withDataType(kotlinType.getShortNameWithTypeArguments());
-            }
-
-            dataClass.addConstructorProperty(kpBuilder.build());
-
-            kf.addImports(kotlinType.getImportList());
-        }
-
-        if (pluginAggregator.kotlinDataClassGenerated(kf, dataClass, introspectedTable)) {
-            return List.of(kf);
-        } else {
-            return Collections.emptyList();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractKotlinGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public KotlinDataClassGenerator build() {
-            return new KotlinDataClassGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

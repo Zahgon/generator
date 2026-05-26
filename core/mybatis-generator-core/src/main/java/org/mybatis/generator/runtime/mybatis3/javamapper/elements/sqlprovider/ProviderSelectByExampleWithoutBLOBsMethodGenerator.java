@@ -17,12 +17,10 @@ package org.mybatis.generator.runtime.mybatis3.javamapper.elements.sqlprovider;
 
 import static org.mybatis.generator.internal.util.StringUtility.escapeStringForJava;
 import static org.mybatis.generator.runtime.mybatis3.MyBatis3FormattingUtilities.getSelectListPhrase;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.JavaVisibility;
@@ -41,88 +39,35 @@ public class ProviderSelectByExampleWithoutBLOBsMethodGenerator extends Abstract
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!shouldGenerate()) {
-            return Optional.empty();
-        }
-
-        FullyQualifiedJavaType fqjt = new FullyQualifiedJavaType(introspectedTable.getExampleType());
-        Set<FullyQualifiedJavaType> importedTypes = new HashSet<>();
-        importedTypes.add(MyBatis3FormattingUtilities.BUILDER_IMPORT);
-        importedTypes.add(fqjt);
-
-        Method method = new Method(getMethodName());
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setReturnType(FullyQualifiedJavaType.getStringInstance());
-        method.addParameter(new Parameter(fqjt, "example")); //$NON-NLS-1$
-
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, importedTypes);
-
-        method.addBodyLine("SQL sql = new SQL();"); //$NON-NLS-1$
-
-        boolean distinctCheck = true;
-        for (IntrospectedColumn introspectedColumn : getColumns()) {
-            if (distinctCheck) {
-                method.addBodyLine("if (example != null && example.isDistinct()) {"); //$NON-NLS-1$
-                method.addBodyLine(String.format("sql.SELECT_DISTINCT(\"%s\");", //$NON-NLS-1$
-                        escapeStringForJava(getSelectListPhrase(introspectedColumn))));
-                method.addBodyLine("} else {"); //$NON-NLS-1$
-                method.addBodyLine(String.format("sql.SELECT(\"%s\");", //$NON-NLS-1$
-                        escapeStringForJava(getSelectListPhrase(introspectedColumn))));
-                method.addBodyLine("}"); //$NON-NLS-1$
-            } else {
-                method.addBodyLine(String.format("sql.SELECT(\"%s\");", //$NON-NLS-1$
-                        escapeStringForJava(getSelectListPhrase(introspectedColumn))));
-            }
-
-            distinctCheck = false;
-        }
-
-        method.addBodyLine(String.format("sql.FROM(\"%s\");", //$NON-NLS-1$
-                escapeStringForJava(introspectedTable.getAliasedFullyQualifiedRuntimeTableName())));
-        method.addBodyLine("applyWhere(sql, example, false);"); //$NON-NLS-1$
-
-        method.addBodyLine(""); //$NON-NLS-1$
-        method.addBodyLine("if (example != null && example.getOrderByClause() != null) {"); //$NON-NLS-1$
-        method.addBodyLine("sql.ORDER_BY(example.getOrderByClause());"); //$NON-NLS-1$
-        method.addBodyLine("}"); //$NON-NLS-1$
-
-        method.addBodyLine(""); //$NON-NLS-1$
-        method.addBodyLine("return sql.toString();"); //$NON-NLS-1$
-
-        JavaMethodAndImports answer = JavaMethodAndImports.withMethod(method)
-                .withImports(importedTypes)
-                .build();
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean shouldGenerate() {
-        return introspectedTable.getRules().generateSelectByExampleWithoutBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<IntrospectedColumn> getColumns() {
-        return introspectedTable.getNonBLOBColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getMethodName() {
-        return introspectedTable.getSelectByExampleStatementId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public boolean callPlugins(Method method, TopLevelClass topLevelClass) {
-        return pluginAggregator
-                .providerSelectByExampleWithoutBLOBsMethodGenerated(method, topLevelClass, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ProviderSelectByExampleWithoutBLOBsMethodGenerator build() {
-            return new ProviderSelectByExampleWithoutBLOBsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

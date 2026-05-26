@@ -16,11 +16,9 @@
 package org.mybatis.generator.api.dom.java.render;
 
 import static org.mybatis.generator.internal.util.StringUtility.removeLastEmptyLine;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import org.mybatis.generator.api.Indenter;
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.java.InnerRecord;
@@ -28,6 +26,7 @@ import org.mybatis.generator.api.dom.java.JavaDomUtils;
 import org.mybatis.generator.internal.util.CustomCollectors;
 
 public class InnerRecordRenderer extends AbstractJavaRenderer {
+
     private final ParameterRenderer parameterRenderer = new ParameterRenderer();
 
     public InnerRecordRenderer(Indenter indenter) {
@@ -35,38 +34,19 @@ public class InnerRecordRenderer extends AbstractJavaRenderer {
     }
 
     public List<String> render(InnerRecord innerRecord, CompilationUnit compilationUnit) {
-        List<String> lines = new ArrayList<>();
-
-        lines.addAll(innerRecord.getJavaDocLines());
-        lines.addAll(innerRecord.getAnnotations());
-        lines.add(renderFirstLine(innerRecord, compilationUnit));
-        lines.addAll(renderFields(innerRecord.getFields(), compilationUnit));
-        lines.addAll(renderInitializationBlocks(innerRecord.getInitializationBlocks()));
-        lines.addAll(renderClassOrEnumMethods(innerRecord.getMethods(), compilationUnit));
-        lines.addAll(renderInnerTypes(innerRecord, compilationUnit));
-        lines = removeLastEmptyLine(lines);
-
-        lines.add("}"); //$NON-NLS-1$
-
-        return lines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String renderFirstLine(InnerRecord innerRecord, CompilationUnit compilationUnit) {
-        return innerRecord.getVisibility().getValue()
-                + "record " //$NON-NLS-1$
-                + innerRecord.getType().getShortName()
-                + renderTypeParameters(innerRecord.getTypeParameters(), compilationUnit)
-                + innerRecord.getParameters().stream()
-                        .map(parameter -> parameterRenderer.render(parameter, compilationUnit))
-                        .collect(Collectors.joining(", ", "(", ")")) //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
-                + renderSuperInterfaces(innerRecord, compilationUnit)
-                + " {"; //$NON-NLS-1$
+        return innerRecord.getVisibility().getValue() + //$NON-NLS-1$
+        "record " + innerRecord.getType().getShortName() + renderTypeParameters(innerRecord.getTypeParameters(), compilationUnit) + innerRecord.getParameters().stream().map(parameter -> parameterRenderer.render(parameter, compilationUnit)).collect(//$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        Collectors.joining(", ", "(", ")")) + renderSuperInterfaces(innerRecord, compilationUnit) + //$NON-NLS-1$
+        " {";
     }
 
     // should return an empty string if no super interfaces
     private String renderSuperInterfaces(InnerRecord innerRecord, CompilationUnit compilationUnit) {
-        return innerRecord.getSuperInterfaceTypes().stream()
-                .map(tp -> JavaDomUtils.calculateTypeName(compilationUnit, tp))
-                .collect(CustomCollectors.joining(", ", " implements ", "")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        return innerRecord.getSuperInterfaceTypes().stream().map(tp -> JavaDomUtils.calculateTypeName(compilationUnit, tp)).collect(//$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        CustomCollectors.joining(", ", " implements ", ""));
     }
 }

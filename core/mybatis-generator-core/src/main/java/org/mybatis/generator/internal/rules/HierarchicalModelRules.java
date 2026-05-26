@@ -38,7 +38,7 @@ public class HierarchicalModelRules extends BaseRules {
      */
     @Override
     public boolean generatePrimaryKeyClass() {
-        return introspectedTable.hasPrimaryKeyColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +50,7 @@ public class HierarchicalModelRules extends BaseRules {
      */
     @Override
     public boolean generateBaseRecordClass() {
-        return introspectedTable.hasBaseColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,6 +61,6 @@ public class HierarchicalModelRules extends BaseRules {
      */
     @Override
     public boolean generateRecordWithBLOBsClass() {
-        return introspectedTable.hasBLOBColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -32,12 +32,7 @@ public interface CustomCollectors {
      * @return A {@code Collector} which concatenates CharSequence elements,
      *     separated by the specified delimiter, in encounter order
      */
-    static Collector<CharSequence, StringJoiner, String> joining(CharSequence delimiter, CharSequence prefix,
-            CharSequence suffix) {
-        return Collector.of(() -> {
-            StringJoiner sj = new StringJoiner(delimiter, prefix, suffix);
-            sj.setEmptyValue(""); //$NON-NLS-1$
-            return sj;
-        }, StringJoiner::add, StringJoiner::merge, StringJoiner::toString);
+    static Collector<CharSequence, StringJoiner, String> joining(CharSequence delimiter, CharSequence prefix, CharSequence suffix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

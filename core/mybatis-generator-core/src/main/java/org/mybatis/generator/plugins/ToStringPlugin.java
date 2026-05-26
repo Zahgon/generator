@@ -16,10 +16,8 @@
 package org.mybatis.generator.plugins;
 
 import static org.mybatis.generator.internal.util.StringUtility.isTrue;
-
 import java.util.List;
 import java.util.Properties;
-
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
 import org.mybatis.generator.api.dom.java.Field;
@@ -34,62 +32,66 @@ public class ToStringPlugin extends PluginAdapter {
 
     @Override
     public void setProperties(Properties properties) {
-        super.setProperties(properties);
-        useToStringFromRoot = isTrue(properties.getProperty("useToStringFromRoot")); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean validate(List<String> warnings) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean modelBaseRecordClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return generateToString(introspectedTable, topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean modelRecordWithBLOBsClassGenerated(TopLevelClass topLevelClass,
-                                                      IntrospectedTable introspectedTable) {
-        return generateToString(introspectedTable, topLevelClass);
+    public boolean modelRecordWithBLOBsClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean modelPrimaryKeyClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return generateToString(introspectedTable, topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean generateToString(IntrospectedTable introspectedTable, TopLevelClass topLevelClass) {
-        Method method = new Method("toString"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        Method method = new Method("toString");
         method.setVisibility(JavaVisibility.PUBLIC);
         method.setReturnType(FullyQualifiedJavaType.getStringInstance());
-        method.addAnnotation("@Override"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        method.addAnnotation("@Override");
         commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-
-        method.addBodyLine("StringBuilder sb = new StringBuilder();"); //$NON-NLS-1$
-        method.addBodyLine("sb.append(getClass().getSimpleName());"); //$NON-NLS-1$
-        method.addBodyLine("sb.append(\" [\");"); //$NON-NLS-1$
-        method.addBodyLine("sb.append(\"Hash = \").append(hashCode());"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addBodyLine("StringBuilder sb = new StringBuilder();");
+        //$NON-NLS-1$
+        method.addBodyLine("sb.append(getClass().getSimpleName());");
+        //$NON-NLS-1$
+        method.addBodyLine("sb.append(\" [\");");
+        //$NON-NLS-1$
+        method.addBodyLine("sb.append(\"Hash = \").append(hashCode());");
         StringBuilder sb = new StringBuilder();
         for (Field field : topLevelClass.getFields()) {
             String property = field.getName();
             sb.setLength(0);
-            sb.append("sb.append(\"").append(", ").append(property) //$NON-NLS-1$ //$NON-NLS-2$
-                    .append("=\")").append(".append(").append(property) //$NON-NLS-1$ //$NON-NLS-2$
-                    .append(");"); //$NON-NLS-1$
+            //$NON-NLS-1$ //$NON-NLS-2$
+            sb.append("sb.append(\"").append(", ").append(property).append("=\")").append(".append(").append(//$NON-NLS-1$ //$NON-NLS-2$
+            property).append(//$NON-NLS-1$
+            ");");
             method.addBodyLine(sb.toString());
         }
-
-        method.addBodyLine("sb.append(\"]\");"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addBodyLine("sb.append(\"]\");");
         if (useToStringFromRoot && topLevelClass.getSuperClass().isPresent()) {
-            method.addBodyLine("sb.append(\", from super class \");"); //$NON-NLS-1$
-            method.addBodyLine("sb.append(super.toString());"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addBodyLine("sb.append(\", from super class \");");
+            //$NON-NLS-1$
+            method.addBodyLine("sb.append(super.toString());");
         }
-        method.addBodyLine("return sb.toString();"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        method.addBodyLine("return sb.toString();");
         topLevelClass.addMethod(method);
-
         return true;
     }
 }

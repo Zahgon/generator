@@ -18,7 +18,6 @@ package org.mybatis.generator.runtime.dynamicsql.java.elements;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.Field;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
@@ -36,40 +35,29 @@ public class SelectListGenerator extends AbstractGenerator {
     }
 
     public JavaFieldAndImports generateFieldAndImports() {
-        Set<FullyQualifiedJavaType> imports = new HashSet<>();
-
-        FullyQualifiedJavaType fieldType =
-                new FullyQualifiedJavaType("org.mybatis.dynamic.sql.BasicColumn[]"); //$NON-NLS-1$
-        imports.add(fieldType);
-        Field field = new Field("selectList", fieldType); //$NON-NLS-1$
-        field.setInitializationString("BasicColumn.columnList(" //$NON-NLS-1$
-                + fragmentGenerator.getSelectList() + ")"); //$NON-NLS-1$
-        commentGenerator.addFieldAnnotation(field, introspectedTable, imports);
-
-        return JavaFieldAndImports.withField(field)
-                .withImports(imports)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean callPlugins(Field field, Interface interfaze) {
-        return pluginAggregator.clientSelectListFieldGenerated(field, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FragmentGenerator fragmentGenerator;
 
         public Builder withFragmentGenerator(FragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SelectListGenerator build() {
-            return new SelectListGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

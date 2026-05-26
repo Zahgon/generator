@@ -36,53 +36,39 @@ public class MixedMapperGenerator extends JavaMapperGenerator {
 
     @Override
     protected void addDeleteByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedDeleteByPrimaryKeyMethodGenerator.AnnotatedBuilder())
-                .isSimple(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addInsertMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedInsertMethodGenerator.AnnotatedBuilder())
-                .isSimple(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addSelectByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedSelectByPrimaryKeyMethodGenerator.AnnotatedBuilder())
-                .isSimple(false)
-                .useResultMapIfAvailable(true)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByPrimaryKeyWithBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedUpdateByPrimaryKeyWithBLOBsMethodGenerator.AnnotatedBuilder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByPrimaryKeyWithoutBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new AnnotatedUpdateByPrimaryKeyWithoutBLOBsMethodGenerator.AnnotatedBuilder())
-                .isSimple(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends JavaMapperGenerator.Builder {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public MixedMapperGenerator build() {
-            return new MixedMapperGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

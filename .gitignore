@@ -36,3 +36,8 @@ out
 bin/
 data/*
 *workspace.xml
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

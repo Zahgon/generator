@@ -30,7 +30,7 @@ public abstract class GenericGeneratedFile extends GeneratedFile {
 
     @Override
     public boolean isMergeable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

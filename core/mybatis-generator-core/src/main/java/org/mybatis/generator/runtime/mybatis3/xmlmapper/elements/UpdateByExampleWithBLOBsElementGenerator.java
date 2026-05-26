@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.xmlmapper.elements;
 
 import java.util.Optional;
-
 import org.mybatis.generator.api.dom.xml.XmlElement;
 
 public class UpdateByExampleWithBLOBsElementGenerator extends AbstractXmlMapperElementGenerator {
@@ -27,29 +26,23 @@ public class UpdateByExampleWithBLOBsElementGenerator extends AbstractXmlMapperE
 
     @Override
     public Optional<XmlElement> generateElement() {
-        if (!introspectedTable.getRules().generateUpdateByExampleWithBLOBs()) {
-            return Optional.empty();
-        }
-
-        XmlElement answer = buildUpdateByExampleElement(introspectedTable.getUpdateByExampleWithBLOBsStatementId(),
-                introspectedTable.getAllColumns());
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(XmlElement element) {
-        return pluginAggregator.sqlMapUpdateByExampleWithBLOBsElementGenerated(element, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UpdateByExampleWithBLOBsElementGenerator build() {
-            return new UpdateByExampleWithBLOBsElementGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

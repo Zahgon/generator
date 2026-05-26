@@ -28,22 +28,16 @@ public class AnnotatedSelectByExampleWithoutBLOBsMethodGenerator extends SelectB
 
     @Override
     protected JavaMethodParts extraMethodParts() {
-        var builder = new JavaMethodParts.Builder();
-        addAnnotations(builder);
-        addImports(builder);
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addAnnotations(JavaMethodParts.Builder builder) {
         FullyQualifiedJavaType fqjt = new FullyQualifiedJavaType(introspectedTable.getMyBatis3SqlProviderType());
-
-        String annotation = "@SelectProvider(type=" //$NON-NLS-1$
-                + fqjt.getShortName()
-                + ".class, method=\"" //$NON-NLS-1$
-                + introspectedTable.getSelectByExampleStatementId()
-                + "\")"; //$NON-NLS-1$
+        String annotation = //$NON-NLS-1$
+        "@SelectProvider(type=" + fqjt.getShortName() + //$NON-NLS-1$
+        ".class, method=\"" + introspectedTable.getSelectByExampleStatementId() + //$NON-NLS-1$
+        "\")";
         builder.withAnnotation(annotation);
-
         builder.withAnnotations(getAnnotatedResultAnnotations(false));
     }
 
@@ -52,19 +46,20 @@ public class AnnotatedSelectByExampleWithoutBLOBsMethodGenerator extends SelectB
         for (IntrospectedColumn introspectedColumn : introspectedTable.getBaseColumns()) {
             builder.withImports(getAnnotatedResultImports(introspectedColumn));
         }
-
-        builder.withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.SelectProvider")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        builder.withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.SelectProvider"));
     }
 
     public static class AnnotatedBuilder extends SelectByExampleWithoutBLOBsMethodGenerator.Builder {
+
         @Override
         protected AnnotatedBuilder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AnnotatedSelectByExampleWithoutBLOBsMethodGenerator build() {
-            return new AnnotatedSelectByExampleWithoutBLOBsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

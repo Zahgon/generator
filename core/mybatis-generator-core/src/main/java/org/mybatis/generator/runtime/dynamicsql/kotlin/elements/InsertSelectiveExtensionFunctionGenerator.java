@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.Indenter;
 import org.mybatis.generator.api.IntrospectedColumn;
@@ -33,9 +32,13 @@ import org.mybatis.generator.runtime.KotlinFunctionParts;
 import org.mybatis.generator.runtime.mybatis3.ListUtilities;
 
 public class InsertSelectiveExtensionFunctionGenerator extends AbstractKotlinMapperFunctionGenerator {
+
     private final FullyQualifiedKotlinType recordType;
+
     private final String mapperName;
+
     private final String supportObjectImport;
+
     private final KotlinFragmentGenerator fragmentGenerator;
 
     private InsertSelectiveExtensionFunctionGenerator(Builder builder) {
@@ -48,98 +51,79 @@ public class InsertSelectiveExtensionFunctionGenerator extends AbstractKotlinMap
 
     @Override
     public Optional<KotlinFunctionAndImports> generateFunctionAndImports() {
-        Set<String> imports = new HashSet<>();
-        imports.add("org.mybatis.dynamic.sql.util.kotlin.mybatis3.insert"); //$NON-NLS-1$
-
-        KotlinFunctionParts functionBody = generateBody();
-
-        KotlinFunction function = KotlinFunction.newOneLineFunction(mapperName + ".insertSelective") //$NON-NLS-1$
-                .withArgument(KotlinArg.newArg("row") //$NON-NLS-1$
-                        .withDataType(recordType.getShortNameWithTypeArguments())
-                        .build())
-                .withCodeLines(functionBody.getCodeLines())
-                .build();
-
-        commentGenerator.addGeneralFunctionComment(function, introspectedTable, imports);
-
-        return KotlinFunctionAndImports.withFunction(function)
-                .withImports(imports)
-                .withImports(functionBody.getImports())
-                .withImports(recordType.getImportList())
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private KotlinFunctionParts generateBody() {
         KotlinFunctionParts.Builder builder = new KotlinFunctionParts.Builder();
-
-        builder.withCodeLine("insert(this::insert, row, " + tableFieldName //$NON-NLS-1$
-                + ") {"); //$NON-NLS-1$
-
+        builder.withCodeLine(//$NON-NLS-1$
+        "insert(this::insert, row, " + tableFieldName + //$NON-NLS-1$
+        ") {");
         List<IntrospectedColumn> columns = ListUtilities.filterColumnsForInsert(introspectedTable.getAllColumns());
         for (IntrospectedColumn column : columns) {
-            KotlinFragmentGenerator.FieldNameAndImport fieldNameAndImport =
-                    fragmentGenerator.calculateFieldNameAndImport(tableFieldName, supportObjectImport, column);
+            KotlinFragmentGenerator.FieldNameAndImport fieldNameAndImport = fragmentGenerator.calculateFieldNameAndImport(tableFieldName, supportObjectImport, column);
             builder.withImport(fieldNameAndImport.importString());
-
             if (generateNonNullMethod(column)) {
-                builder.withCodeLine(Indenter.kotlinIndent(1) + "withMappedColumn(" //$NON-NLS-1$
-                        + fieldNameAndImport.fieldName()
-                        + ")"); //$NON-NLS-1$
+                builder.withCodeLine(//$NON-NLS-1$
+                Indenter.kotlinIndent(1) + "withMappedColumn(" + fieldNameAndImport.fieldName() + //$NON-NLS-1$
+                ")");
             } else {
-                builder.withCodeLine(Indenter.kotlinIndent(1) + "withMappedColumnWhenPresent(" //$NON-NLS-1$
-                        + fieldNameAndImport.fieldName()
-                        + ", row::" //$NON-NLS-1$
-                        + column.getJavaProperty() + ")"); //$NON-NLS-1$
+                builder.withCodeLine(//$NON-NLS-1$
+                Indenter.kotlinIndent(1) + "withMappedColumnWhenPresent(" + fieldNameAndImport.fieldName() + //$NON-NLS-1$
+                ", row::" + column.getJavaProperty() + //$NON-NLS-1$
+                ")");
             }
         }
-
-        return builder.withCodeLine("}") //$NON-NLS-1$
-                .build();
+        return //$NON-NLS-1$
+        builder.withCodeLine("}").build();
     }
 
     private boolean generateNonNullMethod(IntrospectedColumn column) {
-        return column.isSequenceColumn()
-                || (!introspectedTable.generateKotlinV1Model() && !column.isNullable());
+        return column.isSequenceColumn() || (!introspectedTable.generateKotlinV1Model() && !column.isNullable());
     }
 
     @Override
     public boolean callPlugins(KotlinFunction kotlinFunction, KotlinFile kotlinFile) {
-        return pluginAggregator.clientInsertSelectiveMethodGenerated(kotlinFunction, kotlinFile, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends BaseBuilder<Builder> {
-        private @Nullable FullyQualifiedKotlinType recordType;
-        private @Nullable String mapperName;
-        private @Nullable String supportObjectImport;
-        private @Nullable KotlinFragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FullyQualifiedKotlinType recordType;
+
+        @Nullable
+        private String mapperName;
+
+        @Nullable
+        private String supportObjectImport;
+
+        @Nullable
+        private KotlinFragmentGenerator fragmentGenerator;
 
         public Builder withRecordType(FullyQualifiedKotlinType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withMapperName(String mapperName) {
-            this.mapperName = mapperName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withSupportObjectImport(String supportObjectImport) {
-            this.supportObjectImport = supportObjectImport;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(KotlinFragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public InsertSelectiveExtensionFunctionGenerator build() {
-            return new InsertSelectiveExtensionFunctionGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

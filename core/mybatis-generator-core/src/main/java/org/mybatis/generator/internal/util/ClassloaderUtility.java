@@ -16,7 +16,6 @@
 package org.mybatis.generator.internal.util;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
@@ -25,7 +24,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.mybatis.generator.exception.InternalException;
@@ -46,26 +44,6 @@ public class ClassloaderUtility {
     }
 
     public static ClassLoader getCustomClassloader(Collection<String> entries) {
-        List<URL> urls = new ArrayList<>();
-        Path file;
-
-        for (String classPathEntry : entries) {
-            file = Path.of(classPathEntry);
-            if (Files.notExists(file)) {
-                LOG.warn(getString("Warning.31", classPathEntry)); //$NON-NLS-1$
-                continue;
-            }
-
-            try {
-                urls.add(file.toUri().toURL());
-            } catch (MalformedURLException e) {
-                // this shouldn't happen, but just in case...
-                throw new InternalException(getString("RuntimeError.9", classPathEntry)); //$NON-NLS-1$
-            }
-        }
-
-        ClassLoader parent = Thread.currentThread().getContextClassLoader();
-
-        return new URLClassLoader(urls.toArray(new URL[0]), parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

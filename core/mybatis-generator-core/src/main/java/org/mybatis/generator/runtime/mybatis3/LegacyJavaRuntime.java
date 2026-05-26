@@ -36,6 +36,7 @@ import org.mybatis.generator.runtime.mybatis3.xmlmapper.XMLMapperGenerator;
  * @author Jeff Butler
  */
 public class LegacyJavaRuntime extends AbstractRuntime {
+
     protected LegacyJavaRuntime(Builder builder) {
         super(builder);
         calculateGenerators();
@@ -48,93 +49,35 @@ public class LegacyJavaRuntime extends AbstractRuntime {
     }
 
     protected void calculateXmlMapperGenerator() {
-        if (context.getSqlMapGeneratorConfiguration().isPresent()) {
-            xmlMapperGenerator = context.getClientGeneratorConfiguration()
-                    .flatMap(ClientGeneratorConfiguration::getLegacyClientType)
-                    .filter(ct -> ct == ClientGeneratorConfiguration.LegacyClientType.MIXED_MAPPER)
-                    .map(ct -> initializeSubBuilder(new MixedXmlMapperGenerator.Builder()).build())
-                    .orElseGet(() -> initializeSubBuilder(new XMLMapperGenerator.Builder()).build());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void calculateClientGenerator() {
-        if (!introspectedTable.getRules().generateClient()) {
-            return;
-        }
-
-        context.getClientGeneratorConfiguration().ifPresent(this::calculateClientGenerator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void calculateClientGenerator(ClientGeneratorConfiguration clientGeneratorConfiguration) {
-        clientGeneratorConfiguration.getLegacyClientType()
-                .map(s -> switch (s) {
-                case XML_MAPPER -> new JavaMapperGenerator.Builder();
-                case MIXED_MAPPER -> new MixedMapperGenerator.Builder();
-                case ANNOTATED_MAPPER -> new AnnotatedMapperGenerator.Builder();
-                })
-                .ifPresent(builder -> {
-                    initializeSubBuilder(builder)
-                            .withProject(clientGeneratorConfiguration.getTargetProject())
-                            .build();
-                    javaGenerators.add(builder.build());
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void calculateJavaModelGenerators() {
-        if (introspectedTable.getRules().generateExampleClass()) {
-            var javaGenerator = initializeSubBuilder(new ExampleGenerator.Builder())
-                    .withProject(getExampleProject())
-                    .build();
-            javaGenerators.add(javaGenerator);
-        }
-
-        if (introspectedTable.isRecordBased()) {
-            var javaGenerator =  initializeSubBuilder(new RecordModelGenerator.Builder())
-                    .includeNonBlobsConstructor(introspectedTable.getRules().generateSelectByExampleWithoutBLOBs())
-                    .withProject(getModelProject())
-                    .build();
-            javaGenerators.add(javaGenerator);
-            return;
-        }
-
-        if (introspectedTable.getRules().generatePrimaryKeyClass()) {
-            var javaGenerator = initializeSubBuilder(new PrimaryKeyGenerator.Builder())
-                    .withProject(getModelProject())
-                    .build();
-            javaGenerators.add(javaGenerator);
-        }
-
-        if (introspectedTable.getRules().generateBaseRecordClass()) {
-            var javaGenerator = initializeSubBuilder(new BaseRecordGenerator.Builder())
-                    .withProject(getModelProject())
-                    .build();
-            javaGenerators.add(javaGenerator);
-        }
-
-        if (introspectedTable.getRules().generateRecordWithBLOBsClass()) {
-            var javaGenerator = initializeSubBuilder(new RecordWithBLOBsGenerator.Builder())
-                    .withProject(getModelProject())
-                    .build();
-            javaGenerators.add(javaGenerator);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getExampleProject() {
-        String project = context.getModelGeneratorConfiguration()
-                .getProperty(PropertyRegistry.MODEL_GENERATOR_EXAMPLE_PROJECT);
-
-        return StringUtility.stringValueOrElseGet(project, this::getModelProject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractRuntimeBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public LegacyJavaRuntime build() {
-            return new LegacyJavaRuntime(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

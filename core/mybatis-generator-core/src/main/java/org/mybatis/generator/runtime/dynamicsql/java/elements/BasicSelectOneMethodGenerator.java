@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -32,8 +31,11 @@ import org.mybatis.generator.runtime.JavaMethodParts;
 public class BasicSelectOneMethodGenerator extends AbstractJavaInterfaceMethodGenerator {
 
     private final FullyQualifiedJavaType recordType;
+
     private final String resultMapId;
+
     private final FragmentGenerator fragmentGenerator;
+
     private final boolean reuseResultMap;
 
     private BasicSelectOneMethodGenerator(Builder builder) {
@@ -46,94 +48,50 @@ public class BasicSelectOneMethodGenerator extends AbstractJavaInterfaceMethodGe
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        Set<FullyQualifiedJavaType> imports = new HashSet<>();
-
-        FullyQualifiedJavaType parameterType =
-                new FullyQualifiedJavaType(
-                        "org.mybatis.dynamic.sql.select.render.SelectStatementProvider"); //$NON-NLS-1$
-        imports.add(parameterType);
-
-        FullyQualifiedJavaType adapter =
-                new FullyQualifiedJavaType("org.mybatis.dynamic.sql.util.SqlProviderAdapter"); //$NON-NLS-1$
-        imports.add(adapter);
-
-        FullyQualifiedJavaType annotation =
-                new FullyQualifiedJavaType("org.apache.ibatis.annotations.SelectProvider"); //$NON-NLS-1$
-        imports.add(annotation);
-
-        FullyQualifiedJavaType returnType = new FullyQualifiedJavaType("java.util.Optional"); //$NON-NLS-1$
-        returnType.addTypeArgument(recordType);
-
-        imports.add(returnType);
-
-        Method method = new Method("selectOne"); //$NON-NLS-1$
-        method.setAbstract(true);
-
-        imports.add(recordType);
-        method.setReturnType(returnType);
-        method.addParameter(new Parameter(parameterType, "selectStatement")); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, imports);
-        method.addAnnotation("@SelectProvider(type=SqlProviderAdapter.class, method=\"select\")"); //$NON-NLS-1$
-
-        JavaMethodAndImports.Builder builder = JavaMethodAndImports.withMethod(method)
-                .withImports(imports);
-
-        if (reuseResultMap) {
-            FullyQualifiedJavaType rmAnnotation =
-                    new FullyQualifiedJavaType("org.apache.ibatis.annotations.ResultMap"); //$NON-NLS-1$
-            builder.withImport(rmAnnotation);
-            method.addAnnotation("@ResultMap(\"" + resultMapId + "\")"); //$NON-NLS-1$ //$NON-NLS-2$
-        } else {
-            JavaMethodParts javaMethodParts;
-            if (introspectedTable.isConstructorBased() || introspectedTable.isRecordBased()) {
-                javaMethodParts = fragmentGenerator.getAnnotatedConstructorArgs();
-            } else {
-                javaMethodParts = fragmentGenerator.getAnnotatedResults();
-            }
-            builder.withExtraMethodParts(javaMethodParts);
-        }
-
-        return builder.buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientBasicSelectOneMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FullyQualifiedJavaType recordType;
-        private @Nullable String resultMapId;
-        private @Nullable FragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FullyQualifiedJavaType recordType;
+
+        @Nullable
+        private String resultMapId;
+
+        @Nullable
+        private FragmentGenerator fragmentGenerator;
+
         private boolean reuseResultMap;
 
         public Builder withRecordType(FullyQualifiedJavaType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withResultMapId(String resultMapId) {
-            this.resultMapId = resultMapId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(FragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withReuseResultMap(boolean reuseResultMap) {
-            this.reuseResultMap = reuseResultMap;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public BasicSelectOneMethodGenerator build() {
-            return new BasicSelectOneMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

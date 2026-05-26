@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.xmlmapper.elements;
 
 import java.util.Optional;
-
 import org.mybatis.generator.api.dom.xml.XmlElement;
 
 public class UpdateByPrimaryKeyWithBLOBsElementGenerator extends AbstractXmlMapperElementGenerator {
@@ -27,38 +26,23 @@ public class UpdateByPrimaryKeyWithBLOBsElementGenerator extends AbstractXmlMapp
 
     @Override
     public Optional<XmlElement> generateElement() {
-        if (!introspectedTable.getRules().generateUpdateByPrimaryKeyWithBLOBs()) {
-            return Optional.empty();
-        }
-
-        String parameterType;
-        if (introspectedTable.getRules().generateRecordWithBLOBsClass()) {
-            parameterType = introspectedTable.getRecordWithBLOBsType();
-        } else {
-            parameterType = introspectedTable.getBaseRecordType();
-        }
-
-        XmlElement answer = buildUpdateByPrimaryKeyElement(
-                introspectedTable.getUpdateByPrimaryKeyWithBLOBsStatementId(),
-                parameterType,
-                introspectedTable.getNonPrimaryKeyColumns());
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(XmlElement element) {
-        return pluginAggregator.sqlMapUpdateByPrimaryKeyWithBLOBsElementGenerated(element, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UpdateByPrimaryKeyWithBLOBsElementGenerator build() {
-            return new UpdateByPrimaryKeyWithBLOBsElementGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

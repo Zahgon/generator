@@ -16,84 +16,31 @@
 package org.mybatis.generator.api.dom.kotlin.render;
 
 import static org.mybatis.generator.internal.util.StringUtility.removeLastEmptyLine;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-
 import org.mybatis.generator.api.dom.kotlin.KotlinNamedItem;
 import org.mybatis.generator.api.dom.kotlin.KotlinProperty;
 import org.mybatis.generator.api.dom.kotlin.KotlinType;
 import org.mybatis.generator.internal.util.CustomCollectors;
 
 public class KotlinTypeRenderer {
+
     public List<String> render(KotlinType kotlinType) {
-        KotlinNamedItemRenderer renderer = new KotlinNamedItemRenderer();
-
-        List<String> answer = new ArrayList<>(kotlinType.getAnnotations());
-
-        String renderedModifiers = KotlinRenderingUtilities.renderModifiers(kotlinType.getModifiers())
-                + kotlinType.getType().getValue(); //$NON-NLS-1$
-
-        String renderedModifiersAndName;
-        if (kotlinType.getType() == KotlinType.Type.COMPANION_OBJECT
-                && kotlinType.getName().equals(KotlinType.DEFAULT_COMPANION_OBJECT_NAME)) {
-            renderedModifiersAndName = renderedModifiers;
-        } else {
-            renderedModifiersAndName = renderedModifiers + " " + kotlinType.getName(); //$NON-NLS-1$
-        }
-
-        String renderedSuperTypes = kotlinType.getSuperTypes().stream()
-                .sorted()
-                .collect(CustomCollectors.joining(", ", " : ", "")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
-
-        if (kotlinType.getNamedItems().isEmpty()) {
-            if (kotlinType.getConstructorProperties().isEmpty()) {
-                answer.add(renderedModifiersAndName + renderedSuperTypes);
-            } else {
-                answer.add(renderedModifiersAndName + "("); //$NON-NLS-1$
-                answer.addAll(renderConstructorItems(kotlinType));
-                answer.add(")" + renderedSuperTypes); //$NON-NLS-1$
-            }
-        } else {
-            if (kotlinType.getConstructorProperties().isEmpty()) {
-                answer.add(renderedModifiersAndName + renderedSuperTypes + " {"); //$NON-NLS-1$
-            } else {
-                answer.add(renderedModifiersAndName + "("); //$NON-NLS-1$
-                answer.addAll(renderConstructorItems(kotlinType));
-                answer.add(")" + renderedSuperTypes + " {"); //$NON-NLS-1$ //$NON-NLS-2$
-            }
-        }
-
-        for (KotlinNamedItem namedItem : kotlinType.getNamedItems()) {
-            answer.addAll(renderer.render(namedItem).stream().map(KotlinRenderingUtilities::kotlinIndent)
-                    .toList());
-            answer.add(""); //$NON-NLS-1$
-        }
-
-        answer = removeLastEmptyLine(answer);
-
-        if (!kotlinType.getNamedItems().isEmpty()) {
-            answer.add("}"); //$NON-NLS-1$
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<String> renderConstructorItems(KotlinType kotlinType) {
         List<String> lines = new ArrayList<>();
         KotlinPropertyRenderer renderer = new KotlinPropertyRenderer();
-
         Iterator<KotlinProperty> iter = kotlinType.getConstructorProperties().iterator();
         while (iter.hasNext()) {
-            lines.addAll(renderer.render(iter.next()).stream().map(KotlinRenderingUtilities::kotlinIndent)
-                    .toList());
+            lines.addAll(renderer.render(iter.next()).stream().map(KotlinRenderingUtilities::kotlinIndent).toList());
             if (iter.hasNext()) {
-                lines.set(lines.size() - 1,
-                        lines.get(lines.size() - 1) + ","); //$NON-NLS-1$
+                lines.set(lines.size() - 1, //$NON-NLS-1$
+                lines.get(lines.size() - 1) + ",");
             }
         }
-
         return lines;
     }
 }

@@ -18,7 +18,6 @@ package org.mybatis.generator.runtime;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.Field;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
@@ -26,6 +25,7 @@ import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 public class JavaFieldAndImports {
 
     private final Field field;
+
     private final Set<FullyQualifiedJavaType> imports;
 
     private JavaFieldAndImports(Builder builder) {
@@ -34,33 +34,34 @@ public class JavaFieldAndImports {
     }
 
     public Field getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<FullyQualifiedJavaType> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder withField(Field field) {
-        return new Builder().withField(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable Field field;
+
+        @Nullable
+        private Field field;
+
         private final Set<FullyQualifiedJavaType> imports = new HashSet<>();
 
         public Builder withField(Field field) {
-            this.field = field;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImports(Set<FullyQualifiedJavaType> imports) {
-            this.imports.addAll(imports);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public JavaFieldAndImports build() {
-            return new JavaFieldAndImports(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

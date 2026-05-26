@@ -16,11 +16,9 @@
 package org.mybatis.generator.runtime.mybatis3.javamapper;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -50,141 +48,79 @@ public class JavaMapperGenerator extends AbstractJavaGenerator {
 
     @Override
     public List<CompilationUnit> getCompilationUnits() {
-        progressCallback.startTask(getString("Progress.17", //$NON-NLS-1$
-                introspectedTable.getFullyQualifiedTable().toString()));
-
-        FullyQualifiedJavaType type = new FullyQualifiedJavaType(introspectedTable.getMyBatis3JavaMapperType());
-        Interface interfaze = new Interface(type);
-        interfaze.setVisibility(JavaVisibility.PUBLIC);
-        commentGenerator.addJavaFileComment(interfaze);
-
-        RootClassAndInterfaceUtility.addRootInterfaceIfNecessary(interfaze, introspectedTable);
-
-        addCountByExampleMethod(interfaze);
-        addDeleteByExampleMethod(interfaze);
-        addDeleteByPrimaryKeyMethod(interfaze);
-        addInsertMethod(interfaze);
-        addInsertSelectiveMethod(interfaze);
-        addSelectByExampleWithBLOBsMethod(interfaze);
-        addSelectByExampleWithoutBLOBsMethod(interfaze);
-        addSelectByPrimaryKeyMethod(interfaze);
-        addUpdateByExampleSelectiveMethod(interfaze);
-        addUpdateByExampleWithBLOBsMethod(interfaze);
-        addUpdateByExampleWithoutBLOBsMethod(interfaze);
-        addUpdateByPrimaryKeySelectiveMethod(interfaze);
-        addUpdateByPrimaryKeyWithBLOBsMethod(interfaze);
-        addUpdateByPrimaryKeyWithoutBLOBsMethod(interfaze);
-
-        List<CompilationUnit> answer = new ArrayList<>();
-        if (pluginAggregator.clientGenerated(interfaze, introspectedTable)) {
-            answer.add(interfaze);
-        }
-
-        answer.addAll(getExtraCompilationUnits());
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addCountByExampleMethod(Interface interfaze) {
-        initializeSubBuilder(new CountByExampleMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addDeleteByExampleMethod(Interface interfaze) {
-        initializeSubBuilder(new DeleteByExampleMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addDeleteByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new DeleteByPrimaryKeyMethodGenerator.Builder())
-                .isSimple(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addInsertMethod(Interface interfaze) {
-        initializeSubBuilder(new InsertMethodGenerator.Builder())
-                .isSimple(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addInsertSelectiveMethod(Interface interfaze) {
-        initializeSubBuilder(new InsertSelectiveMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectByExampleWithBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new SelectByExampleWithBLOBsMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectByExampleWithoutBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new SelectByExampleWithoutBLOBsMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectByPrimaryKeyMethod(Interface interfaze) {
-        initializeSubBuilder(new SelectByPrimaryKeyMethodGenerator.Builder())
-                .isSimple(false)
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByExampleSelectiveMethod(Interface interfaze) {
-        initializeSubBuilder(new UpdateByExampleSelectiveMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByExampleWithBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new UpdateByExampleWithBLOBsMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByExampleWithoutBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new UpdateByExampleWithoutBLOBsMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeySelectiveMethod(Interface interfaze) {
-        initializeSubBuilder(new UpdateByPrimaryKeySelectiveMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeyWithBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new UpdateByPrimaryKeyWithBLOBsMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeyWithoutBLOBsMethod(Interface interfaze) {
-        initializeSubBuilder(new UpdateByPrimaryKeyWithoutBLOBsMethodGenerator.Builder())
-                .build()
-                .execute(interfaze);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CompilationUnit> getExtraCompilationUnits() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractJavaGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public JavaMapperGenerator build() {
-            return new JavaMapperGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

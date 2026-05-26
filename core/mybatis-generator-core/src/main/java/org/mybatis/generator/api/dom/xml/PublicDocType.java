@@ -19,6 +19,6 @@ public record PublicDocType(String dtdName, String dtdLocation) implements DocTy
 
     @Override
     public <R> R accept(DocTypeVisitor<R> visitor) {
-        return visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@ package org.mybatis.generator.codegen;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.AbstractRuntime;
 import org.mybatis.generator.api.CommentGenerator;
@@ -29,105 +28,66 @@ import org.mybatis.generator.internal.ObjectFactory;
 import org.mybatis.generator.internal.PluginAggregator;
 
 public class GenerationEngine {
+
     private final CalculatedContextValues contextValues;
+
     private final ProgressCallback progressCallback;
+
     private final List<AbstractRuntime> runtimes;
 
     protected GenerationEngine(Builder builder) {
         contextValues = Objects.requireNonNull(builder.contextValues);
         progressCallback = Objects.requireNonNull(builder.progressCallback);
-
         Context context = contextValues.context();
         List<String> warnings = Objects.requireNonNull(builder.warnings);
         CommentGenerator commentGenerator = contextValues.commentGenerator();
-
         // initialize everything first before generating. This allows plugins to know about other
         // items in the configuration.
         runtimes = builder.introspectedTables.stream().map(introspectedTable -> {
-            AbstractRuntime.AbstractRuntimeBuilder<?> runtimeBuilder = ObjectFactory.createInternalObject(
-                    contextValues.runtimeBuilderClassName());
-            return runtimeBuilder
-                    .withIntrospectedTable(introspectedTable)
-                    .withContext(context)
-                    .withCommentGenerator(commentGenerator)
-                    .withPluginAggregator(contextValues.pluginAggregator())
-                    .withProgressCallback(progressCallback)
-                    .withWarnings(warnings)
-                    .withIndenter(contextValues.indenter())
-                    .build();
+            AbstractRuntime.AbstractRuntimeBuilder<?> runtimeBuilder = ObjectFactory.createInternalObject(contextValues.runtimeBuilderClassName());
+            return runtimeBuilder.withIntrospectedTable(introspectedTable).withContext(context).withCommentGenerator(commentGenerator).withPluginAggregator(contextValues.pluginAggregator()).withProgressCallback(progressCallback).withWarnings(warnings).withIndenter(contextValues.indenter()).build();
         }).toList();
     }
 
     public int getGenerationSteps() {
-        return runtimes.stream().mapToInt(AbstractRuntime::getGenerationSteps).sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GenerationResults generate() throws InterruptedException {
-        PluginAggregator pluginAggregator = contextValues.pluginAggregator();
-        var builder = new GenerationResults.Builder().withContextValues(contextValues);
-
-        for (AbstractRuntime runtime : runtimes) {
-            if (!pluginAggregator.shouldGenerate(runtime.getIntrospectedTable())) {
-                continue;
-            }
-
-            progressCallback.checkCancel();
-            builder.withGeneratedJavaFiles(runtime.getGeneratedJavaFiles());
-            builder.withGeneratedJavaFiles(
-                    pluginAggregator.contextGenerateAdditionalJavaFiles(runtime.getIntrospectedTable()));
-
-            progressCallback.checkCancel();
-            builder.withGeneratedXmlFiles(runtime.getGeneratedXmlFiles());
-            builder.withGeneratedXmlFiles(
-                    pluginAggregator.contextGenerateAdditionalXmlFiles(runtime.getIntrospectedTable()));
-
-            progressCallback.checkCancel();
-            builder.withGeneratedKotlinFiles(runtime.getGeneratedKotlinFiles());
-            builder.withGeneratedKotlinFiles(
-                    pluginAggregator.contextGenerateAdditionalKotlinFiles(runtime.getIntrospectedTable()));
-
-            progressCallback.checkCancel();
-            builder.withGeneratedGenericFiles(
-                    pluginAggregator.contextGenerateAdditionalFiles(runtime.getIntrospectedTable()));
-        }
-
-        progressCallback.checkCancel();
-        builder.withGeneratedJavaFiles(pluginAggregator.contextGenerateAdditionalJavaFiles());
-        builder.withGeneratedXmlFiles(pluginAggregator.contextGenerateAdditionalXmlFiles());
-        builder.withGeneratedKotlinFiles(pluginAggregator.contextGenerateAdditionalKotlinFiles());
-        builder.withGeneratedGenericFiles(pluginAggregator.contextGenerateAdditionalFiles());
-
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable CalculatedContextValues contextValues;
-        private @Nullable ProgressCallback progressCallback;
-        private @Nullable List<String> warnings;
+
+        @Nullable
+        private CalculatedContextValues contextValues;
+
+        @Nullable
+        private ProgressCallback progressCallback;
+
+        @Nullable
+        private List<String> warnings;
+
         private final List<IntrospectedTable> introspectedTables = new ArrayList<>();
 
         public Builder withContextValues(CalculatedContextValues contextValues) {
-            this.contextValues = contextValues;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withProgressCallback(ProgressCallback progressCallback) {
-            this.progressCallback = progressCallback;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withWarnings(List<String> warnings) {
-            this.warnings = warnings;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withIntrospectedTables(List<IntrospectedTable> introspectedTables) {
-            this.introspectedTables.addAll(introspectedTables);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GenerationEngine build() {
-            return new GenerationEngine(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

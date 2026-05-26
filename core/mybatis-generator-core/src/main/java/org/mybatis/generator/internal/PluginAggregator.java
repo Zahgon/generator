@@ -17,7 +17,6 @@ package org.mybatis.generator.internal;
 
 import java.util.List;
 import java.util.Properties;
-
 import org.mybatis.generator.api.CommentGenerator;
 import org.mybatis.generator.api.CompositePlugin;
 import org.mybatis.generator.api.Indenter;
@@ -39,31 +38,31 @@ public final class PluginAggregator extends CompositePlugin {
 
     @Override
     public void setContext(Context context) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProperties(Properties properties) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean validate(List<String> warnings) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCommentGenerator(CommentGenerator commentGenerator) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setKnownRuntime(KnownRuntime knownRuntime) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setIndenter(Indenter indenter) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

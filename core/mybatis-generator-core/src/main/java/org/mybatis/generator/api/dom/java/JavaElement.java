@@ -40,42 +40,42 @@ public abstract class JavaElement {
     }
 
     public List<String> getJavaDocLines() {
-        return javaDocLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addJavaDocLine(String javaDocLine) {
-        javaDocLines.add(javaDocLine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addAnnotation(String annotation) {
-        annotations.add(annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addAnnotations(List<String> annotations) {
-        this.annotations.addAll(annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JavaVisibility getVisibility() {
-        return visibility;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVisibility(JavaVisibility visibility) {
-        this.visibility = visibility;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSuppressTypeWarningsAnnotation() {
-        addAnnotation("@SuppressWarnings(\"unchecked\")"); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isStatic() {
-        return isStatic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStatic(boolean isStatic) {
-        this.isStatic = isStatic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

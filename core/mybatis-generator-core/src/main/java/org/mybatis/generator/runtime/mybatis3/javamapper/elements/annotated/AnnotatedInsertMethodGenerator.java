@@ -18,11 +18,9 @@ package org.mybatis.generator.runtime.mybatis3.javamapper.elements.annotated;
 import static org.mybatis.generator.internal.util.StringUtility.escapeStringForJava;
 import static org.mybatis.generator.runtime.mybatis3.MyBatis3FormattingUtilities.getEscapedColumnName;
 import static org.mybatis.generator.runtime.mybatis3.MyBatis3FormattingUtilities.getParameterClause;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.runtime.JavaMethodParts;
@@ -31,71 +29,59 @@ import org.mybatis.generator.runtime.mybatis3.ListUtilities;
 import org.mybatis.generator.runtime.mybatis3.javamapper.elements.InsertMethodGenerator;
 
 public class AnnotatedInsertMethodGenerator extends InsertMethodGenerator {
+
     protected AnnotatedInsertMethodGenerator(AnnotatedBuilder builder) {
         super(builder);
     }
 
     @Override
     protected JavaMethodParts extraMethodParts() {
-        var builder = new JavaMethodParts.Builder()
-                .withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.Insert")); //$NON-NLS-1$
-        addAnnotations(builder);
-
-        introspectedTable.getGeneratedKey()
-                .flatMap(gk -> GeneratedKeyAnnotationUtility.getLegacyJavaGeneratedKeyAnnotation(introspectedTable, gk))
-                .ifPresent(builder::withJavaMethodParts);
-
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     private void addAnnotations(JavaMethodParts.Builder builder) {
-        builder.withAnnotation("@Insert({"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        builder.withAnnotation("@Insert({");
         StringBuilder insertClause = new StringBuilder();
         StringBuilder valuesClause = new StringBuilder();
-
         insertClause.append(indenter.javaIndent(1));
         valuesClause.append(indenter.javaIndent(1));
-
-        insertClause.append("\"insert into "); //$NON-NLS-1$
-        insertClause.append(escapeStringForJava(introspectedTable
-                .getFullyQualifiedTableNameAtRuntime()));
-        insertClause.append(" ("); //$NON-NLS-1$
-
-        valuesClause.append("\"values ("); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        insertClause.append("\"insert into ");
+        insertClause.append(escapeStringForJava(introspectedTable.getFullyQualifiedTableNameAtRuntime()));
+        //$NON-NLS-1$
+        insertClause.append(" (");
+        //$NON-NLS-1$
+        valuesClause.append("\"values (");
         List<String> valuesClauses = new ArrayList<>();
-        Iterator<IntrospectedColumn> iter =
-                ListUtilities.filterColumnsForInsert(introspectedTable.getAllColumns())
-                .iterator();
+        Iterator<IntrospectedColumn> iter = ListUtilities.filterColumnsForInsert(introspectedTable.getAllColumns()).iterator();
         boolean hasFields = false;
         while (iter.hasNext()) {
             IntrospectedColumn introspectedColumn = iter.next();
-
             insertClause.append(escapeStringForJava(getEscapedColumnName(introspectedColumn)));
             valuesClause.append(getParameterClause(introspectedColumn));
             hasFields = true;
             if (iter.hasNext()) {
-                insertClause.append(", "); //$NON-NLS-1$
-                valuesClause.append(", "); //$NON-NLS-1$
+                //$NON-NLS-1$
+                insertClause.append(", ");
+                //$NON-NLS-1$
+                valuesClause.append(", ");
             }
-
             if (valuesClause.length() > 60) {
                 if (!iter.hasNext()) {
                     insertClause.append(')');
                     valuesClause.append(')');
                 }
-                insertClause.append("\","); //$NON-NLS-1$
+                //$NON-NLS-1$
+                insertClause.append("\",");
                 valuesClause.append('\"');
                 if (iter.hasNext()) {
                     valuesClause.append(',');
                 }
-
                 builder.withAnnotation(insertClause.toString());
                 insertClause.setLength(0);
                 insertClause.append(indenter.javaIndent(1));
                 insertClause.append('\"');
-
                 valuesClauses.add(valuesClause.toString());
                 valuesClause.setLength(0);
                 valuesClause.append(indenter.javaIndent(1));
@@ -103,29 +89,29 @@ public class AnnotatedInsertMethodGenerator extends InsertMethodGenerator {
                 hasFields = false;
             }
         }
-
         if (hasFields) {
-            insertClause.append(")\","); //$NON-NLS-1$
+            //$NON-NLS-1$
+            insertClause.append(")\",");
             builder.withAnnotation(insertClause.toString());
-
-            valuesClause.append(")\""); //$NON-NLS-1$
+            //$NON-NLS-1$
+            valuesClause.append(")\"");
             valuesClauses.add(valuesClause.toString());
         }
-
         builder.withAnnotations(valuesClauses);
-
-        builder.withAnnotation("})"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        builder.withAnnotation("})");
     }
 
     public static class AnnotatedBuilder extends InsertMethodGenerator.Builder {
+
         @Override
         protected AnnotatedBuilder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AnnotatedInsertMethodGenerator build() {
-            return new AnnotatedInsertMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -18,12 +18,10 @@ package org.mybatis.generator.runtime.mybatis3.javamapper.elements.sqlprovider;
 import static org.mybatis.generator.internal.util.StringUtility.escapeStringForJava;
 import static org.mybatis.generator.runtime.mybatis3.MyBatis3FormattingUtilities.getAliasedEscapedColumnName;
 import static org.mybatis.generator.runtime.mybatis3.MyBatis3FormattingUtilities.getParameterClause;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.JavaVisibility;
@@ -43,81 +41,35 @@ public class ProviderUpdateByExampleWithoutBLOBsMethodGenerator extends Abstract
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!shouldGenerate()) {
-            return Optional.empty();
-        }
-
-        Method method = new Method(getMethodName());
-        method.setReturnType(FullyQualifiedJavaType.getStringInstance());
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.addParameter(new Parameter(
-                new FullyQualifiedJavaType("java.util.Map<java.lang.String, java.lang.Object>"), //$NON-NLS-1$
-                "parameter")); //$NON-NLS-1$
-
-        Set<FullyQualifiedJavaType> importedTypes = new HashSet<>();
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, importedTypes);
-
-        method.addBodyLine("SQL sql = new SQL();"); //$NON-NLS-1$
-
-        method.addBodyLine(String.format("sql.UPDATE(\"%s\");", //$NON-NLS-1$
-                escapeStringForJava(introspectedTable.getAliasedFullyQualifiedRuntimeTableName())));
-        method.addBodyLine(""); //$NON-NLS-1$
-
-        for (IntrospectedColumn introspectedColumn : ListUtilities.filterColumnsForUpdate(getColumns())) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(getParameterClause(introspectedColumn));
-            sb.insert(2, "row."); //$NON-NLS-1$
-
-            method.addBodyLine(String.format("sql.SET(\"%s = %s\");", //$NON-NLS-1$
-                    escapeStringForJava(getAliasedEscapedColumnName(introspectedColumn)), sb));
-        }
-
-        method.addBodyLine(""); //$NON-NLS-1$
-
-        importedTypes.add(MyBatis3FormattingUtilities.BUILDER_IMPORT);
-        importedTypes.add(new FullyQualifiedJavaType("java.util.Map")); //$NON-NLS-1$
-
-        FullyQualifiedJavaType example = new FullyQualifiedJavaType(introspectedTable.getExampleType());
-        importedTypes.add(example);
-        method.addBodyLine(String.format("%s example = (%s) parameter.get(\"example\");", //$NON-NLS-1$
-                example.getShortName(), example.getShortName()));
-
-        method.addBodyLine("applyWhere(sql, example, true);"); //$NON-NLS-1$
-        method.addBodyLine("return sql.toString();"); //$NON-NLS-1$
-
-        JavaMethodAndImports answer = JavaMethodAndImports.withMethod(method)
-                .withImports(importedTypes)
-                .build();
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getMethodName() {
-        return introspectedTable.getUpdateByExampleStatementId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<IntrospectedColumn> getColumns() {
-        return introspectedTable.getNonBLOBColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean shouldGenerate() {
-        return introspectedTable.getRules().generateUpdateByExampleWithoutBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, TopLevelClass topLevelClass) {
-        return pluginAggregator
-                .providerUpdateByExampleWithoutBLOBsMethodGenerated(method, topLevelClass, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ProviderUpdateByExampleWithoutBLOBsMethodGenerator build() {
-            return new ProviderUpdateByExampleWithoutBLOBsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

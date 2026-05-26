@@ -16,7 +16,6 @@
 package org.mybatis.generator.api.dom;
 
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.Indenter;
 import org.mybatis.generator.api.JavaFormatter;
@@ -38,41 +37,45 @@ import org.mybatis.generator.config.Context;
  * @author Jeff Butler
  */
 public class DefaultJavaFormatter implements JavaFormatter, CompilationUnitVisitor<String> {
-    protected @Nullable Context context;
-    protected @Nullable Indenter indenter;
+
+    @Nullable
+    protected Context context;
+
+    @Nullable
+    protected Indenter indenter;
 
     @Override
     public String getFormattedContent(CompilationUnit compilationUnit) {
-        return compilationUnit.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setContext(Context context) {
-        this.context = context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setIndenter(Indenter indenter) {
-        this.indenter = indenter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String visit(TopLevelClass topLevelClass) {
-        return new TopLevelClassRenderer(Objects.requireNonNull(indenter)).render(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String visit(TopLevelEnumeration topLevelEnumeration) {
-        return new TopLevelEnumerationRenderer(Objects.requireNonNull(indenter)).render(topLevelEnumeration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String visit(Interface topLevelInterface) {
-        return new TopLevelInterfaceRenderer(Objects.requireNonNull(indenter)).render(topLevelInterface);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String visit(TopLevelRecord topLevelRecord) {
-        return new TopLevelRecordRenderer(Objects.requireNonNull(indenter)).render(topLevelRecord);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

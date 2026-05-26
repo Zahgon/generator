@@ -19,8 +19,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Parameter {
+
     private final String name;
+
     private final FullyQualifiedJavaType type;
+
     private final boolean isVarargs;
 
     private final List<String> annotations = new ArrayList<>();
@@ -46,22 +49,22 @@ public class Parameter {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FullyQualifiedJavaType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addAnnotation(String annotation) {
-        annotations.add(annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isVarargs() {
-        return isVarargs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -38,49 +38,46 @@ public class Interface extends InnerInterface implements CompilationUnit {
 
     @Override
     public Set<FullyQualifiedJavaType> getImportedTypes() {
-        return importedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addImportedType(FullyQualifiedJavaType importedType) {
-        if (importedType.isExplicitlyImported()
-                && !importedType.getPackageName().equals(getType().getPackageName())) {
-            importedTypes.add(importedType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addFileCommentLine(String commentLine) {
-        fileCommentLines.add(commentLine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getFileCommentLines() {
-        return fileCommentLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addImportedTypes(Set<FullyQualifiedJavaType> importedTypes) {
-        this.importedTypes.addAll(importedTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<String> getStaticImports() {
-        return staticImports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addStaticImport(String staticImport) {
-        staticImports.add(staticImport);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addStaticImports(Set<String> staticImports) {
-        this.staticImports.addAll(staticImports);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> R accept(CompilationUnitVisitor<R> visitor) {
-        return visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

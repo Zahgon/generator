@@ -17,12 +17,10 @@ package org.mybatis.generator.plugins;
 
 import static org.mybatis.generator.internal.util.StringUtility.mapStringValueOrElse;
 import static org.mybatis.generator.internal.util.StringUtility.mapStringValueOrElseGet;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
@@ -61,15 +59,24 @@ import org.mybatis.generator.api.dom.kotlin.KotlinType;
 public class CacheNamespacePlugin extends PluginAdapter {
 
     public enum CacheProperty {
-        BLOCKING("cache_blocking", "blocking", false), //$NON-NLS-1$ //$NON-NLS-2$
-        FLUSH_INTERVAL("cache_flushInterval", "flushInterval", false), //$NON-NLS-1$ //$NON-NLS-2$
-        READ_WRITE("cache_readWrite", "readWrite", false), //$NON-NLS-1$ //$NON-NLS-2$
-        SIZE("cache_size", "size", false), //$NON-NLS-1$ //$NON-NLS-2$
-        IMPLEMENTATION("cache_implementation", "implementation", true), //$NON-NLS-1$ //$NON-NLS-2$
-        EVICTION("cache_eviction", "eviction", true); //$NON-NLS-1$ //$NON-NLS-2$
+
+        //$NON-NLS-1$ //$NON-NLS-2$
+        BLOCKING("cache_blocking", "blocking", false),
+        //$NON-NLS-1$ //$NON-NLS-2$
+        FLUSH_INTERVAL("cache_flushInterval", "flushInterval", false),
+        //$NON-NLS-1$ //$NON-NLS-2$
+        READ_WRITE("cache_readWrite", "readWrite", false),
+        //$NON-NLS-1$ //$NON-NLS-2$
+        SIZE("cache_size", "size", false),
+        //$NON-NLS-1$ //$NON-NLS-2$
+        IMPLEMENTATION("cache_implementation", "implementation", true),
+        //$NON-NLS-1$ //$NON-NLS-2$
+        EVICTION("cache_eviction", "eviction", true);
 
         private final String propertyName;
+
         private final String attributeName;
+
         private final boolean isClassName;
 
         CacheProperty(String propertyName, String attributeName, boolean isClassName) {
@@ -79,97 +86,57 @@ public class CacheNamespacePlugin extends PluginAdapter {
         }
 
         public String getPropertyName() {
-            return propertyName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getAttributeName() {
-            return attributeName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isClassName() {
-            return isClassName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public boolean validate(List<String> arg0) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean clientGenerated(Interface interfaze, IntrospectedTable introspectedTable) {
-        if (!skip(introspectedTable)) {
-            interfaze.addImportedType(
-                    new FullyQualifiedJavaType("org.apache.ibatis.annotations.CacheNamespace")); //$NON-NLS-1$
-
-            Arrays.stream(CacheProperty.values())
-                    .filter(CacheProperty::isClassName)
-                    .map(cp -> getRawPropertyValue(introspectedTable, cp.getPropertyName()))
-                    .filter(Optional::isPresent)
-                    .map(Optional::get)
-                    .map(FullyQualifiedJavaType::new)
-                    .forEach(interfaze::addImportedType);
-
-            interfaze.addAnnotation(calculateAnnotation(introspectedTable, ".class")); //$NON-NLS-1$
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean mapperGenerated(KotlinFile mapperFile, KotlinType mapper, IntrospectedTable introspectedTable) {
-        if (!skip(introspectedTable)) {
-            mapperFile.addImport("org.apache.ibatis.annotations.CacheNamespace"); //$NON-NLS-1$
-
-            Arrays.stream(CacheProperty.values())
-                    .filter(CacheProperty::isClassName)
-                    .map(cp -> getRawPropertyValue(introspectedTable, cp.getPropertyName()))
-                    .filter(Optional::isPresent)
-                    .map(Optional::get)
-                    .forEach(mapperFile::addImport);
-
-            mapper.addAnnotation(calculateAnnotation(introspectedTable, "::class")); //$NON-NLS-1$
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean skip(IntrospectedTable introspectedTable) {
-        return getRawPropertyValue(introspectedTable, "cache_skip") //$NON-NLS-1$
-                .map("true"::equalsIgnoreCase) //$NON-NLS-1$
-                .orElse(false);
+        return //$NON-NLS-1$
+        getRawPropertyValue(introspectedTable, "cache_skip").map(//$NON-NLS-1$
+        "true"::equalsIgnoreCase).orElse(false);
     }
 
     private String calculateAnnotation(IntrospectedTable introspectedTable, String classAccessor) {
-        String attributes = Arrays.stream(CacheProperty.values())
-                .map(cp -> calculateAttribute(introspectedTable, cp, classAccessor))
-                .filter(Optional::isPresent)
-                .map(Optional::get)
-                .collect(Collectors.joining(", ")); //$NON-NLS-1$
-
-        return mapStringValueOrElse(attributes,
-                s -> "@CacheNamespace(" + s + ")", //$NON-NLS-1$ //$NON-NLS-2$
-                "@CacheNamespace"); //$NON-NLS-1$
+        String attributes = Arrays.stream(CacheProperty.values()).map(cp -> calculateAttribute(introspectedTable, cp, classAccessor)).filter(Optional::isPresent).map(Optional::get).collect(//$NON-NLS-1$
+        Collectors.joining(", "));
+        return mapStringValueOrElse(attributes, //$NON-NLS-1$ //$NON-NLS-2$
+        s -> "@CacheNamespace(" + s + ")", //$NON-NLS-1$
+        "@CacheNamespace");
     }
 
-    private Optional<String> calculateAttribute(IntrospectedTable introspectedTable,
-                                                CacheProperty cacheProperty,
-                                                String classAccessor) {
-        return getPropertyValueForAttribute(introspectedTable, cacheProperty, classAccessor)
-                .map(v -> String.format("%s = %s", cacheProperty.getAttributeName(), v)); //$NON-NLS-1$
+    private Optional<String> calculateAttribute(IntrospectedTable introspectedTable, CacheProperty cacheProperty, String classAccessor) {
+        return getPropertyValueForAttribute(introspectedTable, cacheProperty, classAccessor).map(//$NON-NLS-1$
+        v -> String.format("%s = %s", cacheProperty.getAttributeName(), v));
     }
 
-    private Optional<String> getPropertyValueForAttribute(IntrospectedTable introspectedTable,
-                                                          CacheProperty cacheProperty,
-                                                          String classAccessor) {
+    private Optional<String> getPropertyValueForAttribute(IntrospectedTable introspectedTable, CacheProperty cacheProperty, String classAccessor) {
         Optional<String> value = getRawPropertyValue(introspectedTable, cacheProperty.getPropertyName());
-
         if (cacheProperty.isClassName()) {
-            value = value.map(FullyQualifiedJavaType::new)
-                    .map(FullyQualifiedJavaType::getShortName)
-                    .map(s -> s + classAccessor);
+            value = value.map(FullyQualifiedJavaType::new).map(FullyQualifiedJavaType::getShortName).map(s -> s + classAccessor);
         }
-
         return value;
     }
 
@@ -178,7 +145,6 @@ public class CacheNamespacePlugin extends PluginAdapter {
         if (value == null) {
             value = properties.getProperty(propertyName);
         }
-
         return mapStringValueOrElseGet(value, Optional::of, Optional::empty);
     }
 }

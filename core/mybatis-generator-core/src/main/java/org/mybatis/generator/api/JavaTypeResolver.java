@@ -18,7 +18,6 @@ package org.mybatis.generator.api;
 import java.util.List;
 import java.util.Optional;
 import java.util.Properties;
-
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.config.Context;
 
@@ -30,6 +29,7 @@ import org.mybatis.generator.config.Context;
  * @author Jeff Butler
  */
 public interface JavaTypeResolver {
+
     /**
      * Adds properties for this instance from any properties configured in the
      * JavaTypeResolverConfiguration.
@@ -70,8 +70,9 @@ public interface JavaTypeResolver {
     Optional<JdbcTypeInformation> calculateTypeInformation(IntrospectedColumn introspectedColumn);
 
     record JdbcTypeInformation(String jdbcTypeName, FullyQualifiedJavaType fullyQualifiedJavaType) {
+
         public JdbcTypeInformation withJavaType(FullyQualifiedJavaType fullyQualifiedJavaType) {
-            return new JdbcTypeInformation(jdbcTypeName, fullyQualifiedJavaType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

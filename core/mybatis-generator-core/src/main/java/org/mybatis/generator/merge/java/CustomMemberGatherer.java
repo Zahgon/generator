@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
-
 import com.github.javaparser.ast.body.BodyDeclaration;
 import com.github.javaparser.ast.body.EnumConstantDeclaration;
 import com.github.javaparser.ast.body.TypeDeclaration;
@@ -42,33 +41,34 @@ import com.github.javaparser.ast.body.TypeDeclaration;
  * <p>If all lists are empty, there is no need to merge any members into a new file, and the new file can be used as is.
  */
 public class CustomMemberGatherer {
+
     private final List<BodyDeclaration<?>> customBodyMembers = new ArrayList<>();
+
     private final List<BodyDeclaration<?>> doNotDeleteBodyMembers = new ArrayList<>();
+
     private final List<EnumConstantDeclaration> customEnumConstants = new ArrayList<>();
 
     public CustomMemberGatherer(TypeDeclaration<?> typeDeclaration) {
         typeDeclaration.getMembers().forEach(this::gatherCustomBodyMemberIfNeeded);
-
         if (typeDeclaration.isEnumDeclaration()) {
             typeDeclaration.asEnumDeclaration().getEntries().forEach(this::gatherCustomEnumConstantIfNeeded);
         }
     }
 
     public boolean hasAnyMembersToMerge() {
-        return !customBodyMembers.isEmpty() || !doNotDeleteBodyMembers.isEmpty() || !customEnumConstants.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Stream<BodyDeclaration<?>> allCustomBodyMembers() {
-        return Stream.of(customBodyMembers.stream(), doNotDeleteBodyMembers.stream())
-                .flatMap(Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Stream<BodyDeclaration<?>> doNotDeleteBodyMembers() {
-        return doNotDeleteBodyMembers.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Stream<EnumConstantDeclaration> customEnumConstants() {
-        return customEnumConstants.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void gatherCustomBodyMemberIfNeeded(BodyDeclaration<?> member) {
@@ -76,7 +76,6 @@ public class CustomMemberGatherer {
         //  - Generated Keep - add to do not delete list
         //  - Generated remove - return
         //  - Not Generated - check for old Javadoc comments
-
         GeneratedType generatedType = JavaMergeUtilities.checkForGeneratedAnnotation(member);
         if (generatedType == GeneratedType.GENERATED_KEEP) {
             doNotDeleteBodyMembers.add(member);
@@ -84,7 +83,6 @@ public class CustomMemberGatherer {
         } else if (generatedType == GeneratedType.GENERATED_REMOVE) {
             return;
         }
-
         generatedType = JavaMergeUtilities.checkForGeneratedJavadocTag(member);
         if (generatedType == GeneratedType.NOT_GENERATED) {
             customBodyMembers.add(member);
@@ -101,7 +99,6 @@ public class CustomMemberGatherer {
         } else if (generatedType == GeneratedType.GENERATED_REMOVE) {
             return;
         }
-
         generatedType = JavaMergeUtilities.checkForGeneratedJavadocTag(member);
         if (generatedType == GeneratedType.NOT_GENERATED || generatedType == GeneratedType.GENERATED_KEEP) {
             customEnumConstants.add(member);

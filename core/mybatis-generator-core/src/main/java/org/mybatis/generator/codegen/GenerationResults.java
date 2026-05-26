@@ -18,7 +18,6 @@ package org.mybatis.generator.codegen;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.GeneratedJavaFile;
 import org.mybatis.generator.api.GeneratedKotlinFile;
@@ -33,10 +32,15 @@ import org.mybatis.generator.api.XmlFormatter;
  * Also includes information needed for writing those files to disk.
  */
 public class GenerationResults {
+
     private final CalculatedContextValues contextValues;
+
     private final List<GeneratedJavaFile> generatedJavaFiles;
+
     private final List<GeneratedXmlFile> generatedXmlFiles;
+
     private final List<GeneratedKotlinFile> generatedKotlinFiles;
+
     private final List<GenericGeneratedFile> generatedGenericFiles;
 
     protected GenerationResults(Builder builder) {
@@ -48,82 +52,82 @@ public class GenerationResults {
     }
 
     public JavaFormatter javaFormatter() {
-        return contextValues.javaFormatter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public KotlinFormatter kotlinFormatter() {
-        return contextValues.kotlinFormatter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public XmlFormatter xmlFormatter() {
-        return contextValues.xmlFormatter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String javaFileEncoding() {
-        return contextValues.javaFileEncoding();
+    @Nullable
+    public String javaFileEncoding() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String kotlinFileEncoding() {
-        return contextValues.kotlinFileEncoding();
+    @Nullable
+    public String kotlinFileEncoding() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<GeneratedJavaFile> generatedJavaFiles() {
-        return generatedJavaFiles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<GeneratedXmlFile> generatedXmlFiles() {
-        return generatedXmlFiles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<GeneratedKotlinFile> generatedKotlinFiles() {
-        return generatedKotlinFiles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<GenericGeneratedFile> generatedGenericFiles() {
-        return generatedGenericFiles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getNumberOfGeneratedFiles() {
-        return generatedJavaFiles().size()
-                + generatedXmlFiles().size()
-                + generatedKotlinFiles().size()
-                + generatedGenericFiles().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable CalculatedContextValues contextValues;
+
+        @Nullable
+        private CalculatedContextValues contextValues;
+
         private final List<GeneratedJavaFile> generatedJavaFiles = new ArrayList<>();
+
         private final List<GeneratedXmlFile> generatedXmlFiles = new ArrayList<>();
+
         private final List<GeneratedKotlinFile> generatedKotlinFiles = new ArrayList<>();
+
         private final List<GenericGeneratedFile> generatedGenericFiles = new ArrayList<>();
 
         public Builder withContextValues(CalculatedContextValues contextValues) {
-            this.contextValues = contextValues;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withGeneratedJavaFiles(List<GeneratedJavaFile> generatedJavaFiles) {
-            this.generatedJavaFiles.addAll(generatedJavaFiles);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withGeneratedKotlinFiles(List<GeneratedKotlinFile> generatedKotlinFiles) {
-            this.generatedKotlinFiles.addAll(generatedKotlinFiles);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withGeneratedXmlFiles(List<GeneratedXmlFile> generatedXmlFiles) {
-            this.generatedXmlFiles.addAll(generatedXmlFiles);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withGeneratedGenericFiles(List<GenericGeneratedFile> generatedGenericFiles) {
-            this.generatedGenericFiles.addAll(generatedGenericFiles);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GenerationResults build() {
-            return new GenerationResults(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

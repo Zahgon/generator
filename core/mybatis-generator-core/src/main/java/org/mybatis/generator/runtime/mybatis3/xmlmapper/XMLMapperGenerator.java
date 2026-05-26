@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.xmlmapper;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.FullyQualifiedTable;
 import org.mybatis.generator.api.dom.xml.Attribute;
@@ -45,189 +44,111 @@ import org.mybatis.generator.runtime.mybatis3.xmlmapper.elements.UpdateByPrimary
 import org.mybatis.generator.runtime.mybatis3.xmlmapper.elements.UpdateByPrimaryKeyWithoutBLOBsElementGenerator;
 
 public class XMLMapperGenerator extends AbstractXmlGenerator {
+
     protected XMLMapperGenerator(Builder builder) {
         super(builder);
     }
 
     protected XmlElement getSqlMapElement() {
-        FullyQualifiedTable table = introspectedTable.getFullyQualifiedTable();
-        progressCallback.startTask(getString("Progress.12", table.toString())); //$NON-NLS-1$
-        XmlElement answer = new XmlElement("mapper"); //$NON-NLS-1$
-        answer.addAttribute(new Attribute("namespace", introspectedTable.getMyBatis3SqlMapNamespace())); //$NON-NLS-1$
-
-        commentGenerator.addRootComment(answer);
-
-        addResultMapWithoutBLOBsElement(answer);
-        addResultMapWithBLOBsElement(answer);
-        addExampleWhereClauseElement(answer);
-        addMyBatis3UpdateByExampleWhereClauseElement(answer);
-        addBaseColumnListElement(answer);
-        addBlobColumnListElement(answer);
-        addSelectByExampleWithBLOBsElement(answer);
-        addSelectByExampleWithoutBLOBsElement(answer);
-        addSelectByPrimaryKeyElement(answer);
-        addDeleteByPrimaryKeyElement(answer);
-        addDeleteByExampleElement(answer);
-        addInsertElement(answer);
-        addInsertSelectiveElement(answer);
-        addCountByExampleElement(answer);
-        addUpdateByExampleSelectiveElement(answer);
-        addUpdateByExampleWithBLOBsElement(answer);
-        addUpdateByExampleWithoutBLOBsElement(answer);
-        addUpdateByPrimaryKeySelectiveElement(answer);
-        addUpdateByPrimaryKeyWithBLOBsElement(answer);
-        addUpdateByPrimaryKeyWithoutBLOBsElement(answer);
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addResultMapWithoutBLOBsElement(XmlElement parentElement) {
-        initializeSubBuilder(new ResultMapWithoutBLOBsElementGenerator.Builder())
-                .isSimple(false)
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addResultMapWithBLOBsElement(XmlElement parentElement) {
-        initializeSubBuilder(new ResultMapWithBLOBsElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addExampleWhereClauseElement(XmlElement parentElement) {
-        initializeSubBuilder(new ExampleWhereClauseElementGenerator.Builder())
-                .isForUpdateByExample(false)
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addMyBatis3UpdateByExampleWhereClauseElement(XmlElement parentElement) {
-        initializeSubBuilder(new ExampleWhereClauseElementGenerator.Builder())
-                .isForUpdateByExample(true)
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addBaseColumnListElement(XmlElement parentElement) {
-        initializeSubBuilder(new BaseColumnListElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addBlobColumnListElement(XmlElement parentElement) {
-        initializeSubBuilder(new BlobColumnListElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectByExampleWithoutBLOBsElement(XmlElement parentElement) {
-        initializeSubBuilder(new SelectByExampleWithoutBLOBsElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectByExampleWithBLOBsElement(XmlElement parentElement) {
-        initializeSubBuilder(new SelectByExampleWithBLOBsElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectByPrimaryKeyElement(XmlElement parentElement) {
-        initializeSubBuilder(new SelectByPrimaryKeyElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addDeleteByExampleElement(XmlElement parentElement) {
-        initializeSubBuilder(new DeleteByExampleElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addDeleteByPrimaryKeyElement(XmlElement parentElement) {
-        initializeSubBuilder(new DeleteByPrimaryKeyElementGenerator.Builder())
-                .isSimple(false)
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addInsertElement(XmlElement parentElement) {
-        initializeSubBuilder(new InsertElementGenerator.Builder())
-                .isSimple(false)
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addInsertSelectiveElement(XmlElement parentElement) {
-        initializeSubBuilder(new InsertSelectiveElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addCountByExampleElement(XmlElement parentElement) {
-        initializeSubBuilder(new CountByExampleElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByExampleSelectiveElement(XmlElement parentElement) {
-        initializeSubBuilder(new UpdateByExampleSelectiveElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByExampleWithBLOBsElement(XmlElement parentElement) {
-        initializeSubBuilder(new UpdateByExampleWithBLOBsElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByExampleWithoutBLOBsElement(XmlElement parentElement) {
-        initializeSubBuilder(new UpdateByExampleWithoutBLOBsElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeySelectiveElement(XmlElement parentElement) {
-        initializeSubBuilder(new UpdateByPrimaryKeySelectiveElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeyWithBLOBsElement(XmlElement parentElement) {
-        initializeSubBuilder(new UpdateByPrimaryKeyWithBLOBsElementGenerator.Builder())
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeyWithoutBLOBsElement(XmlElement parentElement) {
-        initializeSubBuilder(new UpdateByPrimaryKeyWithoutBLOBsElementGenerator.Builder())
-                .isSimple(false)
-                .build()
-                .execute(parentElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public @Nullable Document getDocument() {
-        Document document = new Document(XmlConstants.MYBATIS3_MAPPER_PUBLIC_ID,
-                XmlConstants.MYBATIS3_MAPPER_SYSTEM_ID, getSqlMapElement());
-
-        if (!pluginAggregator.sqlMapDocumentGenerated(document, introspectedTable)) {
-            document = null;
-        }
-
-        return document;
+    @Nullable
+    public Document getDocument() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractXmlGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AbstractXmlGenerator build() {
-            return new XMLMapperGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

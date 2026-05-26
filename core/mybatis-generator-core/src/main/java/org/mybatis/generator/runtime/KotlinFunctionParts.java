@@ -19,14 +19,16 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import org.mybatis.generator.api.dom.kotlin.KotlinArg;
 
 public class KotlinFunctionParts {
 
     private final List<String> annotations;
+
     private final List<String> codeLines;
+
     private final Set<String> imports;
+
     private final List<KotlinArg> arguments;
 
     private KotlinFunctionParts(Builder builder) {
@@ -37,54 +39,53 @@ public class KotlinFunctionParts {
     }
 
     public Set<String> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCodeLines() {
-        return codeLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<KotlinArg> getArguments() {
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private final List<String> codeLines = new ArrayList<>();
+
         private final Set<String> imports = new HashSet<>();
+
         private final List<KotlinArg> arguments = new ArrayList<>();
+
         private final List<String> annotations = new ArrayList<>();
 
         public Builder withAnnotation(String annotation) {
-            annotations.add(annotation);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withCodeLine(String codeLine) {
-            this.codeLines.add(codeLine);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImport(String im) {
-            this.imports.add(im);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImports(Set<String> imports) {
-            this.imports.addAll(imports);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withArgument(KotlinArg argument) {
-            arguments.add(argument);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public KotlinFunctionParts build() {
-            return new KotlinFunctionParts(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

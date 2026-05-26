@@ -16,8 +16,11 @@
 package org.mybatis.generator.merge.java;
 
 public enum MergeFileType {
-    NEW_FILE("new Java file"), //$NON-NLS-1$
-    EXISTING_FILE("existing Java file"); //$NON-NLS-1$
+
+    //$NON-NLS-1$
+    NEW_FILE("new Java file"),
+    //$NON-NLS-1$
+    EXISTING_FILE("existing Java file");
 
     private final String displayText;
 
@@ -27,6 +30,6 @@ public enum MergeFileType {
 
     @Override
     public String toString() {
-        return displayText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

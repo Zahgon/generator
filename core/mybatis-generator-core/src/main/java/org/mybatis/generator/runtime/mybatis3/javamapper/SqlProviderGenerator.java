@@ -16,10 +16,8 @@
 package org.mybatis.generator.runtime.mybatis3.javamapper;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.JavaVisibility;
@@ -44,107 +42,59 @@ public class SqlProviderGenerator extends AbstractJavaGenerator {
 
     @Override
     public List<CompilationUnit> getCompilationUnits() {
-        progressCallback.startTask(getString("Progress.18", //$NON-NLS-1$
-                introspectedTable.getFullyQualifiedTable().toString()));
-
-        FullyQualifiedJavaType type = new FullyQualifiedJavaType(introspectedTable.getMyBatis3SqlProviderType());
-        TopLevelClass topLevelClass = new TopLevelClass(type);
-        topLevelClass.setVisibility(JavaVisibility.PUBLIC);
-        commentGenerator.addJavaFileComment(topLevelClass);
-
-        boolean addApplyWhereMethod = addCountByExampleMethod(topLevelClass);
-        addApplyWhereMethod |= addDeleteByExampleMethod(topLevelClass);
-        addInsertSelectiveMethod(topLevelClass);
-        addApplyWhereMethod |= addSelectByExampleWithBLOBsMethod(topLevelClass);
-        addApplyWhereMethod |= addSelectByExampleWithoutBLOBsMethod(topLevelClass);
-        addApplyWhereMethod |= addUpdateByExampleSelectiveMethod(topLevelClass);
-        addApplyWhereMethod |= addUpdateByExampleWithBLOBsMethod(topLevelClass);
-        addApplyWhereMethod |= addUpdateByExampleWithoutBLOBsMethod(topLevelClass);
-        addUpdateByPrimaryKeySelectiveMethod(topLevelClass);
-
-        if (addApplyWhereMethod) {
-            addApplyWhereMethod(topLevelClass);
-        }
-
-        List<CompilationUnit> answer = new ArrayList<>();
-
-        if (!topLevelClass.getMethods().isEmpty()
-                && pluginAggregator.providerGenerated(topLevelClass, introspectedTable)) {
-            answer.add(topLevelClass);
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean addCountByExampleMethod(TopLevelClass topLevelClass) {
-        return initializeSubBuilder(new ProviderCountByExampleMethodGenerator.Builder())
-                .build()
-                .execute(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean addDeleteByExampleMethod(TopLevelClass topLevelClass) {
-        return initializeSubBuilder(new ProviderDeleteByExampleMethodGenerator.Builder())
-                .build()
-                .execute(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addInsertSelectiveMethod(TopLevelClass topLevelClass) {
-        initializeSubBuilder(new ProviderInsertSelectiveMethodGenerator.Builder())
-                .build()
-                .execute(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean addSelectByExampleWithBLOBsMethod(TopLevelClass topLevelClass) {
-        return initializeSubBuilder(new ProviderSelectByExampleWithBLOBsMethodGenerator.Builder())
-                .build()
-                .execute(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean addSelectByExampleWithoutBLOBsMethod(TopLevelClass topLevelClass) {
-        return initializeSubBuilder(new ProviderSelectByExampleWithoutBLOBsMethodGenerator.Builder())
-                .build()
-                .execute(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean addUpdateByExampleSelectiveMethod(TopLevelClass topLevelClass) {
-        return initializeSubBuilder(new ProviderUpdateByExampleSelectiveMethodGenerator.Builder())
-                .build()
-                .execute(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean addUpdateByExampleWithBLOBsMethod(TopLevelClass topLevelClass) {
-        return initializeSubBuilder(new ProviderUpdateByExampleWithBLOBsMethodGenerator.Builder())
-                .build()
-                .execute(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean addUpdateByExampleWithoutBLOBsMethod(TopLevelClass topLevelClass) {
-        return initializeSubBuilder(new ProviderUpdateByExampleWithoutBLOBsMethodGenerator.Builder())
-                .build()
-                .execute(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeySelectiveMethod(TopLevelClass topLevelClass) {
-        initializeSubBuilder(new ProviderUpdateByPrimaryKeySelectiveMethodGenerator.Builder())
-                .build()
-                .execute(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addApplyWhereMethod(TopLevelClass topLevelClass) {
-        initializeSubBuilder(new ProviderApplyWhereMethodGenerator.Builder())
-                .build()
-                .execute(topLevelClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractJavaGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SqlProviderGenerator build() {
-            return new SqlProviderGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

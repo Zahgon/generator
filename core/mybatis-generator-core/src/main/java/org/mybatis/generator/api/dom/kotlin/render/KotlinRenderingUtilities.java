@@ -16,7 +16,6 @@
 package org.mybatis.generator.api.dom.kotlin.render;
 
 import java.util.List;
-
 import org.mybatis.generator.api.Indenter;
 import org.mybatis.generator.api.dom.kotlin.KotlinModifier;
 import org.mybatis.generator.internal.util.CustomCollectors;
@@ -27,15 +26,10 @@ public class KotlinRenderingUtilities {
     }
 
     public static String renderModifiers(List<KotlinModifier> modifiers) {
-        return modifiers.stream().map(KotlinModifier::getValue)
-                .collect(CustomCollectors.joining(" ", "", " ")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String kotlinIndent(String in) {
-        if (in.isEmpty()) {
-            return in; // don't indent empty lines
-        }
-
-        return Indenter.kotlinIndent(1) + in;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

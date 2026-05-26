@@ -16,12 +16,12 @@
 package org.mybatis.generator.runtime;
 
 import java.util.Optional;
-
 import org.mybatis.generator.api.dom.java.Method;
 import org.mybatis.generator.api.dom.java.TopLevelClass;
 import org.mybatis.generator.codegen.AbstractGenerator;
 
 public abstract class AbstractJavaClassMethodGenerator extends AbstractGenerator {
+
     protected AbstractJavaClassMethodGenerator(AbstractGeneratorBuilder<?> builder) {
         super(builder);
     }
@@ -33,15 +33,7 @@ public abstract class AbstractJavaClassMethodGenerator extends AbstractGenerator
      * @return true if the method was successfully generated and added to the class, false otherwise.
      */
     public boolean execute(TopLevelClass topLevelClass) {
-        return generateMethodAndImports()
-                .filter(mi -> callPlugins(mi.getMethod(), topLevelClass))
-                .map(mi -> {
-                    topLevelClass.addMethod(mi.getMethod());
-                    topLevelClass.addImportedTypes(mi.getImports());
-                    topLevelClass.addStaticImports(mi.getStaticImports());
-                    return true;
-                })
-                .orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract Optional<JavaMethodAndImports> generateMethodAndImports();

@@ -18,13 +18,17 @@ package org.mybatis.generator.api.dom.kotlin;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 
 public class KotlinFunction extends KotlinNamedItem {
+
     private final List<KotlinArg> arguments = new ArrayList<>();
+
     private final List<String> codeLines = new ArrayList<>();
-    private final @Nullable String explicitReturnType;
+
+    @Nullable
+    private final String explicitReturnType;
+
     private final boolean isOneLineFunction;
 
     private KotlinFunction(Builder builder) {
@@ -36,47 +40,52 @@ public class KotlinFunction extends KotlinNamedItem {
     }
 
     public void addArgument(KotlinArg argument) {
-        arguments.add(argument);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<KotlinArg> getArguments() {
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addCodeLines(List<String> codeLines) {
-        this.codeLines.addAll(codeLines);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCodeLines() {
-        return codeLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getExplicitReturnType() {
-        return Optional.ofNullable(explicitReturnType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOneLineFunction() {
-        return isOneLineFunction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> R accept(KotlinNamedItemVisitor<R> visitor) {
-        return visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder newOneLineFunction(String name) {
-        return new Builder(name, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder newMultiLineFunction(String name) {
-        return new Builder(name, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractBuilder<Builder> {
+
         private final boolean isOneLineFunction;
+
         private final List<KotlinArg> arguments = new ArrayList<>();
+
         private final List<String> codeLines = new ArrayList<>();
-        private @Nullable String explicitReturnType;
+
+        @Nullable
+        private String explicitReturnType;
 
         private Builder(String name, boolean isOneLineFunction) {
             super(name);
@@ -84,32 +93,28 @@ public class KotlinFunction extends KotlinNamedItem {
         }
 
         public Builder withArgument(KotlinArg argument) {
-            arguments.add(argument);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withCodeLine(String codeLine) {
-            codeLines.add(codeLine);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withCodeLines(List<String> codeLines) {
-            this.codeLines.addAll(codeLines);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withExplicitReturnType(String explicitReturnType) {
-            this.explicitReturnType = explicitReturnType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public KotlinFunction build() {
-            return new KotlinFunction(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

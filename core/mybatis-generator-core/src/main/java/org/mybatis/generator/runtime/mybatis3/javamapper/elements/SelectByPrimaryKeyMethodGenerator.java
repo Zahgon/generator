@@ -18,7 +18,6 @@ package org.mybatis.generator.runtime.mybatis3.javamapper.elements;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
-
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
 import org.mybatis.generator.api.dom.java.JavaVisibility;
@@ -36,52 +35,32 @@ public class SelectByPrimaryKeyMethodGenerator extends AbstractJavaMapperMethodG
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!introspectedTable.getRules().generateSelectByPrimaryKey()) {
-            return Optional.empty();
-        }
-
-        Method method = new Method(introspectedTable.getSelectByPrimaryKeyStatementId());
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setAbstract(true);
-
-        FullyQualifiedJavaType returnType = introspectedTable.getRules().calculateAllFieldsClass();
-        method.setReturnType(returnType);
-
-        Set<FullyQualifiedJavaType> importedTypes = new TreeSet<>();
-        importedTypes.add(returnType);
-
-        addPrimaryKeyMethodParameters(isSimple, method, importedTypes);
-
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, importedTypes);
-
-        return JavaMethodAndImports.withMethod(method)
-                .withImports(importedTypes)
-                .withExtraMethodParts(extraMethodParts())
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientSelectByPrimaryKeyMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract static class AbstractBuilder<T extends AbstractBuilder<T>> extends AbstractGeneratorBuilder<T> {
+
         private boolean isSimple;
 
         public T isSimple(boolean isSimple) {
-            this.isSimple = isSimple;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class Builder extends AbstractBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SelectByPrimaryKeyMethodGenerator build() {
-            return new SelectByPrimaryKeyMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

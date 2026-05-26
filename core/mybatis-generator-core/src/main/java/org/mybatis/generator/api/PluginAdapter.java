@@ -17,7 +17,6 @@ package org.mybatis.generator.api;
 
 import java.util.Objects;
 import java.util.Properties;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.config.Context;
 
@@ -30,53 +29,62 @@ import org.mybatis.generator.config.Context;
  * @author Jeff Butler
  */
 public abstract class PluginAdapter implements Plugin {
-    protected @Nullable Context context;
+
+    @Nullable
+    protected Context context;
+
     protected final Properties properties = new Properties();
-    protected @Nullable CommentGenerator commentGenerator;
-    protected @Nullable KnownRuntime knownRuntime;
-    protected @Nullable Indenter indenter;
+
+    @Nullable
+    protected CommentGenerator commentGenerator;
+
+    @Nullable
+    protected KnownRuntime knownRuntime;
+
+    @Nullable
+    protected Indenter indenter;
 
     protected PluginAdapter() {
     }
 
     @Override
     public void setContext(Context context) {
-        this.context = context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Context getContext() {
-        return Objects.requireNonNull(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProperties(Properties properties) {
-        this.properties.putAll(properties);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCommentGenerator(CommentGenerator commentGenerator) {
-        this.commentGenerator = commentGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected CommentGenerator getCommentGenerator() {
-        return Objects.requireNonNull(commentGenerator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setKnownRuntime(KnownRuntime knownRuntime) {
-        this.knownRuntime = knownRuntime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected KnownRuntime getKnownRuntime() {
-        return Objects.requireNonNull(knownRuntime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setIndenter(Indenter indenter) {
-        this.indenter = indenter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Indenter getIndenter() {
-        return Objects.requireNonNull(indenter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

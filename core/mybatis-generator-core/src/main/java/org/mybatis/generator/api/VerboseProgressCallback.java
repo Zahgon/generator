@@ -28,6 +28,6 @@ public class VerboseProgressCallback implements ProgressCallback {
 
     @Override
     public void startTask(String taskName) {
-        System.out.println(taskName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

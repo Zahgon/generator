@@ -37,8 +37,6 @@ public class AntProgressCallback implements ProgressCallback {
 
     @Override
     public void startTask(String subTaskName) {
-        if (verbose) {
-            task.log(subTaskName, Project.MSG_VERBOSE);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

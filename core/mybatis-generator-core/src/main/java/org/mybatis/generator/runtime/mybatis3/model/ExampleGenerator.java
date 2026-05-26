@@ -17,11 +17,9 @@ package org.mybatis.generator.runtime.mybatis3.model;
 
 import static org.mybatis.generator.internal.util.JavaBeansUtil.getGetterMethodName;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-
 import org.mybatis.generator.api.FullyQualifiedTable;
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.CompilationUnit;
@@ -43,229 +41,127 @@ public class ExampleGenerator extends AbstractJavaGenerator {
 
     @Override
     public List<CompilationUnit> getCompilationUnits() {
-        FullyQualifiedTable table = introspectedTable.getFullyQualifiedTable();
-        progressCallback.startTask(getString("Progress.6", table.toString())); //$NON-NLS-1$
-
-        FullyQualifiedJavaType type = new FullyQualifiedJavaType(introspectedTable.getExampleType());
-        TopLevelClass topLevelClass = new TopLevelClass(type);
-        topLevelClass.setVisibility(JavaVisibility.PUBLIC);
-        commentGenerator.addJavaFileComment(topLevelClass);
-
-        // add default constructor
-        Method method = new Method(type.getShortName());
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setConstructor(true);
-        method.addBodyLine("oredCriteria = new ArrayList<>();"); //$NON-NLS-1$
-
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        // add field, getter, setter for orderby clause
-        Field field = new Field("orderByClause", FullyQualifiedJavaType.getStringInstance()); //$NON-NLS-1$
-        field.setVisibility(JavaVisibility.PROTECTED);
-        commentGenerator.addFieldAnnotation(field, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addField(field);
-
-        method = new Method("setOrderByClause"); //$NON-NLS-1$
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "orderByClause")); //$NON-NLS-1$
-        method.addBodyLine("this.orderByClause = orderByClause;"); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        method = new Method("getOrderByClause"); //$NON-NLS-1$
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setReturnType(FullyQualifiedJavaType.getStringInstance());
-        method.addBodyLine("return orderByClause;"); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        // add field, getter, setter for distinct
-        field = new Field("distinct", FullyQualifiedJavaType.getBooleanPrimitiveInstance()); //$NON-NLS-1$
-        field.setVisibility(JavaVisibility.PROTECTED);
-        commentGenerator.addFieldAnnotation(field, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addField(field);
-
-        method = new Method("setDistinct"); //$NON-NLS-1$
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.addParameter(
-                new Parameter(FullyQualifiedJavaType.getBooleanPrimitiveInstance(), "distinct")); //$NON-NLS-1$
-        method.addBodyLine("this.distinct = distinct;"); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        method = new Method("isDistinct"); //$NON-NLS-1$
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setReturnType(FullyQualifiedJavaType.getBooleanPrimitiveInstance());
-        method.addBodyLine("return distinct;"); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        // add field and methods for the list of ored criteria
-        FullyQualifiedJavaType fqjt = new FullyQualifiedJavaType("java.util.List<Criteria>"); //$NON-NLS-1$
-        field = new Field("oredCriteria", fqjt); //$NON-NLS-1$
-        field.setVisibility(JavaVisibility.PROTECTED);
-
-        commentGenerator.addFieldAnnotation(field, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addField(field);
-
-        method = new Method("getOredCriteria"); //$NON-NLS-1$
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setReturnType(fqjt);
-        method.addBodyLine("return oredCriteria;"); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        method = new Method("or"); //$NON-NLS-1$
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getCriteriaInstance(), "criteria")); //$NON-NLS-1$
-        method.addBodyLine("oredCriteria.add(criteria);"); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        method = new Method("or"); //$NON-NLS-1$
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setReturnType(FullyQualifiedJavaType.getCriteriaInstance());
-        method.addBodyLine("Criteria criteria = createCriteriaInternal();"); //$NON-NLS-1$
-        method.addBodyLine("oredCriteria.add(criteria);"); //$NON-NLS-1$
-        method.addBodyLine("return criteria;"); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        method = new Method("createCriteria"); //$NON-NLS-1$
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.setReturnType(FullyQualifiedJavaType.getCriteriaInstance());
-        method.addBodyLine("Criteria criteria = createCriteriaInternal();"); //$NON-NLS-1$
-        method.addBodyLine("if (oredCriteria.size() == 0) {"); //$NON-NLS-1$
-        method.addBodyLine("oredCriteria.add(criteria);"); //$NON-NLS-1$
-        method.addBodyLine("}"); //$NON-NLS-1$
-        method.addBodyLine("return criteria;"); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        method = new Method("createCriteriaInternal"); //$NON-NLS-1$
-        method.setVisibility(JavaVisibility.PROTECTED);
-        method.setReturnType(FullyQualifiedJavaType.getCriteriaInstance());
-        method.addBodyLine("Criteria criteria = new Criteria();"); //$NON-NLS-1$
-        method.addBodyLine("return criteria;"); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        method = new Method("clear"); //$NON-NLS-1$
-        method.setVisibility(JavaVisibility.PUBLIC);
-        method.addBodyLine("oredCriteria.clear();"); //$NON-NLS-1$
-        method.addBodyLine("orderByClause = null;"); //$NON-NLS-1$
-        method.addBodyLine("distinct = false;"); //$NON-NLS-1$
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, topLevelClass.getImportedTypes());
-        topLevelClass.addMethod(method);
-
-        // now generate the inner class that holds the AND conditions
-        topLevelClass.addInnerClass(getGeneratedCriteriaInnerClass(topLevelClass));
-
-        topLevelClass.addInnerClass(getCriteriaInnerClass(topLevelClass));
-
-        topLevelClass.addInnerClass(getCriterionInnerClass(topLevelClass));
-
-        List<CompilationUnit> answer = new ArrayList<>();
-        if (pluginAggregator.modelExampleClassGenerated(topLevelClass, introspectedTable)) {
-            answer.add(topLevelClass);
-        }
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private InnerClass getCriterionInnerClass(TopLevelClass topLevelClass) {
-        InnerClass answer = new InnerClass(new FullyQualifiedJavaType("Criterion")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        InnerClass answer = new InnerClass(new FullyQualifiedJavaType("Criterion"));
         answer.setVisibility(JavaVisibility.PUBLIC);
         answer.setStatic(true);
         commentGenerator.addClassAnnotation(answer, introspectedTable, topLevelClass.getImportedTypes());
-
-        Field field = new Field("condition", FullyQualifiedJavaType.getStringInstance()); //$NON-NLS-1$
+        //$NON-NLS-1$
+        Field field = new Field("condition", FullyQualifiedJavaType.getStringInstance());
         field.setVisibility(JavaVisibility.PRIVATE);
         answer.addField(field);
         answer.addMethod(getGetter(field));
-
-        field = new Field("value", FullyQualifiedJavaType.getObjectInstance()); //$NON-NLS-1$
+        //$NON-NLS-1$
+        field = new Field("value", FullyQualifiedJavaType.getObjectInstance());
         field.setVisibility(JavaVisibility.PRIVATE);
         answer.addField(field);
         answer.addMethod(getGetter(field));
-
-        field = new Field("secondValue", FullyQualifiedJavaType.getObjectInstance()); //$NON-NLS-1$
+        //$NON-NLS-1$
+        field = new Field("secondValue", FullyQualifiedJavaType.getObjectInstance());
         field.setVisibility(JavaVisibility.PRIVATE);
         answer.addField(field);
         answer.addMethod(getGetter(field));
-
-        field = new Field("noValue", FullyQualifiedJavaType.getBooleanPrimitiveInstance()); //$NON-NLS-1$
+        //$NON-NLS-1$
+        field = new Field("noValue", FullyQualifiedJavaType.getBooleanPrimitiveInstance());
         field.setVisibility(JavaVisibility.PRIVATE);
         answer.addField(field);
         answer.addMethod(getGetter(field));
-
-        field = new Field("singleValue", FullyQualifiedJavaType.getBooleanPrimitiveInstance()); //$NON-NLS-1$
+        //$NON-NLS-1$
+        field = new Field("singleValue", FullyQualifiedJavaType.getBooleanPrimitiveInstance());
         field.setVisibility(JavaVisibility.PRIVATE);
         answer.addField(field);
         answer.addMethod(getGetter(field));
-
-        field = new Field("betweenValue", FullyQualifiedJavaType.getBooleanPrimitiveInstance()); //$NON-NLS-1$
+        //$NON-NLS-1$
+        field = new Field("betweenValue", FullyQualifiedJavaType.getBooleanPrimitiveInstance());
         field.setVisibility(JavaVisibility.PRIVATE);
         answer.addField(field);
         answer.addMethod(getGetter(field));
-
-        field = new Field("listValue", FullyQualifiedJavaType.getBooleanPrimitiveInstance()); //$NON-NLS-1$
+        //$NON-NLS-1$
+        field = new Field("listValue", FullyQualifiedJavaType.getBooleanPrimitiveInstance());
         field.setVisibility(JavaVisibility.PRIVATE);
         answer.addField(field);
         answer.addMethod(getGetter(field));
-
-        field = new Field("typeHandler", FullyQualifiedJavaType.getStringInstance()); //$NON-NLS-1$
+        //$NON-NLS-1$
+        field = new Field("typeHandler", FullyQualifiedJavaType.getStringInstance());
         field.setVisibility(JavaVisibility.PRIVATE);
         answer.addField(field);
         answer.addMethod(getGetter(field));
-
-        Method method = new Method("Criterion"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        Method method = new Method("Criterion");
         method.setVisibility(JavaVisibility.PROTECTED);
         method.setConstructor(true);
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-        method.addBodyLine("super();"); //$NON-NLS-1$
-        method.addBodyLine("this.condition = condition;"); //$NON-NLS-1$
-        method.addBodyLine("this.typeHandler = null;"); //$NON-NLS-1$
-        method.addBodyLine("this.noValue = true;"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+        //$NON-NLS-1$
+        method.addBodyLine("super();");
+        //$NON-NLS-1$
+        method.addBodyLine("this.condition = condition;");
+        //$NON-NLS-1$
+        method.addBodyLine("this.typeHandler = null;");
+        //$NON-NLS-1$
+        method.addBodyLine("this.noValue = true;");
         answer.addMethod(method);
-
-        method = new Method("Criterion"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method = new Method("Criterion");
         method.setVisibility(JavaVisibility.PROTECTED);
         method.setConstructor(true);
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "typeHandler")); //$NON-NLS-1$
-        method.addBodyLine("super();"); //$NON-NLS-1$
-        method.addBodyLine("this.condition = condition;"); //$NON-NLS-1$
-        method.addBodyLine("this.value = value;"); //$NON-NLS-1$
-        method.addBodyLine("this.typeHandler = typeHandler;"); //$NON-NLS-1$
-        method.addBodyLine("if (value instanceof List<?>) {"); //$NON-NLS-1$
-        method.addBodyLine("this.listValue = true;"); //$NON-NLS-1$
-        method.addBodyLine("} else {"); //$NON-NLS-1$
-        method.addBodyLine("this.singleValue = true;"); //$NON-NLS-1$
-        method.addBodyLine("}"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "typeHandler"));
+        //$NON-NLS-1$
+        method.addBodyLine("super();");
+        //$NON-NLS-1$
+        method.addBodyLine("this.condition = condition;");
+        //$NON-NLS-1$
+        method.addBodyLine("this.value = value;");
+        //$NON-NLS-1$
+        method.addBodyLine("this.typeHandler = typeHandler;");
+        //$NON-NLS-1$
+        method.addBodyLine("if (value instanceof List<?>) {");
+        //$NON-NLS-1$
+        method.addBodyLine("this.listValue = true;");
+        //$NON-NLS-1$
+        method.addBodyLine("} else {");
+        //$NON-NLS-1$
+        method.addBodyLine("this.singleValue = true;");
+        //$NON-NLS-1$
+        method.addBodyLine("}");
         answer.addMethod(method);
-
         method = createCriterionConstructor();
-        method.addBodyLine("this(condition, value, null);"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addBodyLine("this(condition, value, null);");
         answer.addMethod(method);
-
         method = createCriterionConstructor();
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "secondValue")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "typeHandler")); //$NON-NLS-1$
-        method.addBodyLine("super();"); //$NON-NLS-1$
-        method.addBodyLine("this.condition = condition;"); //$NON-NLS-1$
-        method.addBodyLine("this.value = value;"); //$NON-NLS-1$
-        method.addBodyLine("this.secondValue = secondValue;"); //$NON-NLS-1$
-        method.addBodyLine("this.typeHandler = typeHandler;"); //$NON-NLS-1$
-        method.addBodyLine("this.betweenValue = true;"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "secondValue"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "typeHandler"));
+        //$NON-NLS-1$
+        method.addBodyLine("super();");
+        //$NON-NLS-1$
+        method.addBodyLine("this.condition = condition;");
+        //$NON-NLS-1$
+        method.addBodyLine("this.value = value;");
+        //$NON-NLS-1$
+        method.addBodyLine("this.secondValue = secondValue;");
+        //$NON-NLS-1$
+        method.addBodyLine("this.typeHandler = typeHandler;");
+        //$NON-NLS-1$
+        method.addBodyLine("this.betweenValue = true;");
         answer.addMethod(method);
-
         method = createCriterionConstructor();
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "secondValue")); //$NON-NLS-1$
-        method.addBodyLine("this(condition, value, secondValue, null);"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "secondValue"));
+        //$NON-NLS-1$
+        method.addBodyLine("this(condition, value, secondValue, null);");
         answer.addMethod(method);
-
         return answer;
     }
 
@@ -273,74 +169,76 @@ public class ExampleGenerator extends AbstractJavaGenerator {
         Method method = new Method(getGetterMethodName(field.getName(), field.getType()));
         method.setReturnType(field.getType());
         method.setVisibility(JavaVisibility.PUBLIC);
-        String s = "return " + field.getName() + ';'; //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        String s = "return " + field.getName() + ';';
         method.addBodyLine(s);
         return method;
     }
 
     private Method createCriterionConstructor() {
-        Method method = new Method("Criterion"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        Method method = new Method("Criterion");
         method.setVisibility(JavaVisibility.PROTECTED);
         method.setConstructor(true);
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value"));
         return method;
     }
 
     private InnerClass getCriteriaInnerClass(TopLevelClass topLevelClass) {
         InnerClass answer = new InnerClass(FullyQualifiedJavaType.getCriteriaInstance());
-
         answer.setVisibility(JavaVisibility.PUBLIC);
         answer.setStatic(true);
         answer.setSuperClass(FullyQualifiedJavaType.getGeneratedCriteriaInstance());
-
-        commentGenerator.addClassAnnotationAndMarkAsDoNotDelete(answer, introspectedTable,
-                topLevelClass.getImportedTypes());
-
-        Method method = new Method("Criteria"); //$NON-NLS-1$
+        commentGenerator.addClassAnnotationAndMarkAsDoNotDelete(answer, introspectedTable, topLevelClass.getImportedTypes());
+        //$NON-NLS-1$
+        Method method = new Method("Criteria");
         method.setVisibility(JavaVisibility.PROTECTED);
         method.setConstructor(true);
-        method.addBodyLine("super();"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addBodyLine("super();");
         answer.addMethod(method);
-
         return answer;
     }
 
     private InnerClass getGeneratedCriteriaInnerClass(TopLevelClass topLevelClass) {
         InnerClass answer = new InnerClass(FullyQualifiedJavaType.getGeneratedCriteriaInstance());
-
         answer.setVisibility(JavaVisibility.PROTECTED);
         answer.setStatic(true);
         answer.setAbstract(true);
         commentGenerator.addClassAnnotation(answer, introspectedTable, topLevelClass.getImportedTypes());
-
-        Method method = new Method("GeneratedCriteria"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        Method method = new Method("GeneratedCriteria");
         method.setVisibility(JavaVisibility.PROTECTED);
         method.setConstructor(true);
-        method.addBodyLine("super();"); //$NON-NLS-1$
-        method.addBodyLine("criteria = new ArrayList<>();"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addBodyLine("super();");
+        //$NON-NLS-1$
+        method.addBodyLine("criteria = new ArrayList<>();");
         answer.addMethod(method);
-
         List<String> criteriaLists = new ArrayList<>();
-        criteriaLists.add("criteria"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        criteriaLists.add("criteria");
         for (IntrospectedColumn introspectedColumn : introspectedTable.getNonBLOBColumns()) {
             if (introspectedColumn.getTypeHandler().isPresent()) {
                 String name = addTypeHandledObjectsAndMethods(introspectedColumn, method, answer);
                 criteriaLists.add(name);
             }
         }
-
         // now generate the isValid method
-        method = new Method("isValid"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method = new Method("isValid");
         method.setVisibility(JavaVisibility.PUBLIC);
         method.setReturnType(FullyQualifiedJavaType.getBooleanPrimitiveInstance());
         StringBuilder sb = new StringBuilder();
         Iterator<String> strIter = criteriaLists.iterator();
-        sb.append("return "); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("return ");
         sb.append(strIter.next());
-        sb.append(".size() > 0"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append(".size() > 0");
         if (!strIter.hasNext()) {
             sb.append(';');
         }
@@ -348,212 +246,281 @@ public class ExampleGenerator extends AbstractJavaGenerator {
         while (strIter.hasNext()) {
             sb.setLength(0);
             sb.append(indenter.javaIndent(1));
-            sb.append("|| "); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("|| ");
             sb.append(strIter.next());
-            sb.append(".size() > 0"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append(".size() > 0");
             if (!strIter.hasNext()) {
                 sb.append(';');
             }
             method.addBodyLine(sb.toString());
         }
         answer.addMethod(method);
-
         // now generate the getAllCriteria method
         if (criteriaLists.size() > 1) {
-            Field field = new Field("allCriteria", //$NON-NLS-1$
-                    new FullyQualifiedJavaType("List<Criterion>")); //$NON-NLS-1$
+            Field field = new //$NON-NLS-1$
+            Field(//$NON-NLS-1$
+            "allCriteria", //$NON-NLS-1$
+            new FullyQualifiedJavaType("List<Criterion>"));
             field.setVisibility(JavaVisibility.PROTECTED);
             answer.addField(field);
         }
-
-        method = new Method("getAllCriteria"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method = new Method("getAllCriteria");
         method.setVisibility(JavaVisibility.PUBLIC);
-        method.setReturnType(new FullyQualifiedJavaType("List<Criterion>")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.setReturnType(new FullyQualifiedJavaType("List<Criterion>"));
         if (criteriaLists.size() < 2) {
-            method.addBodyLine("return criteria;"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addBodyLine("return criteria;");
         } else {
-            method.addBodyLine("if (allCriteria == null) {"); //$NON-NLS-1$
-            method.addBodyLine("allCriteria = new ArrayList<>();"); //$NON-NLS-1$
-
+            //$NON-NLS-1$
+            method.addBodyLine("if (allCriteria == null) {");
+            //$NON-NLS-1$
+            method.addBodyLine("allCriteria = new ArrayList<>();");
             strIter = criteriaLists.iterator();
             while (strIter.hasNext()) {
-                method.addBodyLine(String.format("allCriteria.addAll(%s);", strIter.next())); //$NON-NLS-1$
+                //$NON-NLS-1$
+                method.addBodyLine(String.format("allCriteria.addAll(%s);", strIter.next()));
             }
-
-            method.addBodyLine("}"); //$NON-NLS-1$
-            method.addBodyLine("return allCriteria;"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addBodyLine("}");
+            //$NON-NLS-1$
+            method.addBodyLine("return allCriteria;");
         }
         answer.addMethod(method);
-
         // now we need to generate the methods that will be used in the SqlMap
         // to generate the dynamic where clause
         topLevelClass.addImportedType(FullyQualifiedJavaType.getNewListInstance());
         topLevelClass.addImportedType(FullyQualifiedJavaType.getNewArrayListInstance());
-
-        FullyQualifiedJavaType listOfCriterion =
-                new FullyQualifiedJavaType("java.util.List<Criterion>"); //$NON-NLS-1$
-        Field field = new Field("criteria", listOfCriterion); //$NON-NLS-1$
+        FullyQualifiedJavaType listOfCriterion = //$NON-NLS-1$
+        new FullyQualifiedJavaType("java.util.List<Criterion>");
+        //$NON-NLS-1$
+        Field field = new Field("criteria", listOfCriterion);
         field.setVisibility(JavaVisibility.PROTECTED);
         answer.addField(field);
-
         method = new Method(getGetterMethodName(field.getName(), field.getType()));
         method.setVisibility(JavaVisibility.PUBLIC);
         method.setReturnType(field.getType());
-        method.addBodyLine("return criteria;"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addBodyLine("return criteria;");
         answer.addMethod(method);
-
         // now add the methods for simplifying the individual field set methods
-        method = new Method("addCriterion"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method = new Method("addCriterion");
         method.setVisibility(JavaVisibility.PROTECTED);
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-        method.addBodyLine("if (condition == null) {"); //$NON-NLS-1$
-        method.addBodyLine("throw new RuntimeException(\"Value for condition cannot be null\");"); //$NON-NLS-1$
-        method.addBodyLine("}"); //$NON-NLS-1$
-        method.addBodyLine("criteria.add(new Criterion(condition));"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+        //$NON-NLS-1$
+        method.addBodyLine("if (condition == null) {");
+        //$NON-NLS-1$
+        method.addBodyLine("throw new RuntimeException(\"Value for condition cannot be null\");");
+        //$NON-NLS-1$
+        method.addBodyLine("}");
+        //$NON-NLS-1$
+        method.addBodyLine("criteria.add(new Criterion(condition));");
         if (criteriaLists.size() > 1) {
-            method.addBodyLine("allCriteria = null;"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addBodyLine("allCriteria = null;");
         }
         answer.addMethod(method);
-
-        method = new Method("addCriterion"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method = new Method("addCriterion");
         method.setVisibility(JavaVisibility.PROTECTED);
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property")); //$NON-NLS-1$
-        method.addBodyLine("if (value == null) {"); //$NON-NLS-1$
-        method.addBodyLine(
-                "throw new RuntimeException(\"Value for \" + property + \" cannot be null\");"); //$NON-NLS-1$
-        method.addBodyLine("}"); //$NON-NLS-1$
-        method.addBodyLine("criteria.add(new Criterion(condition, value));"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property"));
+        //$NON-NLS-1$
+        method.addBodyLine("if (value == null) {");
+        method.addBodyLine(//$NON-NLS-1$
+        "throw new RuntimeException(\"Value for \" + property + \" cannot be null\");");
+        //$NON-NLS-1$
+        method.addBodyLine("}");
+        //$NON-NLS-1$
+        method.addBodyLine("criteria.add(new Criterion(condition, value));");
         if (criteriaLists.size() > 1) {
-            method.addBodyLine("allCriteria = null;"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addBodyLine("allCriteria = null;");
         }
         answer.addMethod(method);
-
-        method = new Method("addCriterion"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method = new Method("addCriterion");
         method.setVisibility(JavaVisibility.PROTECTED);
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value1")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value2")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property")); //$NON-NLS-1$
-        method.addBodyLine("if (value1 == null || value2 == null) {"); //$NON-NLS-1$
-        method.addBodyLine(
-                "throw new RuntimeException(\"Between values for \" + property + \" cannot be null\");"); //$NON-NLS-1$
-        method.addBodyLine("}"); //$NON-NLS-1$
-        method.addBodyLine("criteria.add(new Criterion(condition, value1, value2));"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value1"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value2"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property"));
+        //$NON-NLS-1$
+        method.addBodyLine("if (value1 == null || value2 == null) {");
+        method.addBodyLine(//$NON-NLS-1$
+        "throw new RuntimeException(\"Between values for \" + property + \" cannot be null\");");
+        //$NON-NLS-1$
+        method.addBodyLine("}");
+        //$NON-NLS-1$
+        method.addBodyLine("criteria.add(new Criterion(condition, value1, value2));");
         if (criteriaLists.size() > 1) {
-            method.addBodyLine("allCriteria = null;"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addBodyLine("allCriteria = null;");
         }
         answer.addMethod(method);
-
-        FullyQualifiedJavaType listOfDates =
-                new FullyQualifiedJavaType("java.util.List<java.util.Date>"); //$NON-NLS-1$
-
+        FullyQualifiedJavaType listOfDates = //$NON-NLS-1$
+        new FullyQualifiedJavaType("java.util.List<java.util.Date>");
         if (introspectedTable.hasJDBCDateColumns()) {
             topLevelClass.addImportedType(FullyQualifiedJavaType.getDateInstance());
             topLevelClass.addImportedType(FullyQualifiedJavaType.getNewIteratorInstance());
-            method = new Method("addCriterionForJDBCDate"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method = new Method("addCriterionForJDBCDate");
             method.setVisibility(JavaVisibility.PROTECTED);
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property")); //$NON-NLS-1$
-            method.addBodyLine("if (value == null) {"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "throw new RuntimeException(\"Value for \" + property + \" cannot be null\");"); //$NON-NLS-1$
-            method.addBodyLine("}"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "addCriterion(condition, new java.sql.Date(value.getTime()), property);"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property"));
+            //$NON-NLS-1$
+            method.addBodyLine("if (value == null) {");
+            method.addBodyLine(//$NON-NLS-1$
+            "throw new RuntimeException(\"Value for \" + property + \" cannot be null\");");
+            //$NON-NLS-1$
+            method.addBodyLine("}");
+            method.addBodyLine(//$NON-NLS-1$
+            "addCriterion(condition, new java.sql.Date(value.getTime()), property);");
             answer.addMethod(method);
-
-            method = new Method("addCriterionForJDBCDate"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method = new Method("addCriterionForJDBCDate");
             method.setVisibility(JavaVisibility.PROTECTED);
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-            method.addParameter(new Parameter(listOfDates, "values")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property")); //$NON-NLS-1$
-            method.addBodyLine("if (values == null || values.size() == 0) {"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "throw new RuntimeException(\"Value list for \" + property + \"" //$NON-NLS-1$
-                    + " cannot be null or empty\");"); //$NON-NLS-1$
-            method.addBodyLine("}"); //$NON-NLS-1$
-            method.addBodyLine("List<java.sql.Date> dateList = new ArrayList<>();"); //$NON-NLS-1$
-            method.addBodyLine("Iterator<Date> iter = values.iterator();"); //$NON-NLS-1$
-            method.addBodyLine("while (iter.hasNext()) {"); //$NON-NLS-1$
-            method.addBodyLine("dateList.add(new java.sql.Date(iter.next().getTime()));"); //$NON-NLS-1$
-            method.addBodyLine("}"); //$NON-NLS-1$
-            method.addBodyLine("addCriterion(condition, dateList, property);"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(listOfDates, "values"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property"));
+            //$NON-NLS-1$
+            method.addBodyLine("if (values == null || values.size() == 0) {");
+            method.addBodyLine(//$NON-NLS-1$
+            "throw new RuntimeException(\"Value list for \" + property + \"" + //$NON-NLS-1$
+            " cannot be null or empty\");");
+            //$NON-NLS-1$
+            method.addBodyLine("}");
+            //$NON-NLS-1$
+            method.addBodyLine("List<java.sql.Date> dateList = new ArrayList<>();");
+            //$NON-NLS-1$
+            method.addBodyLine("Iterator<Date> iter = values.iterator();");
+            //$NON-NLS-1$
+            method.addBodyLine("while (iter.hasNext()) {");
+            //$NON-NLS-1$
+            method.addBodyLine("dateList.add(new java.sql.Date(iter.next().getTime()));");
+            //$NON-NLS-1$
+            method.addBodyLine("}");
+            //$NON-NLS-1$
+            method.addBodyLine("addCriterion(condition, dateList, property);");
             answer.addMethod(method);
-
-            method = new Method("addCriterionForJDBCDate"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method = new Method("addCriterionForJDBCDate");
             method.setVisibility(JavaVisibility.PROTECTED);
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value1")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value2")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property")); //$NON-NLS-1$
-            method.addBodyLine("if (value1 == null || value2 == null) {"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "throw new RuntimeException(\"Between values for \" + property + \"" //$NON-NLS-1$
-                    + " cannot be null\");"); //$NON-NLS-1$
-            method.addBodyLine("}"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "addCriterion(condition, new java.sql.Date(value1.getTime())," //$NON-NLS-1$
-                    + " new java.sql.Date(value2.getTime()), property);"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value1"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value2"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property"));
+            //$NON-NLS-1$
+            method.addBodyLine("if (value1 == null || value2 == null) {");
+            method.addBodyLine(//$NON-NLS-1$
+            "throw new RuntimeException(\"Between values for \" + property + \"" + //$NON-NLS-1$
+            " cannot be null\");");
+            //$NON-NLS-1$
+            method.addBodyLine("}");
+            method.addBodyLine(//$NON-NLS-1$
+            "addCriterion(condition, new java.sql.Date(value1.getTime())," + //$NON-NLS-1$
+            " new java.sql.Date(value2.getTime()), property);");
             answer.addMethod(method);
         }
-
         if (introspectedTable.hasJDBCTimeColumns()) {
             topLevelClass.addImportedType(FullyQualifiedJavaType.getDateInstance());
             topLevelClass.addImportedType(FullyQualifiedJavaType.getNewIteratorInstance());
-            method = new Method("addCriterionForJDBCTime"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method = new Method("addCriterionForJDBCTime");
             method.setVisibility(JavaVisibility.PROTECTED);
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property")); //$NON-NLS-1$
-            method.addBodyLine("if (value == null) {"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "throw new RuntimeException(\"Value for \" + property + \" cannot be null\");"); //$NON-NLS-1$
-            method.addBodyLine("}"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "addCriterion(condition, new java.sql.Time(value.getTime()), property);"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property"));
+            //$NON-NLS-1$
+            method.addBodyLine("if (value == null) {");
+            method.addBodyLine(//$NON-NLS-1$
+            "throw new RuntimeException(\"Value for \" + property + \" cannot be null\");");
+            //$NON-NLS-1$
+            method.addBodyLine("}");
+            method.addBodyLine(//$NON-NLS-1$
+            "addCriterion(condition, new java.sql.Time(value.getTime()), property);");
             answer.addMethod(method);
-
-            method = new Method("addCriterionForJDBCTime"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method = new Method("addCriterionForJDBCTime");
             method.setVisibility(JavaVisibility.PROTECTED);
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-            method.addParameter(new Parameter(listOfDates, "values")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property")); //$NON-NLS-1$
-            method.addBodyLine("if (values == null || values.size() == 0) {"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "throw new RuntimeException(\"Value list for \" + property + \"" //$NON-NLS-1$
-                    + " cannot be null or empty\");"); //$NON-NLS-1$
-            method.addBodyLine("}"); //$NON-NLS-1$
-            method.addBodyLine("List<java.sql.Time> timeList = new ArrayList<>();"); //$NON-NLS-1$
-            method.addBodyLine("Iterator<Date> iter = values.iterator();"); //$NON-NLS-1$
-            method.addBodyLine("while (iter.hasNext()) {"); //$NON-NLS-1$
-            method.addBodyLine("timeList.add(new java.sql.Time(iter.next().getTime()));"); //$NON-NLS-1$
-            method.addBodyLine("}"); //$NON-NLS-1$
-            method.addBodyLine("addCriterion(condition, timeList, property);"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(listOfDates, "values"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property"));
+            //$NON-NLS-1$
+            method.addBodyLine("if (values == null || values.size() == 0) {");
+            method.addBodyLine(//$NON-NLS-1$
+            "throw new RuntimeException(\"Value list for \" + property + \"" + //$NON-NLS-1$
+            " cannot be null or empty\");");
+            //$NON-NLS-1$
+            method.addBodyLine("}");
+            //$NON-NLS-1$
+            method.addBodyLine("List<java.sql.Time> timeList = new ArrayList<>();");
+            //$NON-NLS-1$
+            method.addBodyLine("Iterator<Date> iter = values.iterator();");
+            //$NON-NLS-1$
+            method.addBodyLine("while (iter.hasNext()) {");
+            //$NON-NLS-1$
+            method.addBodyLine("timeList.add(new java.sql.Time(iter.next().getTime()));");
+            //$NON-NLS-1$
+            method.addBodyLine("}");
+            //$NON-NLS-1$
+            method.addBodyLine("addCriterion(condition, timeList, property);");
             answer.addMethod(method);
-
-            method = new Method("addCriterionForJDBCTime"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method = new Method("addCriterionForJDBCTime");
             method.setVisibility(JavaVisibility.PROTECTED);
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value1")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value2")); //$NON-NLS-1$
-            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property")); //$NON-NLS-1$
-            method.addBodyLine("if (value1 == null || value2 == null) {"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "throw new RuntimeException(\"Between values for \" + property + \"" //$NON-NLS-1$
-                    + " cannot be null\");"); //$NON-NLS-1$
-            method.addBodyLine("}"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "addCriterion(condition, new java.sql.Time(value1.getTime())," //$NON-NLS-1$
-                    + " new java.sql.Time(value2.getTime()), property);"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value1"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getDateInstance(), "value2"));
+            //$NON-NLS-1$
+            method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property"));
+            //$NON-NLS-1$
+            method.addBodyLine("if (value1 == null || value2 == null) {");
+            method.addBodyLine(//$NON-NLS-1$
+            "throw new RuntimeException(\"Between values for \" + property + \"" + //$NON-NLS-1$
+            " cannot be null\");");
+            //$NON-NLS-1$
+            method.addBodyLine("}");
+            method.addBodyLine(//$NON-NLS-1$
+            "addCriterion(condition, new java.sql.Time(value1.getTime())," + //$NON-NLS-1$
+            " new java.sql.Time(value2.getTime()), property);");
             answer.addMethod(method);
         }
-
         for (IntrospectedColumn introspectedColumn : introspectedTable.getNonBLOBColumns()) {
             topLevelClass.addImportedType(introspectedColumn.getFullyQualifiedJavaType());
-
             // here we need to add the individual methods for setting the
             // conditions for a field
             answer.addMethod(getSetNullMethod(introspectedColumn));
@@ -564,84 +531,93 @@ public class ExampleGenerator extends AbstractJavaGenerator {
             answer.addMethod(getSetGreaterThenOrEqualMethod(introspectedColumn));
             answer.addMethod(getSetLessThanMethod(introspectedColumn));
             answer.addMethod(getSetLessThanOrEqualMethod(introspectedColumn));
-
             if (introspectedColumn.isJdbcCharacterColumn()) {
                 answer.addMethod(getSetLikeMethod(introspectedColumn));
                 answer.addMethod(getSetNotLikeMethod(introspectedColumn));
             }
-
             answer.addMethod(getSetInOrNotInMethod(introspectedColumn, true));
             answer.addMethod(getSetInOrNotInMethod(introspectedColumn, false));
             answer.addMethod(getSetBetweenOrNotBetweenMethod(introspectedColumn, true));
             answer.addMethod(getSetBetweenOrNotBetweenMethod(introspectedColumn, false));
         }
-
         return answer;
     }
 
     private Method getSetNullMethod(IntrospectedColumn introspectedColumn) {
-        return getNoValueMethod(introspectedColumn, "IsNull", "is null"); //$NON-NLS-1$ //$NON-NLS-2$
+        //$NON-NLS-1$ //$NON-NLS-2$
+        return getNoValueMethod(introspectedColumn, "IsNull", "is null");
     }
 
     private Method getSetNotNullMethod(IntrospectedColumn introspectedColumn) {
-        return getNoValueMethod(introspectedColumn, "IsNotNull", "is not null"); //$NON-NLS-1$ //$NON-NLS-2$
+        //$NON-NLS-1$ //$NON-NLS-2$
+        return getNoValueMethod(introspectedColumn, "IsNotNull", "is not null");
     }
 
     private Method getSetEqualMethod(IntrospectedColumn introspectedColumn) {
-        return getSingleValueMethod(introspectedColumn, "EqualTo", "="); //$NON-NLS-1$ //$NON-NLS-2$
+        //$NON-NLS-1$ //$NON-NLS-2$
+        return getSingleValueMethod(introspectedColumn, "EqualTo", "=");
     }
 
     private Method getSetNotEqualMethod(IntrospectedColumn introspectedColumn) {
-        return getSingleValueMethod(introspectedColumn, "NotEqualTo", "<>"); //$NON-NLS-1$ //$NON-NLS-2$
+        //$NON-NLS-1$ //$NON-NLS-2$
+        return getSingleValueMethod(introspectedColumn, "NotEqualTo", "<>");
     }
 
     private Method getSetGreaterThanMethod(IntrospectedColumn introspectedColumn) {
-        return getSingleValueMethod(introspectedColumn, "GreaterThan", ">"); //$NON-NLS-1$ //$NON-NLS-2$
+        //$NON-NLS-1$ //$NON-NLS-2$
+        return getSingleValueMethod(introspectedColumn, "GreaterThan", ">");
     }
 
     private Method getSetGreaterThenOrEqualMethod(IntrospectedColumn introspectedColumn) {
-        return getSingleValueMethod(introspectedColumn,"GreaterThanOrEqualTo", ">="); //$NON-NLS-1$ //$NON-NLS-2$
+        //$NON-NLS-1$ //$NON-NLS-2$
+        return getSingleValueMethod(introspectedColumn, "GreaterThanOrEqualTo", ">=");
     }
 
     private Method getSetLessThanMethod(IntrospectedColumn introspectedColumn) {
-        return getSingleValueMethod(introspectedColumn, "LessThan", "<"); //$NON-NLS-1$ //$NON-NLS-2$
+        //$NON-NLS-1$ //$NON-NLS-2$
+        return getSingleValueMethod(introspectedColumn, "LessThan", "<");
     }
 
     private Method getSetLessThanOrEqualMethod(IntrospectedColumn introspectedColumn) {
-        return getSingleValueMethod(introspectedColumn,"LessThanOrEqualTo", "<="); //$NON-NLS-1$ //$NON-NLS-2$
+        //$NON-NLS-1$ //$NON-NLS-2$
+        return getSingleValueMethod(introspectedColumn, "LessThanOrEqualTo", "<=");
     }
 
     private Method getSetLikeMethod(IntrospectedColumn introspectedColumn) {
-        return getSingleValueMethod(introspectedColumn, "Like", "like"); //$NON-NLS-1$ //$NON-NLS-2$
+        //$NON-NLS-1$ //$NON-NLS-2$
+        return getSingleValueMethod(introspectedColumn, "Like", "like");
     }
 
     private Method getSetNotLikeMethod(IntrospectedColumn introspectedColumn) {
-        return getSingleValueMethod(introspectedColumn, "NotLike", "not like"); //$NON-NLS-1$ //$NON-NLS-2$
+        //$NON-NLS-1$ //$NON-NLS-2$
+        return getSingleValueMethod(introspectedColumn, "NotLike", "not like");
     }
 
     private Method getSingleValueMethod(IntrospectedColumn introspectedColumn, String nameFragment, String operator) {
-
         StringBuilder sb = new StringBuilder();
         sb.append(initializeAndMethodName(introspectedColumn));
         sb.append(nameFragment);
-
         Method method = new Method(sb.toString());
         method.setVisibility(JavaVisibility.PUBLIC);
-        method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(), "value")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(), "value"));
         method.setReturnType(FullyQualifiedJavaType.getCriteriaInstance());
-
         sb.setLength(0);
         sb.append(initializeAddLine(introspectedColumn));
         sb.append(' ');
         sb.append(operator);
-        sb.append("\", "); //$NON-NLS-1$
-        sb.append("value"); //$NON-NLS-1$
-        sb.append(", \""); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("\", ");
+        //$NON-NLS-1$
+        sb.append("value");
+        //$NON-NLS-1$
+        sb.append(", \"");
         sb.append(introspectedColumn.getJavaProperty());
-        sb.append("\");"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("\");");
         method.addBodyLine(sb.toString());
-        method.addBodyLine("return (Criteria) this;"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        method.addBodyLine("return (Criteria) this;");
         return method;
     }
 
@@ -649,25 +625,30 @@ public class ExampleGenerator extends AbstractJavaGenerator {
         StringBuilder sb = new StringBuilder();
         sb.append(introspectedColumn.getJavaProperty());
         sb.setCharAt(0, Character.toUpperCase(sb.charAt(0)));
-        sb.insert(0, "and"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.insert(0, "and");
         return sb.toString();
     }
 
     private String initializeAddLine(IntrospectedColumn introspectedColumn) {
         StringBuilder sb = new StringBuilder();
         if (introspectedColumn.isJDBCDateColumn()) {
-            sb.append("addCriterionForJDBCDate(\""); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("addCriterionForJDBCDate(\"");
         } else if (introspectedColumn.isJDBCTimeColumn()) {
-            sb.append("addCriterionForJDBCTime(\""); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("addCriterionForJDBCTime(\"");
         } else if (introspectedColumn.getTypeHandler().isPresent()) {
-            sb.append("add"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("add");
             sb.append(introspectedColumn.getJavaProperty());
             sb.setCharAt(3, Character.toUpperCase(sb.charAt(3)));
-            sb.append("Criterion(\""); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("Criterion(\"");
         } else {
-            sb.append("addCriterion(\""); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("addCriterion(\"");
         }
-
         sb.append(MyBatis3FormattingUtilities.getAliasedActualColumnName(introspectedColumn));
         return sb.toString();
     }
@@ -680,37 +661,44 @@ public class ExampleGenerator extends AbstractJavaGenerator {
      * @return a generated method for the between or not between method
      */
     private Method getSetBetweenOrNotBetweenMethod(IntrospectedColumn introspectedColumn, boolean betweenMethod) {
-
         StringBuilder sb = new StringBuilder();
         sb.append(initializeAndMethodName(introspectedColumn));
         if (betweenMethod) {
-            sb.append("Between"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("Between");
         } else {
-            sb.append("NotBetween"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("NotBetween");
         }
         Method method = new Method(sb.toString());
         method.setVisibility(JavaVisibility.PUBLIC);
         FullyQualifiedJavaType type = introspectedColumn.getFullyQualifiedJavaType();
-
-        method.addParameter(new Parameter(type, "value1")); //$NON-NLS-1$
-        method.addParameter(new Parameter(type, "value2")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(type, "value1"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(type, "value2"));
         method.setReturnType(FullyQualifiedJavaType.getCriteriaInstance());
-
         sb.setLength(0);
         sb.append(initializeAddLine(introspectedColumn));
         if (betweenMethod) {
-            sb.append(" between"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append(" between");
         } else {
-            sb.append(" not between"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append(" not between");
         }
-        sb.append("\", "); //$NON-NLS-1$
-        sb.append("value1, value2"); //$NON-NLS-1$
-        sb.append(", \""); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("\", ");
+        //$NON-NLS-1$
+        sb.append("value1, value2");
+        //$NON-NLS-1$
+        sb.append(", \"");
         sb.append(introspectedColumn.getJavaProperty());
-        sb.append("\");"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("\");");
         method.addBodyLine(sb.toString());
-        method.addBodyLine("return (Criteria) this;"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        method.addBodyLine("return (Criteria) this;");
         return method;
     }
 
@@ -727,9 +715,11 @@ public class ExampleGenerator extends AbstractJavaGenerator {
         StringBuilder sb = new StringBuilder();
         sb.append(initializeAndMethodName(introspectedColumn));
         if (inMethod) {
-            sb.append("In"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("In");
         } else {
-            sb.append("NotIn"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("NotIn");
         }
         Method method = new Method(sb.toString());
         method.setVisibility(JavaVisibility.PUBLIC);
@@ -739,23 +729,26 @@ public class ExampleGenerator extends AbstractJavaGenerator {
         } else {
             type.addTypeArgument(introspectedColumn.getFullyQualifiedJavaType());
         }
-
-        method.addParameter(new Parameter(type, "values")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(type, "values"));
         method.setReturnType(FullyQualifiedJavaType.getCriteriaInstance());
-
         sb.setLength(0);
         sb.append(initializeAddLine(introspectedColumn));
         if (inMethod) {
-            sb.append(" in"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append(" in");
         } else {
-            sb.append(" not in"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append(" not in");
         }
-        sb.append("\", values, \""); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("\", values, \"");
         sb.append(introspectedColumn.getJavaProperty());
-        sb.append("\");"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("\");");
         method.addBodyLine(sb.toString());
-        method.addBodyLine("return (Criteria) this;"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        method.addBodyLine("return (Criteria) this;");
         return method;
     }
 
@@ -764,19 +757,19 @@ public class ExampleGenerator extends AbstractJavaGenerator {
         sb.append(initializeAndMethodName(introspectedColumn));
         sb.append(nameFragment);
         Method method = new Method(sb.toString());
-
         method.setVisibility(JavaVisibility.PUBLIC);
         method.setReturnType(FullyQualifiedJavaType.getCriteriaInstance());
-
         sb.setLength(0);
-        sb.append("addCriterion(\""); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("addCriterion(\"");
         sb.append(MyBatis3FormattingUtilities.getAliasedActualColumnName(introspectedColumn));
         sb.append(' ');
         sb.append(operator);
-        sb.append("\");"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("\");");
         method.addBodyLine(sb.toString());
-        method.addBodyLine("return (Criteria) this;"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        method.addBodyLine("return (Criteria) this;");
         return method;
     }
 
@@ -789,95 +782,107 @@ public class ExampleGenerator extends AbstractJavaGenerator {
      * @param innerClass the enclosing class
      * @return the name of the List added to the class by this method
      */
-    private String addTypeHandledObjectsAndMethods(IntrospectedColumn introspectedColumn, Method constructor,
-                                                   InnerClass innerClass) {
+    private String addTypeHandledObjectsAndMethods(IntrospectedColumn introspectedColumn, Method constructor, InnerClass innerClass) {
         StringBuilder sb = new StringBuilder();
-
         // add new private field and public accessor in the class
         sb.setLength(0);
         sb.append(introspectedColumn.getJavaProperty());
-        sb.append("Criteria"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("Criteria");
         String answer = sb.toString();
-
-        Field field = new Field(answer, new FullyQualifiedJavaType("java.util.List<Criterion>")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        Field field = new Field(answer, new FullyQualifiedJavaType("java.util.List<Criterion>"));
         field.setVisibility(JavaVisibility.PROTECTED);
         innerClass.addField(field);
-
         Method method = new Method(getGetterMethodName(field.getName(), field.getType()));
         method.setVisibility(JavaVisibility.PUBLIC);
         method.setReturnType(field.getType());
-        sb.insert(0, "return "); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.insert(0, "return ");
         sb.append(';');
         method.addBodyLine(sb.toString());
         innerClass.addMethod(method);
-
         // add constructor initialization
         sb.setLength(0);
         sb.append(field.getName());
-        sb.append(" = new ArrayList<>();"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append(" = new ArrayList<>();");
         constructor.addBodyLine(sb.toString());
-
         // now add the methods for simplifying the individual field set methods
         sb.setLength(0);
-        sb.append("add"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("add");
         sb.append(introspectedColumn.getJavaProperty());
         sb.setCharAt(3, Character.toUpperCase(sb.charAt(3)));
-        sb.append("Criterion"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("Criterion");
         method = new Method(sb.toString());
         method.setVisibility(JavaVisibility.PROTECTED);
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property")); //$NON-NLS-1$
-        method.addBodyLine("if (value == null) {"); //$NON-NLS-1$
-        method.addBodyLine(
-                "throw new RuntimeException(\"Value for \" + property + \" cannot be null\");"); //$NON-NLS-1$
-        method.addBodyLine("}"); //$NON-NLS-1$
-
-        method.addBodyLine(
-                String.format("%s.add(new Criterion(condition, value, \"%s\"));", //$NON-NLS-1$
-                        field.getName(), introspectedColumn.getTypeHandler().orElseThrow()));
-        method.addBodyLine("allCriteria = null;"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getObjectInstance(), "value"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property"));
+        //$NON-NLS-1$
+        method.addBodyLine("if (value == null) {");
+        method.addBodyLine(//$NON-NLS-1$
+        "throw new RuntimeException(\"Value for \" + property + \" cannot be null\");");
+        //$NON-NLS-1$
+        method.addBodyLine("}");
+        method.addBodyLine(//$NON-NLS-1$
+        String.//$NON-NLS-1$
+        format(//$NON-NLS-1$
+        "%s.add(new Criterion(condition, value, \"%s\"));", field.getName(), introspectedColumn.getTypeHandler().orElseThrow()));
+        //$NON-NLS-1$
+        method.addBodyLine("allCriteria = null;");
         innerClass.addMethod(method);
-
         sb.setLength(0);
-        sb.append("add"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        sb.append("add");
         sb.append(introspectedColumn.getJavaProperty());
         sb.setCharAt(3, Character.toUpperCase(sb.charAt(3)));
-        sb.append("Criterion"); //$NON-NLS-1$
-
+        //$NON-NLS-1$
+        sb.append("Criterion");
         method = new Method(sb.toString());
         method.setVisibility(JavaVisibility.PROTECTED);
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition")); //$NON-NLS-1$
-        method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(), "value1")); //$NON-NLS-1$
-        method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(), "value2")); //$NON-NLS-1$
-        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "condition"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(), "value1"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(introspectedColumn.getFullyQualifiedJavaType(), "value2"));
+        //$NON-NLS-1$
+        method.addParameter(new Parameter(FullyQualifiedJavaType.getStringInstance(), "property"));
         if (!introspectedColumn.getFullyQualifiedJavaType().isPrimitive()) {
-            method.addBodyLine("if (value1 == null || value2 == null) {"); //$NON-NLS-1$
-            method.addBodyLine(
-                    "throw new RuntimeException(\"Between values for \" + property + \"" //$NON-NLS-1$
-                    + " cannot be null\");"); //$NON-NLS-1$
-            method.addBodyLine("}"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            method.addBodyLine("if (value1 == null || value2 == null) {");
+            method.addBodyLine(//$NON-NLS-1$
+            "throw new RuntimeException(\"Between values for \" + property + \"" + //$NON-NLS-1$
+            " cannot be null\");");
+            //$NON-NLS-1$
+            method.addBodyLine("}");
         }
-
-        method.addBodyLine(
-                String.format("%s.add(new Criterion(condition, value1, value2, \"%s\"));", //$NON-NLS-1$
-                        field.getName(), introspectedColumn.getTypeHandler().orElseThrow()));
-
-        method.addBodyLine("allCriteria = null;"); //$NON-NLS-1$
+        method.addBodyLine(//$NON-NLS-1$
+        String.//$NON-NLS-1$
+        format(//$NON-NLS-1$
+        "%s.add(new Criterion(condition, value1, value2, \"%s\"));", field.getName(), introspectedColumn.getTypeHandler().orElseThrow()));
+        //$NON-NLS-1$
+        method.addBodyLine("allCriteria = null;");
         innerClass.addMethod(method);
-
         return answer;
     }
 
     public static class Builder extends AbstractJavaGenerator.AbstractJavaGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ExampleGenerator build() {
-            return new ExampleGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

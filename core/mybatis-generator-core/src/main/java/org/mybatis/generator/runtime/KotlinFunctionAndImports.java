@@ -16,12 +16,10 @@
 package org.mybatis.generator.runtime;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.KotlinArg;
 import org.mybatis.generator.api.dom.kotlin.KotlinFunction;
@@ -30,6 +28,7 @@ import org.mybatis.generator.exception.InternalException;
 public class KotlinFunctionAndImports {
 
     private final KotlinFunction function;
+
     private final Set<String> imports;
 
     private KotlinFunctionAndImports(Builder builder) {
@@ -38,60 +37,46 @@ public class KotlinFunctionAndImports {
     }
 
     public KotlinFunction getFunction() {
-        return function;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder withFunction(KotlinFunction function) {
-        return new Builder().withFunction(function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable KotlinFunction function;
+
+        @Nullable
+        private KotlinFunction function;
+
         private final Set<String> imports = new HashSet<>();
 
         public Builder withFunction(KotlinFunction function) {
-            this.function = function;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImport(String im) {
-            this.imports.add(im);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImports(Set<String> imports) {
-            this.imports.addAll(imports);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withExtraFunctionParts(KotlinFunctionParts kotlinFunctionParts) {
-            if (function == null) {
-                throw new InternalException(getString("RuntimeError.30")); //$NON-NLS-1$
-            }
-
-            for (KotlinArg argument : kotlinFunctionParts.getArguments()) {
-                function.addArgument(argument);
-            }
-
-            for (String annotation : kotlinFunctionParts.getAnnotations()) {
-                function.addAnnotation(annotation);
-            }
-
-            function.addCodeLines(kotlinFunctionParts.getCodeLines());
-            imports.addAll(kotlinFunctionParts.getImports());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public KotlinFunctionAndImports build() {
-            return new KotlinFunctionAndImports(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<KotlinFunctionAndImports> buildOptional() {
-            return Optional.of(build());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

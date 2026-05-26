@@ -17,49 +17,63 @@ package org.mybatis.generator.api.dom.java;
 
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringTokenizer;
 import java.util.stream.Collectors;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.exception.TypeParsingException;
 
 public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType> {
 
-    private static final String JAVA_LANG = "java.lang"; //$NON-NLS-1$
+    //$NON-NLS-1$
+    private static final String JAVA_LANG = "java.lang";
 
-    private static @Nullable FullyQualifiedJavaType intInstance = null;
+    @Nullable
+    private static FullyQualifiedJavaType intInstance = null;
 
-    private static @Nullable FullyQualifiedJavaType stringInstance = null;
+    @Nullable
+    private static FullyQualifiedJavaType stringInstance = null;
 
-    private static @Nullable FullyQualifiedJavaType booleanPrimitiveInstance = null;
+    @Nullable
+    private static FullyQualifiedJavaType booleanPrimitiveInstance = null;
 
-    private static @Nullable FullyQualifiedJavaType objectInstance = null;
+    @Nullable
+    private static FullyQualifiedJavaType objectInstance = null;
 
-    private static @Nullable FullyQualifiedJavaType dateInstance = null;
+    @Nullable
+    private static FullyQualifiedJavaType dateInstance = null;
 
-    private static @Nullable FullyQualifiedJavaType criteriaInstance = null;
+    @Nullable
+    private static FullyQualifiedJavaType criteriaInstance = null;
 
-    private static @Nullable FullyQualifiedJavaType generatedCriteriaInstance = null;
+    @Nullable
+    private static FullyQualifiedJavaType generatedCriteriaInstance = null;
 
-    /** The short name without any generic arguments. */
-    private String baseShortName = ""; //$NON-NLS-1$
+    /**
+     * The short name without any generic arguments.
+     */
+    //$NON-NLS-1$
+    private String baseShortName = "";
 
-    /** The fully qualified name without any generic arguments. */
-    private String baseQualifiedName = ""; //$NON-NLS-1$
+    /**
+     * The fully qualified name without any generic arguments.
+     */
+    //$NON-NLS-1$
+    private String baseQualifiedName = "";
 
     private boolean explicitlyImported;
 
-    private String packageName = ""; //$NON-NLS-1$
+    //$NON-NLS-1$
+    private String packageName = "";
 
     private boolean primitive;
 
     private boolean isArray;
 
-    private @Nullable PrimitiveTypeWrapper primitiveTypeWrapper;
+    @Nullable
+    private PrimitiveTypeWrapper primitiveTypeWrapper;
 
     private final List<FullyQualifiedJavaType> typeArguments;
 
@@ -83,7 +97,7 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
     }
 
     public boolean isExplicitlyImported() {
-        return explicitlyImported;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,19 +106,11 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
      * @return Returns the fullyQualifiedName.
      */
     public String getFullyQualifiedName() {
-        String s = getFullyQualifiedNameWithoutTypeParameters();
-
-        if (typeArguments.isEmpty()) {
-            return s;
-        } else {
-            return typeArguments.stream()
-                    .map(FullyQualifiedJavaType::getFullyQualifiedName)
-                    .collect(Collectors.joining(", ", s + "<", ">")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFullyQualifiedNameWithoutTypeParameters() {
-        return calculateBaseType(baseQualifiedName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +119,7 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
      * @return the fully qualified name that should be imported. Does not include the wildcard bounds.
      */
     public String getImportName() {
-        return baseQualifiedName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,22 +129,7 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
      * @return the import list
      */
     public List<String> getImportList() {
-        List<String> answer = new ArrayList<>();
-        if (isExplicitlyImported()) {
-            int index = baseShortName.indexOf('.');
-            if (index == -1) {
-                answer.add(calculateActualImport(baseQualifiedName));
-            } else {
-                // an inner class is specified, only import the top
-                // level class
-                String sb = packageName + '.' + calculateActualImport(baseShortName.substring(0, index));
-                answer.add(sb);
-            }
-        }
-
-        typeArguments.forEach(t -> answer.addAll(t.getImportList()));
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String calculateActualImport(String name) {
@@ -153,23 +144,15 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
     }
 
     public String getPackageName() {
-        return packageName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getShortName() {
-        String s = getShortNameWithoutTypeArguments();
-
-        if (typeArguments.isEmpty()) {
-            return s;
-        } else {
-            return typeArguments.stream()
-                    .map(FullyQualifiedJavaType::getShortName)
-                    .collect(Collectors.joining(", ", s + "<", ">")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getShortNameWithoutTypeArguments() {
-        return calculateBaseType(baseShortName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String calculateBaseType(String name) {
@@ -178,11 +161,12 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
             sb.append('?');
             if (boundedWildcard) {
                 if (extendsBoundedWildcard) {
-                    sb.append(" extends "); //$NON-NLS-1$
+                    //$NON-NLS-1$
+                    sb.append(" extends ");
                 } else {
-                    sb.append(" super "); //$NON-NLS-1$
+                    //$NON-NLS-1$
+                    sb.append(" super ");
                 }
-
                 sb.append(name);
             }
         } else {
@@ -193,122 +177,98 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (!(obj instanceof FullyQualifiedJavaType other)) {
-            return false;
-        }
-
-        return getFullyQualifiedName().equals(other.getFullyQualifiedName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return getFullyQualifiedName().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getFullyQualifiedName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isPrimitive() {
-        return primitive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PrimitiveTypeWrapper getPrimitiveTypeWrapper() {
-        return Objects.requireNonNull(primitiveTypeWrapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getIntInstance() {
-        if (intInstance == null) {
-            intInstance = new FullyQualifiedJavaType("int"); //$NON-NLS-1$
-        }
-
-        return intInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getNewListInstance() {
-        // always return a new instance because the type may be parameterized
-        return new FullyQualifiedJavaType("java.util.List"); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getNewHashMapInstance() {
-        // always return a new instance because the type may be parameterized
-        return new FullyQualifiedJavaType("java.util.HashMap"); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getNewArrayListInstance() {
-        // always return a new instance because the type may be parameterized
-        return new FullyQualifiedJavaType("java.util.ArrayList"); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getNewIteratorInstance() {
-        // always return a new instance because the type may be parameterized
-        return new FullyQualifiedJavaType("java.util.Iterator"); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getStringInstance() {
-        stringInstance = Objects.requireNonNullElseGet(stringInstance,
-                () -> new FullyQualifiedJavaType("java.lang.String")); //$NON-NLS-1$
-        return stringInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getBooleanPrimitiveInstance() {
-        booleanPrimitiveInstance = Objects.requireNonNullElseGet(booleanPrimitiveInstance,
-                () -> new FullyQualifiedJavaType("boolean")); //$NON-NLS-1$
-        return booleanPrimitiveInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getObjectInstance() {
-        objectInstance = Objects.requireNonNullElseGet(objectInstance,
-                () -> new FullyQualifiedJavaType("java.lang.Object")); //$NON-NLS-1$
-        return objectInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getDateInstance() {
-        dateInstance = Objects.requireNonNullElseGet(dateInstance,
-                () -> new FullyQualifiedJavaType("java.util.Date")); //$NON-NLS-1$
-        return dateInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getCriteriaInstance() {
-        criteriaInstance = Objects.requireNonNullElseGet(criteriaInstance,
-                () -> new FullyQualifiedJavaType("Criteria")); //$NON-NLS-1$
-        return criteriaInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FullyQualifiedJavaType getGeneratedCriteriaInstance() {
-        generatedCriteriaInstance = Objects.requireNonNullElseGet(generatedCriteriaInstance,
-                () -> new FullyQualifiedJavaType("GeneratedCriteria")); //$NON-NLS-1$
-        return generatedCriteriaInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(FullyQualifiedJavaType other) {
-        return getFullyQualifiedName().compareTo(other.getFullyQualifiedName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTypeArgument(FullyQualifiedJavaType type) {
-        typeArguments.add(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parse(String fullTypeSpecification) {
         String spec = fullTypeSpecification.trim();
-
-        if (spec.startsWith("?")) { //$NON-NLS-1$
+        if (spec.startsWith("?")) {
+            //$NON-NLS-1$
             wildcardType = true;
             spec = spec.substring(1).trim();
-            if (spec.startsWith("extends ")) { //$NON-NLS-1$
+            if (spec.startsWith("extends ")) {
+                //$NON-NLS-1$
                 boundedWildcard = true;
                 extendsBoundedWildcard = true;
-                spec = spec.substring(8); // "extends ".length()
-            } else if (spec.startsWith("super ")) { //$NON-NLS-1$
+                // "extends ".length()
+                spec = spec.substring(8);
+            } else if (spec.startsWith("super ")) {
+                //$NON-NLS-1$
                 boundedWildcard = true;
                 extendsBoundedWildcard = false;
-                spec = spec.substring(6); // "super ".length()
+                // "super ".length()
+                spec = spec.substring(6);
             } else {
                 boundedWildcard = false;
             }
@@ -321,73 +281,82 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
                 simpleParse(fullTypeSpecification.substring(0, index));
                 int endIndex = fullTypeSpecification.lastIndexOf('>');
                 if (endIndex == -1) {
-                    throw new TypeParsingException(getString("RuntimeError.22", fullTypeSpecification)); //$NON-NLS-1$
+                    //$NON-NLS-1$
+                    throw new TypeParsingException(getString("RuntimeError.22", fullTypeSpecification));
                 }
                 genericParse(fullTypeSpecification.substring(index, endIndex + 1));
             }
-
             // this is far from a perfect test for detecting arrays, but is close
             // enough for most cases. It will not detect an improperly specified
             // array type like byte], but it will detect byte[] and byte[ ]
             // which are both valid
-            isArray = fullTypeSpecification.endsWith("]"); //$NON-NLS-1$
+            //$NON-NLS-1$
+            isArray = fullTypeSpecification.endsWith("]");
         }
     }
 
     private void simpleParse(String typeSpecification) {
         baseQualifiedName = typeSpecification.trim();
-        if (baseQualifiedName.contains(".")) { //$NON-NLS-1$
+        if (baseQualifiedName.contains(".")) {
+            //$NON-NLS-1$
             packageName = getPackage(baseQualifiedName);
             baseShortName = baseQualifiedName.substring(packageName.length() + 1);
             int index = baseShortName.lastIndexOf('.');
             if (index != -1) {
                 baseShortName = baseShortName.substring(index + 1);
             }
-
             //$NON-NLS-1$
             explicitlyImported = !JAVA_LANG.equals(packageName);
         } else {
             baseShortName = baseQualifiedName;
             explicitlyImported = false;
-            packageName = ""; //$NON-NLS-1$
-
-            switch (baseQualifiedName) {
-            case "byte":  //$NON-NLS-1$
-                primitive = true;
-                primitiveTypeWrapper = PrimitiveTypeWrapper.getByteInstance();
-                break;
-            case "short":  //$NON-NLS-1$
-                primitive = true;
-                primitiveTypeWrapper = PrimitiveTypeWrapper.getShortInstance();
-                break;
-            case "int":  //$NON-NLS-1$
-                primitive = true;
-                primitiveTypeWrapper = PrimitiveTypeWrapper.getIntegerInstance();
-                break;
-            case "long":  //$NON-NLS-1$
-                primitive = true;
-                primitiveTypeWrapper = PrimitiveTypeWrapper.getLongInstance();
-                break;
-            case "char":  //$NON-NLS-1$
-                primitive = true;
-                primitiveTypeWrapper = PrimitiveTypeWrapper.getCharacterInstance();
-                break;
-            case "float":  //$NON-NLS-1$
-                primitive = true;
-                primitiveTypeWrapper = PrimitiveTypeWrapper.getFloatInstance();
-                break;
-            case "double":  //$NON-NLS-1$
-                primitive = true;
-                primitiveTypeWrapper = PrimitiveTypeWrapper.getDoubleInstance();
-                break;
-            case "boolean":  //$NON-NLS-1$
-                primitive = true;
-                primitiveTypeWrapper = PrimitiveTypeWrapper.getBooleanInstance();
-                break;
-            default:
-                primitive = false;
-                primitiveTypeWrapper = null;
-                break;
+            //$NON-NLS-1$
+            packageName = "";
+            switch(baseQualifiedName) {
+                case //$NON-NLS-1$
+                "byte":
+                    primitive = true;
+                    primitiveTypeWrapper = PrimitiveTypeWrapper.getByteInstance();
+                    break;
+                case //$NON-NLS-1$
+                "short":
+                    primitive = true;
+                    primitiveTypeWrapper = PrimitiveTypeWrapper.getShortInstance();
+                    break;
+                case //$NON-NLS-1$
+                "int":
+                    primitive = true;
+                    primitiveTypeWrapper = PrimitiveTypeWrapper.getIntegerInstance();
+                    break;
+                case //$NON-NLS-1$
+                "long":
+                    primitive = true;
+                    primitiveTypeWrapper = PrimitiveTypeWrapper.getLongInstance();
+                    break;
+                case //$NON-NLS-1$
+                "char":
+                    primitive = true;
+                    primitiveTypeWrapper = PrimitiveTypeWrapper.getCharacterInstance();
+                    break;
+                case //$NON-NLS-1$
+                "float":
+                    primitive = true;
+                    primitiveTypeWrapper = PrimitiveTypeWrapper.getFloatInstance();
+                    break;
+                case //$NON-NLS-1$
+                "double":
+                    primitive = true;
+                    primitiveTypeWrapper = PrimitiveTypeWrapper.getDoubleInstance();
+                    break;
+                case //$NON-NLS-1$
+                "boolean":
+                    primitive = true;
+                    primitiveTypeWrapper = PrimitiveTypeWrapper.getBooleanInstance();
+                    break;
+                default:
+                    primitive = false;
+                    primitiveTypeWrapper = null;
+                    break;
             }
         }
     }
@@ -396,25 +365,29 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
         int lastIndex = genericSpecification.lastIndexOf('>');
         if (lastIndex == -1) {
             // shouldn't happen - should be caught already, but just in case...
-            throw new TypeParsingException(getString("RuntimeError.22", genericSpecification)); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new TypeParsingException(getString("RuntimeError.22", genericSpecification));
         }
         String argumentString = genericSpecification.substring(1, lastIndex);
         // need to find "," outside a <> bounds
-        StringTokenizer st = new StringTokenizer(argumentString, ",<>", true); //$NON-NLS-1$
+        //$NON-NLS-1$
+        StringTokenizer st = new StringTokenizer(argumentString, ",<>", true);
         int openCount = 0;
         StringBuilder sb = new StringBuilder();
         while (st.hasMoreTokens()) {
             String token = st.nextToken();
-            if ("<".equals(token)) { //$NON-NLS-1$
+            if ("<".equals(token)) {
+                //$NON-NLS-1$
                 sb.append(token);
                 openCount++;
-            } else if (">".equals(token)) { //$NON-NLS-1$
+            } else if (">".equals(token)) {
+                //$NON-NLS-1$
                 sb.append(token);
                 openCount--;
-            } else if (",".equals(token)) { //$NON-NLS-1$
+            } else if (",".equals(token)) {
+                //$NON-NLS-1$
                 if (openCount == 0) {
-                    typeArguments
-                            .add(new FullyQualifiedJavaType(sb.toString()));
+                    typeArguments.add(new FullyQualifiedJavaType(sb.toString()));
                     sb.setLength(0);
                 } else {
                     sb.append(token);
@@ -423,11 +396,10 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
                 sb.append(token);
             }
         }
-
         if (openCount != 0) {
-            throw new TypeParsingException(getString("RuntimeError.22", genericSpecification)); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new TypeParsingException(getString("RuntimeError.22", genericSpecification));
         }
-
         String finalType = sb.toString();
         if (stringHasValue(finalType)) {
             typeArguments.add(new FullyQualifiedJavaType(finalType));
@@ -452,10 +424,10 @@ public class FullyQualifiedJavaType implements Comparable<FullyQualifiedJavaType
     }
 
     public boolean isArray() {
-        return isArray;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<FullyQualifiedJavaType> getTypeArguments() {
-        return typeArguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

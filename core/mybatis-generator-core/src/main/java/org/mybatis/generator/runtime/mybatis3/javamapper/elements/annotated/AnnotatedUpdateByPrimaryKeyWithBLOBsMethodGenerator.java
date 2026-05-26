@@ -27,21 +27,19 @@ public class AnnotatedUpdateByPrimaryKeyWithBLOBsMethodGenerator extends UpdateB
 
     @Override
     protected JavaMethodParts extraMethodParts() {
-        return new JavaMethodParts.Builder()
-                .withAnnotations(buildUpdateByPrimaryKeyAnnotations(introspectedTable.getNonPrimaryKeyColumns()))
-                .withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.Update")) //$NON-NLS-1$
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class AnnotatedBuilder extends UpdateByPrimaryKeyWithBLOBsMethodGenerator.Builder {
+
         @Override
         protected AnnotatedBuilder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AnnotatedUpdateByPrimaryKeyWithBLOBsMethodGenerator build() {
-            return new AnnotatedUpdateByPrimaryKeyWithBLOBsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

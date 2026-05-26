@@ -16,11 +16,11 @@
 package org.mybatis.generator.runtime.dynamicsql.kotlin.elements;
 
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.runtime.AbstractKotlinFunctionGenerator;
 
 public abstract class AbstractKotlinMapperFunctionGenerator extends AbstractKotlinFunctionGenerator {
+
     protected final String tableFieldName;
 
     protected AbstractKotlinMapperFunctionGenerator(BaseBuilder<?> builder) {
@@ -29,11 +29,12 @@ public abstract class AbstractKotlinMapperFunctionGenerator extends AbstractKotl
     }
 
     public abstract static class BaseBuilder<T extends BaseBuilder<T>> extends AbstractGeneratorBuilder<T> {
-        private @Nullable String tableFieldName;
+
+        @Nullable
+        private String tableFieldName;
 
         public T withTableFieldName(String tableFieldName) {
-            this.tableFieldName = tableFieldName;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

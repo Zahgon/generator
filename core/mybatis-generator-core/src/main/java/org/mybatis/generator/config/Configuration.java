@@ -17,19 +17,23 @@ package org.mybatis.generator.config;
 
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.exception.InvalidConfigurationException;
 
 public class Configuration {
+
     private final List<Context> contexts;
+
     private final List<String> classPathEntries;
-    private final @Nullable IndentationConfiguration indentationConfiguration;
-    private final @Nullable JavaMergeConfiguration javaMergeConfiguration;
+
+    @Nullable
+    private final IndentationConfiguration indentationConfiguration;
+
+    @Nullable
+    private final JavaMergeConfiguration javaMergeConfiguration;
 
     private Configuration(Builder builder) {
         contexts = builder.contexts;
@@ -39,19 +43,19 @@ public class Configuration {
     }
 
     public List<String> getClassPathEntries() {
-        return classPathEntries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Context> getContexts() {
-        return contexts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<IndentationConfiguration> getIndentationConfiguration() {
-        return Optional.ofNullable(indentationConfiguration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<JavaMergeConfiguration> getJavaMergeConfiguration() {
-        return Optional.ofNullable(javaMergeConfiguration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,59 +67,39 @@ public class Configuration {
      *             the invalid configuration exception
      */
     public void validate() throws InvalidConfigurationException {
-        List<String> errors = new ArrayList<>();
-
-        for (String classPathEntry : classPathEntries) {
-            if (!stringHasValue(classPathEntry)) {
-                errors.add(getString("ValidationError.19")); //$NON-NLS-1$
-                // only need to state this error once
-                break;
-            }
-        }
-
-        if (contexts.isEmpty()) {
-            errors.add(getString("ValidationError.11")); //$NON-NLS-1$
-        } else {
-            for (Context context : contexts) {
-                context.validate(errors);
-            }
-        }
-
-        if (!errors.isEmpty()) {
-            throw new InvalidConfigurationException(getString("ValidationError.32"), errors); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private final List<Context> contexts = new ArrayList<>();
+
         private final List<String> classPathEntries = new ArrayList<>();
-        private @Nullable IndentationConfiguration indentationConfiguration;
-        private @Nullable JavaMergeConfiguration javaMergeConfiguration;
+
+        @Nullable
+        private IndentationConfiguration indentationConfiguration;
+
+        @Nullable
+        private JavaMergeConfiguration javaMergeConfiguration;
 
         public Builder withContext(Context context) {
-            contexts.add(context);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public Builder withClassPathEntry(@Nullable  String classPathEntry) {
-            if (classPathEntry != null) {
-                classPathEntries.add(classPathEntry);
-            }
-            return this;
+        public Builder withClassPathEntry(@Nullable String classPathEntry) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withIndentationConfiguration(IndentationConfiguration indentationConfiguration) {
-            this.indentationConfiguration = indentationConfiguration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withJavaMergeConfiguration(JavaMergeConfiguration javaMergeConfiguration) {
-            this.javaMergeConfiguration = javaMergeConfiguration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Configuration build() {
-            return new Configuration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

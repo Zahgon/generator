@@ -17,9 +17,7 @@ package org.mybatis.generator.runtime.common;
 
 import static org.mybatis.generator.internal.util.StringUtility.escapeStringForJava;
 import static org.mybatis.generator.internal.util.StringUtility.escapeStringForKotlin;
-
 import java.util.Optional;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
@@ -30,121 +28,75 @@ import org.mybatis.generator.runtime.JavaMethodParts;
 import org.mybatis.generator.runtime.KotlinFunctionParts;
 
 public class GeneratedKeyAnnotationUtility {
-    private static final String OPTIONS_IMPORT = "org.apache.ibatis.annotations.Options"; //$NON-NLS-1$
-    private static final String SELECT_KEY_IMPORT = "org.apache.ibatis.annotations.SelectKey"; //$NON-NLS-1$
 
-    private static final String OPTIONS_TEMPLATE =
-            "@Options(useGeneratedKeys=true, keyProperty=\"%s\", keyColumn=\"%s\")"; //$NON-NLS-1$
-    private static final String JAVA_SELECT_KEY_TEMPLATE =
-            "@SelectKey(statement=\"%s\", keyProperty=\"%s\", before=%s, resultType=%s.class)"; //$NON-NLS-1$
-    private static final String KOTLIN_SELECT_KEY_TEMPLATE =
-            "@SelectKey(statement=[\"%s\"], keyProperty=\"%s\", before=%s, resultType=%s::class)"; //$NON-NLS-1$
+    //$NON-NLS-1$
+    private static final String OPTIONS_IMPORT = "org.apache.ibatis.annotations.Options";
 
-    public static Optional<JavaMethodParts> getLegacyJavaGeneratedKeyAnnotation(IntrospectedTable introspectedTable,
-                                                                                GeneratedKey gk) {
-        return introspectedTable.getColumn(gk.getColumn()).map(introspectedColumn -> {
-            if (gk.isJdbcStandard()) {
-                return calculateJavaOptionsAnnotation(Prefix.LEGACY, introspectedColumn);
-            } else {
-                return calculateJavaSelectKeyAnnotation(Prefix.LEGACY, introspectedColumn, gk);
-            }
-        });
+    //$NON-NLS-1$
+    private static final String SELECT_KEY_IMPORT = "org.apache.ibatis.annotations.SelectKey";
+
+    private static final String OPTIONS_TEMPLATE = //$NON-NLS-1$
+    "@Options(useGeneratedKeys=true, keyProperty=\"%s\", keyColumn=\"%s\")";
+
+    private static final String JAVA_SELECT_KEY_TEMPLATE = //$NON-NLS-1$
+    "@SelectKey(statement=\"%s\", keyProperty=\"%s\", before=%s, resultType=%s.class)";
+
+    private static final String KOTLIN_SELECT_KEY_TEMPLATE = //$NON-NLS-1$
+    "@SelectKey(statement=[\"%s\"], keyProperty=\"%s\", before=%s, resultType=%s::class)";
+
+    public static Optional<JavaMethodParts> getLegacyJavaGeneratedKeyAnnotation(IntrospectedTable introspectedTable, GeneratedKey gk) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static Optional<JavaMethodParts> getJavaMultiRowGeneratedKeyAnnotation(IntrospectedTable introspectedTable,
-                                                                                  GeneratedKey gk) {
-        if (!gk.isJdbcStandard()) {
-            return Optional.empty();
-        }
-
-        return introspectedTable.getColumn(gk.getColumn()).map(introspectedColumn ->
-            calculateJavaOptionsAnnotation(Prefix.DSQL_MULTI_ROW, introspectedColumn)
-        );
+    public static Optional<JavaMethodParts> getJavaMultiRowGeneratedKeyAnnotation(IntrospectedTable introspectedTable, GeneratedKey gk) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static Optional<JavaMethodParts> getJavaSingleRowGeneratedKeyAnnotation(IntrospectedTable introspectedTable,
-                                                                                   GeneratedKey gk) {
-        return introspectedTable.getColumn(gk.getColumn()).map(introspectedColumn -> {
-            if (gk.isJdbcStandard()) {
-                return calculateJavaOptionsAnnotation(Prefix.DSQL_SINGLE_ROW, introspectedColumn);
-            } else {
-                return calculateJavaSelectKeyAnnotation(Prefix.DSQL_SINGLE_ROW, introspectedColumn, gk);
-            }
-        });
+    public static Optional<JavaMethodParts> getJavaSingleRowGeneratedKeyAnnotation(IntrospectedTable introspectedTable, GeneratedKey gk) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static JavaMethodParts calculateJavaSelectKeyAnnotation(Prefix prefix,
-                                                                    IntrospectedColumn introspectedColumn,
-                                                                    GeneratedKey gk) {
+    private static JavaMethodParts calculateJavaSelectKeyAnnotation(Prefix prefix, IntrospectedColumn introspectedColumn, GeneratedKey gk) {
         JavaMethodParts.Builder builder = new JavaMethodParts.Builder();
         builder.withImport(new FullyQualifiedJavaType(SELECT_KEY_IMPORT));
         FullyQualifiedJavaType fqjt = introspectedColumn.getFullyQualifiedJavaType();
-        String annotation = String.format(JAVA_SELECT_KEY_TEMPLATE,
-                gk.getRuntimeSqlStatement(),
-                prefix.value() + introspectedColumn.getJavaProperty(),
-                !gk.isIdentity(),
-                fqjt.getShortName());
+        String annotation = String.format(JAVA_SELECT_KEY_TEMPLATE, gk.getRuntimeSqlStatement(), prefix.value() + introspectedColumn.getJavaProperty(), !gk.isIdentity(), fqjt.getShortName());
         builder.withAnnotation(annotation);
         return builder.build();
     }
 
-    private static JavaMethodParts calculateJavaOptionsAnnotation(Prefix prefix,
-                                                                  IntrospectedColumn introspectedColumn) {
+    private static JavaMethodParts calculateJavaOptionsAnnotation(Prefix prefix, IntrospectedColumn introspectedColumn) {
         JavaMethodParts.Builder builder = new JavaMethodParts.Builder();
         builder.withImport(new FullyQualifiedJavaType(OPTIONS_IMPORT));
-        String annotation = String.format(OPTIONS_TEMPLATE,
-                prefix.value() + introspectedColumn.getJavaProperty(),
-                escapeStringForJava(introspectedColumn.getActualColumnName()));
+        String annotation = String.format(OPTIONS_TEMPLATE, prefix.value() + introspectedColumn.getJavaProperty(), escapeStringForJava(introspectedColumn.getActualColumnName()));
         builder.withAnnotation(annotation);
         return builder.build();
     }
 
-    public static Optional<KotlinFunctionParts> getKotlinMultiRowGeneratedKeyAnnotation(
-            IntrospectedTable introspectedTable, GeneratedKey gk) {
-        if (!gk.isJdbcStandard()) {
-            return Optional.empty();
-        }
-
-        return introspectedTable.getColumn(gk.getColumn()).map(introspectedColumn ->
-                calculateKotlinOptionsAnnotation(Prefix.DSQL_MULTI_ROW, introspectedColumn));
+    public static Optional<KotlinFunctionParts> getKotlinMultiRowGeneratedKeyAnnotation(IntrospectedTable introspectedTable, GeneratedKey gk) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static Optional<KotlinFunctionParts> getKotlinSingleRowGeneratedKeyAnnotation(
-            IntrospectedTable introspectedTable, GeneratedKey gk) {
-        return introspectedTable.getColumn(gk.getColumn()).map(introspectedColumn -> {
-            if (gk.isJdbcStandard()) {
-                return calculateKotlinOptionsAnnotation(Prefix.DSQL_SINGLE_ROW, introspectedColumn);
-            } else {
-                KotlinFunctionParts.Builder builder = new KotlinFunctionParts.Builder();
-                builder.withImport(SELECT_KEY_IMPORT);
-                FullyQualifiedKotlinType kt =
-                        JavaToKotlinTypeConverter.convert(introspectedColumn.getFullyQualifiedJavaType());
-                String annotation = String.format(KOTLIN_SELECT_KEY_TEMPLATE,
-                        gk.getRuntimeSqlStatement(),
-                        Prefix.DSQL_SINGLE_ROW.value() + introspectedColumn.getJavaProperty(),
-                        !gk.isIdentity(),
-                        kt.getShortNameWithoutTypeArguments());
-                builder.withAnnotation(annotation);
-                return builder.build();
-            }
-        });
+    public static Optional<KotlinFunctionParts> getKotlinSingleRowGeneratedKeyAnnotation(IntrospectedTable introspectedTable, GeneratedKey gk) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static KotlinFunctionParts calculateKotlinOptionsAnnotation(Prefix prefix,
-                                                                        IntrospectedColumn introspectedColumn) {
+    private static KotlinFunctionParts calculateKotlinOptionsAnnotation(Prefix prefix, IntrospectedColumn introspectedColumn) {
         KotlinFunctionParts.Builder builder = new KotlinFunctionParts.Builder();
         builder.withImport(OPTIONS_IMPORT);
-        String annotation = String.format(OPTIONS_TEMPLATE,
-                prefix.value() + introspectedColumn.getJavaProperty(),
-                escapeStringForKotlin(introspectedColumn.getActualColumnName()));
+        String annotation = String.format(OPTIONS_TEMPLATE, prefix.value() + introspectedColumn.getJavaProperty(), escapeStringForKotlin(introspectedColumn.getActualColumnName()));
         builder.withAnnotation(annotation);
         return builder.build();
     }
 
     private enum Prefix {
-        LEGACY(""), //$NON-NLS-1$
-        DSQL_SINGLE_ROW("row."), //$NON-NLS-1$
-        DSQL_MULTI_ROW("records."); //$NON-NLS-1$
+
+        //$NON-NLS-1$
+        LEGACY(""),
+        //$NON-NLS-1$
+        DSQL_SINGLE_ROW("row."),
+        //$NON-NLS-1$
+        DSQL_MULTI_ROW("records.");
 
         private final String value;
 
@@ -153,7 +105,7 @@ public class GeneratedKeyAnnotationUtility {
         }
 
         public String value() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

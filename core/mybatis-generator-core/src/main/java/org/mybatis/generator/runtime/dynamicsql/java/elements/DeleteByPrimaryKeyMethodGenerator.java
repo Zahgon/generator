@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -40,57 +39,30 @@ public class DeleteByPrimaryKeyMethodGenerator extends AbstractJavaInterfaceMeth
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!introspectedTable.getRules().generateDeleteByPrimaryKeyForDSQL()) {
-            return Optional.empty();
-        }
-
-        Set<FullyQualifiedJavaType> imports = new HashSet<>();
-        Set<String> staticImports = new HashSet<>();
-
-        staticImports.add("org.mybatis.dynamic.sql.SqlBuilder.isEqualTo"); //$NON-NLS-1$
-
-        Method method = new Method("deleteByPrimaryKey"); //$NON-NLS-1$
-        method.setDefault(true);
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, imports);
-        method.setReturnType(FullyQualifiedJavaType.getIntInstance());
-
-        method.addBodyLine("return delete(c -> "); //$NON-NLS-1$
-
-        JavaMethodParts javaMethodParts = fragmentGenerator.getPrimaryKeyWhereClauseAndParameters();
-        for (Parameter parameter : javaMethodParts.getParameters()) {
-            method.addParameter(parameter);
-        }
-        method.addBodyLines(javaMethodParts.getBodyLines());
-        imports.addAll(javaMethodParts.getImports());
-
-        JavaMethodAndImports answer = JavaMethodAndImports.withMethod(method)
-                .withImports(imports)
-                .withStaticImports(staticImports)
-                .build();
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientDeleteByPrimaryKeyMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FragmentGenerator fragmentGenerator;
 
         public Builder withFragmentGenerator(FragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public DeleteByPrimaryKeyMethodGenerator build() {
-            return new DeleteByPrimaryKeyMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

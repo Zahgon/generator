@@ -40,26 +40,26 @@ public class InnerRecord extends AbstractJavaType {
     }
 
     public List<TypeParameter> getTypeParameters() {
-        return this.typeParameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTypeParameter(TypeParameter typeParameter) {
-        this.typeParameters.add(typeParameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<InitializationBlock> getInitializationBlocks() {
-        return initializationBlocks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInitializationBlock(InitializationBlock initializationBlock) {
-        initializationBlocks.add(initializationBlock);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Parameter> getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addParameter(Parameter parameter) {
-        this.parameters.add(parameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

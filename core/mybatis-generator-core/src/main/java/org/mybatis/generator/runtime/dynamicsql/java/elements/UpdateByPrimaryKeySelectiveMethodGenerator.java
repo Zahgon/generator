@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -29,7 +28,9 @@ import org.mybatis.generator.runtime.AbstractJavaInterfaceMethodGenerator;
 import org.mybatis.generator.runtime.JavaMethodAndImports;
 
 public class UpdateByPrimaryKeySelectiveMethodGenerator extends AbstractJavaInterfaceMethodGenerator {
+
     private final FullyQualifiedJavaType recordType;
+
     private final FragmentGenerator fragmentGenerator;
 
     private UpdateByPrimaryKeySelectiveMethodGenerator(Builder builder) {
@@ -40,63 +41,37 @@ public class UpdateByPrimaryKeySelectiveMethodGenerator extends AbstractJavaInte
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!introspectedTable.getRules().generateUpdateByPrimaryKeyForDSQL()) {
-            return Optional.empty();
-        }
-
-        Set<FullyQualifiedJavaType> imports = new HashSet<>();
-
-        imports.add(recordType);
-
-        Method method = new Method("updateByPrimaryKeySelective"); //$NON-NLS-1$
-        method.setDefault(true);
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, imports);
-
-        method.setReturnType(FullyQualifiedJavaType.getIntInstance());
-        method.addParameter(new Parameter(recordType, "row")); //$NON-NLS-1$
-
-        method.addBodyLine("return update(c ->"); //$NON-NLS-1$
-
-        method.addBodyLines(
-                fragmentGenerator.getSetEqualWhenPresentLinesForUpdateStatement(
-                        introspectedTable.getNonPrimaryKeyColumns(),
-                        indenter.javaIndent(1) + "c", indenter.javaIndent(1), false)); //$NON-NLS-1$
-        method.addBodyLines(fragmentGenerator.getPrimaryKeyWhereClauseForUpdate(indenter.javaIndent(1)));
-
-        method.addBodyLine(");"); //$NON-NLS-1$
-        JavaMethodAndImports answer = JavaMethodAndImports.withMethod(method)
-                .withImports(imports)
-                .build();
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientUpdateByPrimaryKeySelectiveMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FullyQualifiedJavaType recordType;
-        private @Nullable FragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FullyQualifiedJavaType recordType;
+
+        @Nullable
+        private FragmentGenerator fragmentGenerator;
 
         public Builder withRecordType(FullyQualifiedJavaType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(FragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UpdateByPrimaryKeySelectiveMethodGenerator build() {
-            return new UpdateByPrimaryKeySelectiveMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

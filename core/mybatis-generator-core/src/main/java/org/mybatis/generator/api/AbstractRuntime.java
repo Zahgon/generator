@@ -18,7 +18,6 @@ package org.mybatis.generator.api;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
@@ -31,20 +30,24 @@ import org.mybatis.generator.config.ClientGeneratorConfiguration;
 import org.mybatis.generator.config.SqlMapGeneratorConfiguration;
 
 public abstract class AbstractRuntime extends AbstractGenerator {
+
     protected final List<AbstractKotlinGenerator> kotlinGenerators = new ArrayList<>();
+
     protected final List<AbstractJavaGenerator> javaGenerators = new ArrayList<>();
-    protected @Nullable AbstractXmlGenerator xmlMapperGenerator;
+
+    @Nullable
+    protected AbstractXmlGenerator xmlMapperGenerator;
 
     protected AbstractRuntime(AbstractRuntimeBuilder<?> builder) {
         super(builder);
     }
 
     protected Optional<String> getClientProject() {
-        return context.getClientGeneratorConfiguration().map(ClientGeneratorConfiguration::getTargetProject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getModelProject() {
-        return context.getModelGeneratorConfiguration().getTargetProject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +57,7 @@ public abstract class AbstractRuntime extends AbstractGenerator {
      * @return the number of progress messages
      */
     public int getGenerationSteps() {
-        return javaGenerators.size() + kotlinGenerators.size() + (xmlMapperGenerator == null ? 0 : 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,17 +68,7 @@ public abstract class AbstractRuntime extends AbstractGenerator {
      * @return the list of generated Java files for this table
      */
     public List<GeneratedJavaFile> getGeneratedJavaFiles() {
-        List<GeneratedJavaFile> answer = new ArrayList<>();
-
-        for (AbstractJavaGenerator javaGenerator : javaGenerators) {
-            List<CompilationUnit> compilationUnits = javaGenerator.getCompilationUnits();
-            for (CompilationUnit compilationUnit : compilationUnits) {
-                GeneratedJavaFile gjf = new GeneratedJavaFile(compilationUnit, javaGenerator.getProject());
-                answer.add(gjf);
-            }
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,24 +79,7 @@ public abstract class AbstractRuntime extends AbstractGenerator {
      * @return the list of generated XML files for this table
      */
     public List<GeneratedXmlFile> getGeneratedXmlFiles() {
-        List<GeneratedXmlFile> answer = new ArrayList<>();
-
-        if (xmlMapperGenerator != null) {
-            Document document = xmlMapperGenerator.getDocument();
-            if (document != null) {
-                GeneratedXmlFile gxf = new GeneratedXmlFile(document,
-                        introspectedTable.getMyBatis3XmlMapperFileName(),
-                        introspectedTable.getMyBatis3XmlMapperPackage(),
-                        context.getSqlMapGeneratorConfiguration()
-                                .map(SqlMapGeneratorConfiguration::getTargetProject).orElse(""),
-                        true);
-                if (pluginAggregator.sqlMapGenerated(gxf, introspectedTable)) {
-                    answer.add(gxf);
-                }
-            }
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,25 +89,15 @@ public abstract class AbstractRuntime extends AbstractGenerator {
      * @return the list of generated Kotlin files for this table
      */
     public List<GeneratedKotlinFile> getGeneratedKotlinFiles() {
-        List<GeneratedKotlinFile> answer = new ArrayList<>();
-
-        for (AbstractKotlinGenerator kotlinGenerator : kotlinGenerators) {
-            List<KotlinFile> kotlinFiles = kotlinGenerator.getKotlinFiles();
-            for (KotlinFile kotlinFile : kotlinFiles) {
-                GeneratedKotlinFile gjf = new GeneratedKotlinFile(kotlinFile, kotlinGenerator.getProject());
-                answer.add(gjf);
-            }
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IntrospectedTable getIntrospectedTable() {
-        return introspectedTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public abstract static class AbstractRuntimeBuilder<T extends AbstractRuntimeBuilder<T>>
-            extends AbstractGeneratorBuilder<T> {
+    public abstract static class AbstractRuntimeBuilder<T extends AbstractRuntimeBuilder<T>> extends AbstractGeneratorBuilder<T> {
+
         public abstract AbstractRuntime build();
     }
 }

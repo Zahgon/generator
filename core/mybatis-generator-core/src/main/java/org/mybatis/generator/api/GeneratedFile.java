@@ -21,6 +21,7 @@ package org.mybatis.generator.api;
  * @author Jeff Butler
  */
 public abstract class GeneratedFile {
+
     protected final String targetProject;
 
     protected GeneratedFile(String targetProject) {
@@ -42,7 +43,7 @@ public abstract class GeneratedFile {
      * @return the target project
      */
     public String getTargetProject() {
-        return targetProject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,7 +56,7 @@ public abstract class GeneratedFile {
 
     @Override
     public String toString() {
-        return getFileName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

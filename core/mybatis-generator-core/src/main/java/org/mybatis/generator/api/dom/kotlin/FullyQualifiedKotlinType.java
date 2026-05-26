@@ -17,7 +17,6 @@ package org.mybatis.generator.api.dom.kotlin;
 
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -27,7 +26,6 @@ import java.util.StringTokenizer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import org.mybatis.generator.exception.TypeParsingException;
 
 public class FullyQualifiedKotlinType {
@@ -35,13 +33,20 @@ public class FullyQualifiedKotlinType {
     private static final Set<String> AUTOMATIC_KOTLIN_PACKAGES = new HashSet<>();
 
     static {
-        AUTOMATIC_KOTLIN_PACKAGES.add("kotlin"); //$NON-NLS-1$
-        AUTOMATIC_KOTLIN_PACKAGES.add("kotlin.collections"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        AUTOMATIC_KOTLIN_PACKAGES.add("kotlin");
+        //$NON-NLS-1$
+        AUTOMATIC_KOTLIN_PACKAGES.add("kotlin.collections");
     }
 
-    private String packageName = ""; //$NON-NLS-1$
+    //$NON-NLS-1$
+    private String packageName = "";
+
     private final List<FullyQualifiedKotlinType> typeArguments = new ArrayList<>();
-    private String shortNameWithoutTypeArguments = ""; //$NON-NLS-1$
+
+    //$NON-NLS-1$
+    private String shortNameWithoutTypeArguments = "";
+
     private boolean isExplicitlyImported;
 
     public FullyQualifiedKotlinType(String fullTypeSpecification) {
@@ -49,29 +54,23 @@ public class FullyQualifiedKotlinType {
     }
 
     public String getPackageName() {
-        return packageName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getShortNameWithoutTypeArguments() {
-        return shortNameWithoutTypeArguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getShortNameWithTypeArguments() {
-        if (typeArguments.isEmpty()) {
-            return shortNameWithoutTypeArguments;
-        }
-
-        return typeArguments.stream().map(FullyQualifiedKotlinType::getShortNameWithTypeArguments)
-                .collect(Collectors.joining(", ", shortNameWithoutTypeArguments //$NON-NLS-1$
-                        + "<", ">")); //$NON-NLS-1$ //$NON-NLS-2$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<FullyQualifiedKotlinType> getTypeArguments() {
-        return typeArguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTypeArgument(FullyQualifiedKotlinType typeArgument) {
-        typeArguments.add(typeArgument);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,20 +80,7 @@ public class FullyQualifiedKotlinType {
      * @return the import list
      */
     public Set<String> getImportList() {
-        Stream<String> thisImport;
-        if (isExplicitlyImported) {
-            thisImport = Stream.of(packageName + "." + shortNameWithoutTypeArguments); //$NON-NLS-1$
-        } else {
-            thisImport = Stream.empty();
-        }
-
-        Stream<String> ss = typeArguments.stream()
-                .map(FullyQualifiedKotlinType::getImportList)
-                .flatMap(Set::stream);
-
-        return Stream.of(thisImport, ss)
-                .flatMap(Function.identity())
-                .collect(Collectors.toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parse(String fullTypeSpecification) {
@@ -105,7 +91,8 @@ public class FullyQualifiedKotlinType {
             simpleParse(fullTypeSpecification.substring(0, index));
             int endIndex = fullTypeSpecification.lastIndexOf('>');
             if (endIndex == -1) {
-                throw new TypeParsingException(getString("RuntimeError.22", fullTypeSpecification)); //$NON-NLS-1$
+                //$NON-NLS-1$
+                throw new TypeParsingException(getString("RuntimeError.22", fullTypeSpecification));
             }
             genericParse(fullTypeSpecification.substring(index, endIndex + 1));
         }
@@ -113,14 +100,16 @@ public class FullyQualifiedKotlinType {
 
     private void simpleParse(String typeSpecification) {
         String baseQualifiedName = typeSpecification.trim();
-        if (baseQualifiedName.contains(".")) { //$NON-NLS-1$
+        if (baseQualifiedName.contains(".")) {
+            //$NON-NLS-1$
             packageName = getPackage(baseQualifiedName);
             shortNameWithoutTypeArguments = baseQualifiedName.substring(packageName.length() + 1);
             isExplicitlyImported = !AUTOMATIC_KOTLIN_PACKAGES.contains(packageName);
         } else {
             shortNameWithoutTypeArguments = baseQualifiedName;
             isExplicitlyImported = false;
-            packageName = ""; //$NON-NLS-1$
+            //$NON-NLS-1$
+            packageName = "";
         }
     }
 
@@ -128,22 +117,27 @@ public class FullyQualifiedKotlinType {
         int lastIndex = genericSpecification.lastIndexOf('>');
         if (lastIndex == -1) {
             // shouldn't happen - should be caught already, but just in case...
-            throw new TypeParsingException(getString("RuntimeError.22", genericSpecification)); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new TypeParsingException(getString("RuntimeError.22", genericSpecification));
         }
         String argumentString = genericSpecification.substring(1, lastIndex);
         // need to find "," outside a <> bounds
-        StringTokenizer st = new StringTokenizer(argumentString, ",<>", true); //$NON-NLS-1$
+        //$NON-NLS-1$
+        StringTokenizer st = new StringTokenizer(argumentString, ",<>", true);
         int openCount = 0;
         StringBuilder sb = new StringBuilder();
         while (st.hasMoreTokens()) {
             String token = st.nextToken();
-            if ("<".equals(token)) { //$NON-NLS-1$
+            if ("<".equals(token)) {
+                //$NON-NLS-1$
                 sb.append(token);
                 openCount++;
-            } else if (">".equals(token)) { //$NON-NLS-1$
+            } else if (">".equals(token)) {
+                //$NON-NLS-1$
                 sb.append(token);
                 openCount--;
-            } else if (",".equals(token)) { //$NON-NLS-1$
+            } else if (",".equals(token)) {
+                //$NON-NLS-1$
                 if (openCount == 0) {
                     typeArguments.add(new FullyQualifiedKotlinType(sb.toString()));
                     sb.setLength(0);
@@ -154,11 +148,10 @@ public class FullyQualifiedKotlinType {
                 sb.append(token);
             }
         }
-
         if (openCount != 0) {
-            throw new TypeParsingException(getString("RuntimeError.22", genericSpecification)); //$NON-NLS-1$
+            //$NON-NLS-1$
+            throw new TypeParsingException(getString("RuntimeError.22", genericSpecification));
         }
-
         String finalType = sb.toString();
         if (stringHasValue(finalType)) {
             typeArguments.add(new FullyQualifiedKotlinType(finalType));

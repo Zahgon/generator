@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3;
 
 import java.util.List;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 
 /**
@@ -30,17 +29,14 @@ import org.mybatis.generator.api.IntrospectedColumn;
  */
 public class ListUtilities {
 
-    private ListUtilities() {}
+    private ListUtilities() {
+    }
 
     public static List<IntrospectedColumn> filterColumnsForUpdate(List<IntrospectedColumn> columns) {
-        return columns.stream()
-                .filter(ic -> !ic.isGeneratedAlways())
-                .toList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<IntrospectedColumn> filterColumnsForInsert(List<IntrospectedColumn> columns) {
-        return columns.stream()
-                .filter(ic -> !ic.isGeneratedAlways() && !ic.isIdentity())
-                .toList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,15 +19,17 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Parameter;
 
 public class JavaMethodParts {
 
     private final List<String> annotations;
+
     private final List<String> bodyLines;
+
     private final Set<FullyQualifiedJavaType> imports;
+
     private final List<Parameter> parameters;
 
     private JavaMethodParts(Builder builder) {
@@ -38,67 +40,61 @@ public class JavaMethodParts {
     }
 
     public Set<FullyQualifiedJavaType> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getBodyLines() {
-        return bodyLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Parameter> getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private final List<String> bodyLines = new ArrayList<>();
+
         private final Set<FullyQualifiedJavaType> imports = new HashSet<>();
+
         private final List<Parameter> parameters = new ArrayList<>();
+
         private final List<String> annotations = new ArrayList<>();
 
         public Builder withAnnotation(String annotation) {
-            annotations.add(annotation);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withAnnotations(List<String> annotations) {
-            this.annotations.addAll(annotations);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withBodyLine(String bodyLine) {
-            this.bodyLines.add(bodyLine);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImport(FullyQualifiedJavaType importedType) {
-            this.imports.add(importedType);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImports(Set<FullyQualifiedJavaType> imports) {
-            this.imports.addAll(imports);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withParameter(Parameter parameter) {
-            parameters.add(parameter);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withJavaMethodParts(JavaMethodParts javaMethodParts) {
-            this.annotations.addAll(javaMethodParts.annotations);
-            this.bodyLines.addAll(javaMethodParts.bodyLines);
-            this.imports.addAll(javaMethodParts.imports);
-            this.parameters.addAll(javaMethodParts.parameters);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public JavaMethodParts build() {
-            return new JavaMethodParts(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

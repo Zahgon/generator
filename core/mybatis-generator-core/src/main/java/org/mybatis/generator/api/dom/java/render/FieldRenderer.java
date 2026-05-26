@@ -17,7 +17,6 @@ package org.mybatis.generator.api.dom.java.render;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 import org.mybatis.generator.api.dom.java.Field;
 import org.mybatis.generator.api.dom.java.JavaDomUtils;
@@ -26,54 +25,46 @@ import org.mybatis.generator.internal.util.CustomCollectors;
 public class FieldRenderer {
 
     public List<String> render(Field field, CompilationUnit compilationUnit) {
-        List<String> lines = new ArrayList<>();
-
-        lines.addAll(field.getJavaDocLines());
-        lines.addAll(field.getAnnotations());
-        lines.add(renderField(field, compilationUnit));
-
-        return lines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String renderField(Field field, CompilationUnit compilationUnit) {
         StringBuilder sb = new StringBuilder();
         sb.append(field.getVisibility().getValue());
-
         if (field.isStatic()) {
-            sb.append("static "); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("static ");
         }
-
         if (field.isFinal()) {
-            sb.append("final "); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("final ");
         }
-
         if (field.isTransient()) {
-            sb.append("transient "); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("transient ");
         }
-
         if (field.isVolatile()) {
-            sb.append("volatile "); //$NON-NLS-1$
+            //$NON-NLS-1$
+            sb.append("volatile ");
         }
-
         sb.append(renderTypeAnnotations(field));
         sb.append(JavaDomUtils.calculateTypeName(compilationUnit, field.getType()));
         sb.append(' ');
         sb.append(field.getName());
         sb.append(renderInitializationString(field));
         sb.append(';');
-
         return sb.toString();
     }
 
     private String renderInitializationString(Field field) {
-        return field.getInitializationString()
-                .map(is -> " = " + is) //$NON-NLS-1$
-                .orElse(""); //$NON-NLS-1$
+        return field.getInitializationString().map(//$NON-NLS-1$
+        is -> " = " + is).orElse(//$NON-NLS-1$
+        "");
     }
 
     // should return empty string if no annotations
     private String renderTypeAnnotations(Field field) {
-        return field.getTypeAnnotations().stream()
-                .collect(CustomCollectors.joining(" ", "", " ")); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        return field.getTypeAnnotations().stream().collect(//$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
+        CustomCollectors.joining(" ", "", " "));
     }
 }

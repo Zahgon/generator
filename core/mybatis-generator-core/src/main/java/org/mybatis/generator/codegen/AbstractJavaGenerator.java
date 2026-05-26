@@ -17,11 +17,11 @@ package org.mybatis.generator.codegen;
 
 import java.util.List;
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.CompilationUnit;
 
 public abstract class AbstractJavaGenerator extends AbstractGenerator {
+
     public abstract List<CompilationUnit> getCompilationUnits();
 
     private final String project;
@@ -32,16 +32,16 @@ public abstract class AbstractJavaGenerator extends AbstractGenerator {
     }
 
     public String getProject() {
-        return project;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public abstract static class AbstractJavaGeneratorBuilder<T extends AbstractJavaGeneratorBuilder<T>>
-            extends AbstractGeneratorBuilder<T> {
-        protected @Nullable String project;
+    public abstract static class AbstractJavaGeneratorBuilder<T extends AbstractJavaGeneratorBuilder<T>> extends AbstractGeneratorBuilder<T> {
+
+        @Nullable
+        protected String project;
 
         public T withProject(String project) {
-            this.project = project;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public abstract AbstractJavaGenerator build();

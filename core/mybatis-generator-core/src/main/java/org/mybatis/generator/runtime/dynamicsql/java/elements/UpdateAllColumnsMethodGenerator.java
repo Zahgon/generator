@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Interface;
@@ -29,7 +28,9 @@ import org.mybatis.generator.runtime.AbstractJavaInterfaceMethodGenerator;
 import org.mybatis.generator.runtime.JavaMethodAndImports;
 
 public class UpdateAllColumnsMethodGenerator extends AbstractJavaInterfaceMethodGenerator {
+
     private final FullyQualifiedJavaType recordType;
+
     private final FragmentGenerator fragmentGenerator;
 
     private UpdateAllColumnsMethodGenerator(Builder builder) {
@@ -40,58 +41,37 @@ public class UpdateAllColumnsMethodGenerator extends AbstractJavaInterfaceMethod
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        Set<FullyQualifiedJavaType> imports = new HashSet<>();
-
-        FullyQualifiedJavaType parameterAndReturnType = new FullyQualifiedJavaType(
-                "org.mybatis.dynamic.sql.dsl.UpdateDSL"); //$NON-NLS-1$
-        imports.add(parameterAndReturnType);
-
-        imports.add(recordType);
-
-        Method method = new Method("updateAllColumns"); //$NON-NLS-1$
-        method.setStatic(true);
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, imports);
-
-        method.setReturnType(parameterAndReturnType);
-        method.addParameter(new Parameter(recordType, "row")); //$NON-NLS-1$
-        method.addParameter(new Parameter(parameterAndReturnType, "dsl")); //$NON-NLS-1$
-
-        method.addBodyLines(fragmentGenerator.getSetEqualLinesForUpdateStatement(introspectedTable.getAllColumns(),
-                "return dsl", indenter.javaIndent(2), true)); //$NON-NLS-1$
-
-        JavaMethodAndImports answer = JavaMethodAndImports.withMethod(method)
-                .withImports(imports)
-                .build();
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientUpdateAllColumnsMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FullyQualifiedJavaType recordType;
-        private @Nullable FragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FullyQualifiedJavaType recordType;
+
+        @Nullable
+        private FragmentGenerator fragmentGenerator;
 
         public Builder withRecordType(FullyQualifiedJavaType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(FragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UpdateAllColumnsMethodGenerator build() {
-            return new UpdateAllColumnsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

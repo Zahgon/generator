@@ -16,7 +16,6 @@
 package org.mybatis.generator.config.xml;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
@@ -31,7 +30,6 @@ import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.codegen.XmlConstants;
 import org.mybatis.generator.config.Configuration;
@@ -45,9 +43,13 @@ import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 
 public class ConfigurationParser {
+
     private final List<String> warnings = new ArrayList<>();
+
     private final List<String> parseErrors = new ArrayList<>();
-    private final @Nullable Properties extraProperties;
+
+    @Nullable
+    private final Properties extraProperties;
 
     public ConfigurationParser() {
         this(null);
@@ -77,70 +79,62 @@ public class ConfigurationParser {
     }
 
     public List<String> getWarnings() {
-        return Collections.unmodifiableList(warnings);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Configuration parseConfiguration(File inputFile) throws IOException, XMLParserException {
-        try (BufferedReader fr = Files.newBufferedReader(inputFile.toPath())) {
-            return parseConfiguration(fr);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Configuration parseConfiguration(Reader reader) throws IOException, XMLParserException {
-        InputSource is = new InputSource(reader);
-        return parseConfiguration(is);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Configuration parseConfiguration(InputStream inputStream) throws IOException, XMLParserException {
-        InputSource is = new InputSource(inputStream);
-        return parseConfiguration(is);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Configuration parseConfiguration(InputSource inputSource) throws IOException, XMLParserException {
         parseErrors.clear();
         warnings.clear();
-
         try {
             Document document = basicParse(inputSource);
-
             if (document == null || !parseErrors.isEmpty()) {
-                throw new XMLParserException(getString("RuntimeError.31"), parseErrors); //$NON-NLS-1$
+                //$NON-NLS-1$
+                throw new XMLParserException(getString("RuntimeError.31"), parseErrors);
             }
-
             Configuration config;
             Element rootNode = document.getDocumentElement();
             DocumentType docType = document.getDoctype();
-            if (rootNode.getNodeType() == Node.ELEMENT_NODE
-                    && docType.getPublicId().equals(XmlConstants.MYBATIS_GENERATOR_CONFIG_PUBLIC_ID)) {
+            if (rootNode.getNodeType() == Node.ELEMENT_NODE && docType.getPublicId().equals(XmlConstants.MYBATIS_GENERATOR_CONFIG_PUBLIC_ID)) {
                 config = parseMyBatisGeneratorConfiguration(rootNode);
             } else {
-                throw new XMLParserException(getString("RuntimeError.5")); //$NON-NLS-1$
+                //$NON-NLS-1$
+                throw new XMLParserException(getString("RuntimeError.5"));
             }
-
             if (!parseErrors.isEmpty()) {
-                throw new XMLParserException(getString("RuntimeError.31"), parseErrors); //$NON-NLS-1$
+                //$NON-NLS-1$
+                throw new XMLParserException(getString("RuntimeError.31"), parseErrors);
             }
-
             return config;
         } catch (ParserConfigurationException e) {
             throw new XMLParserException(e.getMessage(), e, parseErrors);
         }
     }
 
-    private @Nullable Document basicParse(InputSource inputSource) throws IOException, ParserConfigurationException,
-            XMLParserException {
+    @Nullable
+    private Document basicParse(InputSource inputSource) throws IOException, ParserConfigurationException, XMLParserException {
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, ""); //$NON-NLS-1$
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, ""); //$NON-NLS-1$
+        //$NON-NLS-1$
+        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+        //$NON-NLS-1$
+        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
         factory.setValidating(true);
-
         factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
         DocumentBuilder builder = factory.newDocumentBuilder();
         builder.setEntityResolver(new ParserEntityResolver());
-
         ParserErrorHandler handler = new ParserErrorHandler(warnings, parseErrors);
         builder.setErrorHandler(handler);
-
         Document document = null;
         try {
             document = builder.parse(inputSource);
@@ -152,7 +146,6 @@ public class ConfigurationParser {
                 parseErrors.add(e.getException().getMessage());
             }
         }
-
         return document;
     }
 

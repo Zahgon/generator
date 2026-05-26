@@ -16,12 +16,12 @@
 package org.mybatis.generator.config;
 
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 
 public abstract class TypedPropertyHolder extends PropertyHolder {
 
-    protected final @Nullable String configurationType;
+    @Nullable
+    protected final String configurationType;
 
     protected TypedPropertyHolder(TypedBuilder<?> builder) {
         super(builder);
@@ -29,11 +29,13 @@ public abstract class TypedPropertyHolder extends PropertyHolder {
     }
 
     public Optional<String> getConfigurationType() {
-        return Optional.ofNullable(configurationType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract static class TypedBuilder<T extends TypedBuilder<T>> extends AbstractBuilder<T> {
-        protected @Nullable String configurationType;
+
+        @Nullable
+        protected String configurationType;
 
         /**
          * Sets the value of the type specified in the configuration. If the special
@@ -43,8 +45,7 @@ public abstract class TypedPropertyHolder extends PropertyHolder {
          *      subclasses, if the special value DEFAULT is specified, then the value will be ignored.
          */
         public T withConfigurationType(@Nullable String configurationType) {
-            this.configurationType = configurationType;
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

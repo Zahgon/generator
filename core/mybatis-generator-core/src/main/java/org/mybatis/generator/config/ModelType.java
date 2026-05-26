@@ -16,7 +16,6 @@
 package org.mybatis.generator.config;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import org.mybatis.generator.exception.InternalException;
 
 /**
@@ -25,10 +24,15 @@ import org.mybatis.generator.exception.InternalException;
  * @author Jeff Butler
  */
 public enum ModelType {
-    HIERARCHICAL("hierarchical"), //$NON-NLS-1$
-    FLAT("flat"), //$NON-NLS-1$
-    CONDITIONAL("conditional"), //$NON-NLS-1$
-    RECORD("record"); //$NON-NLS-1$
+
+    //$NON-NLS-1$
+    HIERARCHICAL("hierarchical"),
+    //$NON-NLS-1$
+    FLAT("flat"),
+    //$NON-NLS-1$
+    CONDITIONAL("conditional"),
+    //$NON-NLS-1$
+    RECORD("record");
 
     private final String type;
 
@@ -37,16 +41,6 @@ public enum ModelType {
     }
 
     public static ModelType getModelType(String type) {
-        if (HIERARCHICAL.type.equalsIgnoreCase(type)) {
-            return HIERARCHICAL;
-        } else if (FLAT.type.equalsIgnoreCase(type)) {
-            return FLAT;
-        } else if (CONDITIONAL.type.equalsIgnoreCase(type)) {
-            return CONDITIONAL;
-        } else if (RECORD.type.equalsIgnoreCase(type)) {
-            return RECORD;
-        } else {
-            throw new InternalException(getString("RuntimeError.13", type)); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

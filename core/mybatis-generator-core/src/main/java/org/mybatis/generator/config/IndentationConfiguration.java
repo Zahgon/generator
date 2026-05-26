@@ -20,10 +20,18 @@ import org.mybatis.generator.api.IndentType;
 import org.mybatis.generator.api.Indenter;
 
 public class IndentationConfiguration {
-    private final @Nullable IndentType javaIndentType;
-    private final @Nullable Integer javaIndentAmount;
-    private final @Nullable IndentType xmlIndentType;
-    private final @Nullable Integer xmlIndentAmount;
+
+    @Nullable
+    private final IndentType javaIndentType;
+
+    @Nullable
+    private final Integer javaIndentAmount;
+
+    @Nullable
+    private final IndentType xmlIndentType;
+
+    @Nullable
+    private final Integer xmlIndentAmount;
 
     private IndentationConfiguration(Builder builder) {
         javaIndentType = builder.javaIndentType;
@@ -33,42 +41,41 @@ public class IndentationConfiguration {
     }
 
     public Indenter getIndenter() {
-        return new Indenter.Builder()
-                .withJavaIndentType(javaIndentType)
-                .withJavaIndentAmount(javaIndentAmount)
-                .withXmlIndentType(xmlIndentType)
-                .withXmlIndentAmount(xmlIndentAmount)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable IndentType javaIndentType;
-        private @Nullable Integer javaIndentAmount;
-        private @Nullable IndentType xmlIndentType;
-        private @Nullable Integer xmlIndentAmount;
+
+        @Nullable
+        private IndentType javaIndentType;
+
+        @Nullable
+        private Integer javaIndentAmount;
+
+        @Nullable
+        private IndentType xmlIndentType;
+
+        @Nullable
+        private Integer xmlIndentAmount;
 
         public Builder withJavaIndentType(IndentType javaIndentType) {
-            this.javaIndentType = javaIndentType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withJavaIndentAmount(Integer javaIndentAmount) {
-            this.javaIndentAmount = javaIndentAmount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withXmlIndentType(IndentType xmlIndentType) {
-            this.xmlIndentType = xmlIndentType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withXmlIndentAmount(Integer xmlIndentAmount) {
-            this.xmlIndentAmount = xmlIndentAmount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public IndentationConfiguration build() {
-            return new IndentationConfiguration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

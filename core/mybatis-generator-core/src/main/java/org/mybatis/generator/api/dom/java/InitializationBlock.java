@@ -22,7 +22,9 @@ import java.util.List;
 public class InitializationBlock {
 
     private boolean isStatic;
+
     private final List<String> bodyLines = new ArrayList<>();
+
     private final List<String> javaDocLines = new ArrayList<>();
 
     public InitializationBlock() {
@@ -34,38 +36,38 @@ public class InitializationBlock {
     }
 
     public boolean isStatic() {
-        return isStatic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStatic(boolean isStatic) {
-        this.isStatic = isStatic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getBodyLines() {
-        return bodyLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addBodyLine(String line) {
-        bodyLines.add(line);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addBodyLine(int index, String line) {
-        bodyLines.add(index, line);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addBodyLines(Collection<String> lines) {
-        bodyLines.addAll(lines);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addBodyLines(int index, Collection<String> lines) {
-        bodyLines.addAll(index, lines);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getJavaDocLines() {
-        return javaDocLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addJavaDocLine(String javaDocLine) {
-        javaDocLines.add(javaDocLine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

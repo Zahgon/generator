@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
@@ -32,8 +31,11 @@ import org.mybatis.generator.runtime.JavaMethodAndImports;
 import org.mybatis.generator.runtime.mybatis3.ListUtilities;
 
 public class InsertMultipleMethodGenerator extends AbstractJavaInterfaceMethodGenerator {
+
     private final FullyQualifiedJavaType recordType;
+
     private final String tableFieldName;
+
     private final FragmentGenerator fragmentGenerator;
 
     private InsertMultipleMethodGenerator(Builder builder) {
@@ -45,93 +47,44 @@ public class InsertMultipleMethodGenerator extends AbstractJavaInterfaceMethodGe
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        if (!introspectedTable.getRules().generateMultipleRowInsertForDSQL()) {
-            return Optional.empty();
-        }
-
-        Set<FullyQualifiedJavaType> imports = new HashSet<>();
-
-        imports.add(new FullyQualifiedJavaType("org.mybatis.dynamic.sql.util.mybatis3.MyBatis3Utils")); //$NON-NLS-1$
-        imports.add(recordType);
-
-        Method method = new Method("insertMultiple"); //$NON-NLS-1$
-        method.setDefault(true);
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, imports);
-        method.setReturnType(FullyQualifiedJavaType.getIntInstance());
-
-        FullyQualifiedJavaType parameterType = new FullyQualifiedJavaType("java.util.Collection"); //$NON-NLS-1$
-        parameterType.addTypeArgument(recordType);
-        imports.add(parameterType);
-
-        method.addParameter(new Parameter(parameterType, "records")); //$NON-NLS-1$
-
-        String methodName = introspectedTable.getGeneratedKey()
-                .map(gk -> "MyBatis3Utils.insertMultipleWithGeneratedKeys")
-                .orElse("MyBatis3Utils.insertMultiple");
-
-        method.addBodyLine("return " + methodName + "(this::insertMultiple, records, " //$NON-NLS-1$ //$NON-NLS-2$
-                + tableFieldName // $NON-NLS-1$
-                + ", c ->"); //$NON-NLS-1$
-
-        List<IntrospectedColumn> columns =
-                ListUtilities.filterColumnsForInsert(introspectedTable.getAllColumns());
-        boolean first = true;
-        for (IntrospectedColumn column : columns) {
-            String fieldName = fragmentGenerator.calculateFieldName(tableFieldName, column);
-
-            if (first) {
-                method.addBodyLine(indenter.javaIndent(1) + "c.withMappedColumn(" //$NON-NLS-1$
-                        + fieldName
-                        + ")"); //$NON-NLS-1$
-                first = false;
-            } else {
-                method.addBodyLine(indenter.javaIndent(1) + ".withMappedColumn(" //$NON-NLS-1$
-                        + fieldName
-                        + ")"); //$NON-NLS-1$
-            }
-        }
-
-        method.addBodyLine(");"); //$NON-NLS-1$
-
-        JavaMethodAndImports answer = JavaMethodAndImports.withMethod(method)
-                .withImports(imports)
-                .build();
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientInsertMultipleMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FullyQualifiedJavaType recordType;
-        private @Nullable String tableFieldName;
-        private @Nullable FragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FullyQualifiedJavaType recordType;
+
+        @Nullable
+        private String tableFieldName;
+
+        @Nullable
+        private FragmentGenerator fragmentGenerator;
 
         public Builder withRecordType(FullyQualifiedJavaType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withTableFieldName(String tableFieldName) {
-            this.tableFieldName = tableFieldName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(FragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = Objects.requireNonNull(fragmentGenerator);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public InsertMultipleMethodGenerator build() {
-            return new InsertMultipleMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

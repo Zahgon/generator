@@ -18,24 +18,16 @@ package org.mybatis.generator.api.dom.java.render;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import org.mybatis.generator.api.Indenter;
 import org.mybatis.generator.api.dom.java.TopLevelClass;
 
 public class TopLevelClassRenderer extends InnerClassRenderer {
+
     public TopLevelClassRenderer(Indenter indenter) {
         super(indenter);
     }
 
     public String render(TopLevelClass topLevelClass) {
-        List<String> lines = new ArrayList<>();
-
-        lines.addAll(topLevelClass.getFileCommentLines());
-        lines.addAll(renderPackage(topLevelClass));
-        lines.addAll(renderStaticImports(topLevelClass));
-        lines.addAll(renderImports(topLevelClass));
-        lines.addAll(render(topLevelClass, topLevelClass));
-
-        return lines.stream().collect(Collectors.joining(System.lineSeparator()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

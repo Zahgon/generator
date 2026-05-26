@@ -21,10 +21,12 @@ import com.github.javaparser.printer.Printer;
 import org.mybatis.generator.exception.MergeException;
 
 public abstract class AbstractJavaMerger implements JavaFileMerger {
+
     protected final Printer printer;
+
     private final boolean isLexicalPreserving;
 
-    protected  AbstractJavaMerger(Printer printer, boolean isLexicalPreserving) {
+    protected AbstractJavaMerger(Printer printer, boolean isLexicalPreserving) {
         this.printer = printer;
         this.isLexicalPreserving = isLexicalPreserving;
     }
@@ -39,30 +41,8 @@ public abstract class AbstractJavaMerger implements JavaFileMerger {
      */
     @Override
     public String getMergedSource(String newFileContent, String existingFileContent) throws MergeException {
-        ParserConfiguration parserConfiguration = new ParserConfiguration();
-        parserConfiguration.setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_25);
-        if (isLexicalPreserving) {
-            parserConfiguration.setLexicalPreservationEnabled(true);
-        }
-        JavaParser javaParser = new JavaParser(parserConfiguration);
-
-        ParseResults existingFileParseResults = JavaMergeUtilities.parseAndFindMainTypeDeclaration(javaParser,
-                existingFileContent, MergeFileType.EXISTING_FILE);
-
-        // Gather custom members from the existing file. If none, just return the new file as is
-        CustomMemberGatherer customMemberGatherer =
-                new CustomMemberGatherer(existingFileParseResults.typeDeclaration());
-        if (!customMemberGatherer.hasAnyMembersToMerge()) {
-            return newFileContent;
-        }
-
-        // Custom members exist, need to merge...
-        ParseResults newFileParseResults = JavaMergeUtilities.parseAndFindMainTypeDeclaration(javaParser,
-                newFileContent, MergeFileType.NEW_FILE);
-
-        return performMerge(customMemberGatherer, existingFileParseResults, newFileParseResults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected abstract String performMerge(CustomMemberGatherer customMemberGatherer,
-                                           ParseResults existingFileParseResults, ParseResults newFileParseResults);
+    protected abstract String performMerge(CustomMemberGatherer customMemberGatherer, ParseResults existingFileParseResults, ParseResults newFileParseResults);
 }

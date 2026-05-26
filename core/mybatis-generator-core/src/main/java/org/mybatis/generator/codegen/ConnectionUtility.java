@@ -16,10 +16,8 @@
 package org.mybatis.generator.codegen;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.sql.Connection;
 import java.sql.SQLException;
-
 import org.mybatis.generator.config.ConnectionFactoryConfiguration;
 import org.mybatis.generator.config.Context;
 import org.mybatis.generator.config.JDBCConnectionConfiguration;
@@ -28,6 +26,7 @@ import org.mybatis.generator.internal.JDBCConnectionFactory;
 import org.mybatis.generator.internal.ObjectFactory;
 
 public final class ConnectionUtility {
+
     private ConnectionUtility() {
         // utility class - no instances
     }
@@ -44,18 +43,6 @@ public final class ConnectionUtility {
      * @throws SQLException if any error occurs while creating the connection
      */
     public static Connection getConnection(Context context) throws SQLException {
-        // if both configs are null, it is an internal error - we should have caught that with validation
-
-        JDBCConnectionConfiguration jdbcConfig = context.getJDBCConnectionConfiguration();
-        if (jdbcConfig != null) {
-            return new JDBCConnectionFactory(jdbcConfig).getConnection();
-        } else {
-            ConnectionFactoryConfiguration config = context.getConnectionFactoryConfiguration();
-            if (config == null) {
-                throw new InternalException(getString("RuntimeError.23", context.getId())); //$NON-NLS-1$
-            }
-
-            return ObjectFactory.createConnectionFactory(config).getConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

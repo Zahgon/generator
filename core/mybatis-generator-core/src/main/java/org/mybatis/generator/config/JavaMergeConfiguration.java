@@ -16,12 +16,14 @@
 package org.mybatis.generator.config;
 
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 
 public class JavaMergeConfiguration {
+
     private final boolean isLexicalPreserving;
+
     private final ImportSortStrategy importSortStrategy;
+
     private final MergeStrategy mergeStrategy;
 
     private JavaMergeConfiguration(Builder builder) {
@@ -31,47 +33,45 @@ public class JavaMergeConfiguration {
     }
 
     public boolean isLexicalPreserving() {
-        return isLexicalPreserving;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MergeStrategy mergeStrategy() {
-        return mergeStrategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ImportSortStrategy importSortType() {
-        return importSortStrategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JavaMergeConfiguration defaultMergeConfiguration() {
-        return new Builder()
-                .isLexicalPreserving(false)
-                .withMergeStrategy(MergeStrategy.MERGE_INTO_EXISTING)
-                .withImportSortType(ImportSortStrategy.ECLIPSE)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private boolean isLexicalPreserving;
-        private @Nullable ImportSortStrategy importSortStrategy;
-        private @Nullable MergeStrategy mergeStrategy;
+
+        @Nullable
+        private ImportSortStrategy importSortStrategy;
+
+        @Nullable
+        private MergeStrategy mergeStrategy;
 
         public Builder isLexicalPreserving(boolean isLexicalPreserving) {
-            this.isLexicalPreserving = isLexicalPreserving;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImportSortType(@Nullable ImportSortStrategy importSortStrategy) {
-            this.importSortStrategy = importSortStrategy;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withMergeStrategy(@Nullable MergeStrategy mergeStrategy) {
-            this.mergeStrategy = mergeStrategy;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public JavaMergeConfiguration build() {
-            return new JavaMergeConfiguration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

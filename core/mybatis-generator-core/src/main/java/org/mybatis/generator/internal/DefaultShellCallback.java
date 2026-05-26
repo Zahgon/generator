@@ -16,13 +16,11 @@
 package org.mybatis.generator.internal;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.StringTokenizer;
-
 import org.mybatis.generator.api.ShellCallback;
 import org.mybatis.generator.exception.ShellException;
 
@@ -34,35 +32,6 @@ public class DefaultShellCallback implements ShellCallback {
 
     @Override
     public File getDirectory(String targetProject, String targetPackage) throws ShellException {
-        // targetProject is interpreted as a directory that must already exist
-        //
-        // targetPackage is interpreted as a subdirectory, but in package
-        // format (with dots instead of slashes). The subdirectory will be
-        // created if it does not already exist
-
-        Path targetProjectDirectory = Path.of(targetProject);
-        if (!Files.isDirectory(targetProjectDirectory)) {
-            throw new ShellException(getString("Warning.9", //$NON-NLS-1$
-                    targetProject));
-        }
-
-        StringBuilder sb = new StringBuilder();
-        StringTokenizer st = new StringTokenizer(targetPackage, "."); //$NON-NLS-1$
-        while (st.hasMoreTokens()) {
-            sb.append(st.nextToken());
-            sb.append(File.separatorChar);
-        }
-
-        Path directory = targetProjectDirectory.resolve(sb.toString());
-        if (!Files.isDirectory(directory)) {
-            try {
-                Files.createDirectories(directory);
-            } catch (IOException e) {
-                throw new ShellException(getString("Warning.10", //$NON-NLS-1$
-                        directory.toFile().getAbsolutePath()));
-            }
-        }
-
-        return directory.toFile();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

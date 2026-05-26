@@ -17,7 +17,6 @@ package org.mybatis.generator.plugins;
 
 import java.util.List;
 import java.util.Properties;
-
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
 import org.mybatis.generator.api.dom.java.Field;
@@ -42,78 +41,52 @@ import org.mybatis.generator.api.dom.kotlin.KotlinType;
 public class SerializablePlugin extends PluginAdapter {
 
     private final FullyQualifiedJavaType serializable;
+
     private final FullyQualifiedJavaType gwtSerializable;
+
     private boolean addGWTInterface;
+
     private boolean suppressJavaInterface;
 
     public SerializablePlugin() {
         super();
-        serializable = new FullyQualifiedJavaType("java.io.Serializable"); //$NON-NLS-1$
-        gwtSerializable = new FullyQualifiedJavaType("com.google.gwt.user.client.rpc.IsSerializable"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        serializable = new FullyQualifiedJavaType("java.io.Serializable");
+        //$NON-NLS-1$
+        gwtSerializable = new FullyQualifiedJavaType("com.google.gwt.user.client.rpc.IsSerializable");
     }
 
     @Override
     public boolean validate(List<String> warnings) {
-        // this plugin is always valid
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProperties(Properties properties) {
-        super.setProperties(properties);
-        addGWTInterface = Boolean.parseBoolean(properties.getProperty("addGWTInterface")); //$NON-NLS-1$
-        suppressJavaInterface = Boolean.parseBoolean(properties.getProperty("suppressJavaInterface")); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean modelBaseRecordClassGenerated(TopLevelClass topLevelClass,
-            IntrospectedTable introspectedTable) {
-        return makeSerializable(topLevelClass, introspectedTable);
+    public boolean modelBaseRecordClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean modelPrimaryKeyClassGenerated(TopLevelClass topLevelClass,
-            IntrospectedTable introspectedTable) {
-        return makeSerializable(topLevelClass, introspectedTable);
+    public boolean modelPrimaryKeyClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean modelRecordWithBLOBsClassGenerated(
-            TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
-        return makeSerializable(topLevelClass, introspectedTable);
+    public boolean modelRecordWithBLOBsClassGenerated(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected boolean makeSerializable(TopLevelClass topLevelClass,
-            IntrospectedTable introspectedTable) {
-        if (addGWTInterface) {
-            topLevelClass.addImportedType(gwtSerializable);
-            topLevelClass.addSuperInterface(gwtSerializable);
-        }
-
-        if (!suppressJavaInterface) {
-            topLevelClass.addImportedType(serializable);
-            topLevelClass.addSuperInterface(serializable);
-
-            Field field = new Field("serialVersionUID", //$NON-NLS-1$
-                    new FullyQualifiedJavaType("long")); //$NON-NLS-1$
-            field.setFinal(true);
-            field.setInitializationString("1L"); //$NON-NLS-1$
-            field.setStatic(true);
-            field.setVisibility(JavaVisibility.PRIVATE);
-
-            commentGenerator.addFieldAnnotation(field, introspectedTable, topLevelClass.getImportedTypes());
-
-            topLevelClass.addField(field);
-        }
-
-        return true;
+    protected boolean makeSerializable(TopLevelClass topLevelClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean kotlinDataClassGenerated(KotlinFile kotlinFile, KotlinType dataClass,
-            IntrospectedTable introspectedTable) {
-        kotlinFile.addImport("java.io.Serializable"); //$NON-NLS-1$
-        dataClass.addSuperType("Serializable"); //$NON-NLS-1$
-        return true;
+    public boolean kotlinDataClassGenerated(KotlinFile kotlinFile, KotlinType dataClass, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

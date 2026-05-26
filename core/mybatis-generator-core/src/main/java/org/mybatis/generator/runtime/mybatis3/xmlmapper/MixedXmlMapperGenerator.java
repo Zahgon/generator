@@ -25,38 +25,39 @@ public class MixedXmlMapperGenerator extends XMLMapperGenerator {
 
     @Override
     protected void addSelectByPrimaryKeyElement(XmlElement parentElement) {
-        // turn off this element in the mixed mapper
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addDeleteByPrimaryKeyElement(XmlElement parentElement) {
-        // turn off this element in the mixed mapper
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addInsertElement(XmlElement parentElement) {
-        // turn off this element in the mixed mapper
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByPrimaryKeyWithBLOBsElement(XmlElement parentElement) {
-        // turn off this element in the mixed mapper
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void addUpdateByPrimaryKeyWithoutBLOBsElement(XmlElement parentElement) {
-        // turn off this element in the mixed mapper
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends XMLMapperGenerator.Builder {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public MixedXmlMapperGenerator build() {
-            return new MixedXmlMapperGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

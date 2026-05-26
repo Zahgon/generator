@@ -24,7 +24,6 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
-
 import org.jspecify.annotations.Nullable;
 
 public class StringUtility {
@@ -36,139 +35,66 @@ public class StringUtility {
         super();
     }
 
-    public static @Nullable String trimToNull(@Nullable String s) {
-        if (s == null) {
-            return null;
-        } else {
-            var d = s.trim();
-            return d.isEmpty() ? null : d;
-        }
+    @Nullable
+    public static String trimToNull(@Nullable String s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static @Nullable Boolean parseNullableBoolean(@Nullable String s) {
-        return s == null ? null : Boolean.valueOf(s);
+    @Nullable
+    public static Boolean parseNullableBoolean(@Nullable String s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean stringHasValue(@Nullable String s) {
-        return s != null && !s.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String stringValueOrElse(@Nullable String s, String defaultValue) {
-        if (stringHasValue(s)) {
-            return s;
-        } else {
-            return defaultValue;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T extends Throwable> String stringValueOrElseThrow(@Nullable String s,
-                                                                      Supplier<T> exceptionSupplier) throws T {
-        if (stringHasValue(s)) {
-            return s;
-        } else {
-            throw exceptionSupplier.get();
-        }
+    public static <T extends Throwable> String stringValueOrElseThrow(@Nullable String s, Supplier<T> exceptionSupplier) throws T {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String stringValueOrElseGet(@Nullable String s, Supplier<String> supplier) {
-        return mapStringValueOrElseGet(s, UnaryOperator.identity(), supplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T> T mapStringValueOrElseGet(@Nullable String s, Function<String, T> mapper,
-                                                Supplier<T> supplier) {
-        if (stringHasValue(s)) {
-            return mapper.apply(s);
-        } else {
-            return supplier.get();
-        }
+    public static <T> T mapStringValueOrElseGet(@Nullable String s, Function<String, T> mapper, Supplier<T> supplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String mapStringValueOrElse(@Nullable String s, UnaryOperator<String> mapper, String defaultValue) {
-        if (stringHasValue(s)) {
-            return mapper.apply(s);
-        } else {
-            return defaultValue;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void ifStringHasValueElse(@Nullable String s, Consumer<String> consumer,
-                                            Runnable runnable) {
-        if (stringHasValue(s)) {
-            consumer.accept(s);
-        } else {
-            runnable.run();
-        }
+    public static void ifStringHasValueElse(@Nullable String s, Consumer<String> consumer, Runnable runnable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String composeFullyQualifiedTableName(@Nullable String catalog,
-            @Nullable String schema, String tableName, char separator) {
-        StringBuilder sb = new StringBuilder();
-
-        if (stringHasValue(catalog)) {
-            sb.append(catalog);
-            sb.append(separator);
-        }
-
-        if (stringHasValue(schema)) {
-            sb.append(schema);
-            sb.append(separator);
-        } else {
-            if (!sb.isEmpty()) {
-                sb.append(separator);
-            }
-        }
-
-        sb.append(tableName);
-
-        return sb.toString();
+    public static String composeFullyQualifiedTableName(@Nullable String catalog, @Nullable String schema, String tableName, char separator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean stringContainsSpace(@Nullable String s) {
-        return s != null && s.indexOf(' ') != -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String escapeStringForJava(String s) {
-        StringTokenizer st = new StringTokenizer(s, "\"", true); //$NON-NLS-1$
-        StringBuilder sb = new StringBuilder();
-        while (st.hasMoreTokens()) {
-            String token = st.nextToken();
-            if ("\"".equals(token)) { //$NON-NLS-1$
-                sb.append("\\\""); //$NON-NLS-1$
-            } else {
-                sb.append(token);
-            }
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String escapeStringForKotlin(String s) {
-        StringTokenizer st = new StringTokenizer(s, "\"$", true); //$NON-NLS-1$
-        StringBuilder sb = new StringBuilder();
-        while (st.hasMoreTokens()) {
-            String token = st.nextToken();
-            if ("\"".equals(token)) { //$NON-NLS-1$
-                sb.append("\\\""); //$NON-NLS-1$
-            } else if ("$".equals(token)) { //$NON-NLS-1$
-                sb.append("\\$"); //$NON-NLS-1$
-            } else {
-                sb.append(token);
-            }
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isTrue(@Nullable String s) {
-        return Boolean.parseBoolean(s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean stringContainsSQLWildcard(@Nullable String s) {
-        if (s == null) {
-            return false;
-        }
-
-        return s.indexOf('%') != -1 || s.indexOf('_') != -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,36 +106,14 @@ public class StringUtility {
      * @return Set of tokens
      */
     public static Set<String> tokenize(@Nullable String in) {
-        return mapStringValueOrElseGet(in, str -> {
-            Set<String> answer = new HashSet<>();
-            StringTokenizer st = new StringTokenizer(str, ","); //$NON-NLS-1$
-            while (st.hasMoreTokens()) {
-                String s = st.nextToken().trim();
-                if (!s.isEmpty()) {
-                    answer.add(s);
-                }
-            }
-            return answer;
-        }, Collections::emptySet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String convertCamelCaseToSnakeCase(String in) {
-        if (in.chars().anyMatch(Character::isLowerCase)) {
-            return in
-                    .replaceAll("([A-Z])(?=[A-Z])", "$1_") //$NON-NLS-1$ //$NON-NLS-2$
-                    .replaceAll("([a-z])([A-Z])", "$1_$2") //$NON-NLS-1$ //$NON-NLS-2$
-                    .toUpperCase();
-        } else {
-            // if all upper case, then return the string as is
-            return in;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<String> removeLastEmptyLine(List<String> lines) {
-        if (lines.get(lines.size() - 1).isEmpty()) {
-            return lines.subList(0, lines.size() - 1);
-        } else {
-            return lines;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

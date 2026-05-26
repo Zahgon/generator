@@ -19,12 +19,12 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import org.mybatis.generator.api.Indenter;
 import org.mybatis.generator.api.dom.xml.DocType;
 import org.mybatis.generator.api.dom.xml.Document;
 
 public class DocumentRenderer {
+
     private final Indenter indenter;
 
     public DocumentRenderer(Indenter indenter) {
@@ -32,26 +32,24 @@ public class DocumentRenderer {
     }
 
     public String render(Document document) {
-        return Stream.of(renderXmlHeader(),
-                renderDocType(document),
-                renderRootElement(document))
-                .flatMap(Function.identity())
-                .collect(Collectors.joining(System.lineSeparator()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Stream<String> renderXmlHeader() {
-        return Stream.of("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        return Stream.of("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
     }
 
     private Stream<String> renderDocType(Document document) {
-        return Stream.of("<!DOCTYPE " //$NON-NLS-1$
-                + document.getRootElement().getName()
-                + document.getDocType().map(this::renderDocType).orElse("") //$NON-NLS-1$
-                + ">"); //$NON-NLS-1$
+        return Stream.of(//$NON-NLS-1$
+        "<!DOCTYPE " + document.getRootElement().getName() + //$NON-NLS-1$
+        document.getDocType().map(this::renderDocType).orElse("") + //$NON-NLS-1$
+        ">");
     }
 
     private String renderDocType(DocType docType) {
-        return " " + docType.accept(new DocTypeRenderer()); //$NON-NLS-1$
+        //$NON-NLS-1$
+        return " " + docType.accept(new DocTypeRenderer());
     }
 
     private Stream<String> renderRootElement(Document document) {

@@ -16,7 +16,6 @@
 package org.mybatis.generator.runtime.mybatis3.xmlmapper.elements;
 
 import java.util.Optional;
-
 import org.mybatis.generator.api.dom.xml.Attribute;
 import org.mybatis.generator.api.dom.xml.TextElement;
 import org.mybatis.generator.api.dom.xml.XmlElement;
@@ -29,54 +28,23 @@ public class SimpleSelectByPrimaryKeyElementGenerator extends AbstractXmlMapperE
 
     @Override
     public Optional<XmlElement> generateElement() {
-        if (!introspectedTable.getRules().generateSelectByPrimaryKey()) {
-            return Optional.empty();
-        }
-
-        XmlElement answer = new XmlElement("select"); //$NON-NLS-1$
-
-        answer.addAttribute(new Attribute(
-                "id", introspectedTable.getSelectByPrimaryKeyStatementId())); //$NON-NLS-1$
-        answer.addAttribute(new Attribute("resultMap", //$NON-NLS-1$
-                introspectedTable.getBaseResultMapId()));
-
-        String parameterType;
-        // PK fields are in the base class. If more than on PK
-        // field, then they are coming in a map.
-        if (introspectedTable.getPrimaryKeyColumns().size() > 1) {
-            parameterType = "map"; //$NON-NLS-1$
-        } else {
-            parameterType = introspectedTable.getPrimaryKeyColumns().get(0)
-                    .getFullyQualifiedJavaType().toString();
-        }
-
-        answer.addAttribute(new Attribute("parameterType", parameterType)); //$NON-NLS-1$
-
-        commentGenerator.addComment(answer);
-
-        buildSelectList("select ", introspectedTable.getAllColumns()).forEach(answer::addElement); //$NON-NLS-1$
-
-        String fromLine = "from " + introspectedTable.getAliasedFullyQualifiedRuntimeTableName(); //$NON-NLS-1$
-        answer.addElement(new TextElement(fromLine));
-
-        buildPrimaryKeyWhereClause().forEach(answer::addElement);
-
-        return Optional.of(answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(XmlElement element) {
-        return pluginAggregator.sqlMapSelectByPrimaryKeyElementGenerated(element, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SimpleSelectByPrimaryKeyElementGenerator build() {
-            return new SimpleSelectByPrimaryKeyElementGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

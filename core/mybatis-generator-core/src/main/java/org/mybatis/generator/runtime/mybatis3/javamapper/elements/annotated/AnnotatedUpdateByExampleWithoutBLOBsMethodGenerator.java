@@ -27,29 +27,19 @@ public class AnnotatedUpdateByExampleWithoutBLOBsMethodGenerator extends UpdateB
 
     @Override
     protected JavaMethodParts extraMethodParts() {
-        FullyQualifiedJavaType fqjt = new FullyQualifiedJavaType(introspectedTable.getMyBatis3SqlProviderType());
-
-        String annotation = "@UpdateProvider(type=" //$NON-NLS-1$
-                + fqjt.getShortName()
-                + ".class, method=\"" //$NON-NLS-1$
-                + introspectedTable.getUpdateByExampleStatementId()
-                + "\")"; //$NON-NLS-1$
-
-        return new JavaMethodParts.Builder()
-                .withAnnotation(annotation)
-                .withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.UpdateProvider")) //$NON-NLS-1$
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class AnnotatedBuilder extends UpdateByExampleWithoutBLOBsMethodGenerator.Builder {
+
         @Override
         protected AnnotatedBuilder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AnnotatedUpdateByExampleWithoutBLOBsMethodGenerator build() {
-            return new AnnotatedUpdateByExampleWithoutBLOBsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

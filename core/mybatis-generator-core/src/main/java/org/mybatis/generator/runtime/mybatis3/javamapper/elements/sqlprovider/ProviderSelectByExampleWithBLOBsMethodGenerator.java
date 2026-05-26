@@ -16,13 +16,11 @@
 package org.mybatis.generator.runtime.mybatis3.javamapper.elements.sqlprovider;
 
 import java.util.List;
-
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.Method;
 import org.mybatis.generator.api.dom.java.TopLevelClass;
 
-public class ProviderSelectByExampleWithBLOBsMethodGenerator
-        extends ProviderSelectByExampleWithoutBLOBsMethodGenerator {
+public class ProviderSelectByExampleWithBLOBsMethodGenerator extends ProviderSelectByExampleWithoutBLOBsMethodGenerator {
 
     protected ProviderSelectByExampleWithBLOBsMethodGenerator(Builder builder) {
         super(builder);
@@ -30,34 +28,34 @@ public class ProviderSelectByExampleWithBLOBsMethodGenerator
 
     @Override
     protected List<IntrospectedColumn> getColumns() {
-        return introspectedTable.getAllColumns();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getMethodName() {
-        return introspectedTable.getSelectByExampleWithBLOBsStatementId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean shouldGenerate() {
-        return introspectedTable.getRules().generateSelectByExampleWithBLOBs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, TopLevelClass topLevelClass) {
-        return pluginAggregator
-                .providerSelectByExampleWithBLOBsMethodGenerated(method, topLevelClass, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends ProviderSelectByExampleWithoutBLOBsMethodGenerator.Builder {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ProviderSelectByExampleWithBLOBsMethodGenerator build() {
-            return new ProviderSelectByExampleWithBLOBsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

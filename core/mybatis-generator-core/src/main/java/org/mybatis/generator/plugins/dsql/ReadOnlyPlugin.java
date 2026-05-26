@@ -18,7 +18,6 @@ package org.mybatis.generator.plugins.dsql;
 import java.util.List;
 import java.util.Objects;
 import java.util.Properties;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.CommentGenerator;
 import org.mybatis.generator.api.CompositePlugin;
@@ -33,44 +32,49 @@ import org.mybatis.generator.config.Context;
  * @author Jeff Butler
  */
 public class ReadOnlyPlugin extends CompositePlugin {
-    private @Nullable Context context;
+
+    @Nullable
+    private Context context;
+
     private final Properties properties = new Properties();
-    private @Nullable CommentGenerator commentGenerator;
-    private @Nullable KnownRuntime knownRuntime;
-    private @Nullable Indenter indenter;
+
+    @Nullable
+    private CommentGenerator commentGenerator;
+
+    @Nullable
+    private KnownRuntime knownRuntime;
+
+    @Nullable
+    private Indenter indenter;
 
     @Override
     public void setContext(Context context) {
-        this.context = context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProperties(Properties properties) {
-        this.properties.putAll(properties);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCommentGenerator(CommentGenerator commentGenerator) {
-        this.commentGenerator = commentGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setKnownRuntime(KnownRuntime knownRuntime) {
-        this.knownRuntime = knownRuntime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setIndenter(Indenter indenter) {
-        this.indenter = indenter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean validate(List<String> warnings) {
-        addPlugin(initializePlugin(new DisableDeletePlugin()));
-        addPlugin(initializePlugin(new DisableInsertPlugin()));
-        addPlugin(initializePlugin(new DisableUpdatePlugin()));
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Plugin initializePlugin(Plugin plugin) {

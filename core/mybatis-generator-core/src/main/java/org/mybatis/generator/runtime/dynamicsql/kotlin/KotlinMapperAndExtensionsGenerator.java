@@ -16,10 +16,8 @@
 package org.mybatis.generator.runtime.dynamicsql.kotlin;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import org.mybatis.generator.api.dom.kotlin.FullyQualifiedKotlinType;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
 import org.mybatis.generator.api.dom.kotlin.KotlinType;
@@ -49,351 +47,140 @@ import org.mybatis.generator.runtime.dynamicsql.kotlin.elements.UpdateByPrimaryK
 import org.mybatis.generator.runtime.dynamicsql.kotlin.elements.UpdateSelectiveColumnsExtensionFunctionGenerator;
 
 public class KotlinMapperAndExtensionsGenerator extends AbstractKotlinGenerator {
+
     // record type for insert, select, update
     protected final FullyQualifiedKotlinType recordType;
+
     // id to use for the common result map
     protected final String resultMapId;
+
     protected final KotlinFragmentGenerator fragmentGenerator;
+
     protected final KotlinDynamicSqlSupportClassGenerator supportClassGenerator;
+
     protected final boolean hasGeneratedKeys;
 
     public KotlinMapperAndExtensionsGenerator(Builder builder) {
         super(builder);
-        supportClassGenerator = initializeSubBuilder(new KotlinDynamicSqlSupportClassGenerator.Builder())
-                .build();
+        supportClassGenerator = initializeSubBuilder(new KotlinDynamicSqlSupportClassGenerator.Builder()).build();
         recordType = new FullyQualifiedKotlinType(introspectedTable.getKotlinRecordType());
-        resultMapId = recordType.getShortNameWithoutTypeArguments() + "Result"; //$NON-NLS-1$
-        fragmentGenerator = new KotlinFragmentGenerator.Builder()
-                .withIntrospectedTable(introspectedTable)
-                .withResultMapId(resultMapId)
-                .withDynamicSqlSupportClassGenerator(supportClassGenerator)
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .build();
-
+        //$NON-NLS-1$
+        resultMapId = recordType.getShortNameWithoutTypeArguments() + "Result";
+        fragmentGenerator = new KotlinFragmentGenerator.Builder().withIntrospectedTable(introspectedTable).withResultMapId(resultMapId).withDynamicSqlSupportClassGenerator(supportClassGenerator).withTableFieldName(supportClassGenerator.getTablePropertyName()).build();
         hasGeneratedKeys = introspectedTable.getGeneratedKey().isPresent();
     }
 
     @Override
     public List<KotlinFile> getKotlinFiles() {
-        progressCallback.startTask(getString("Progress.17", //$NON-NLS-1$
-                introspectedTable.getFullyQualifiedTable().toString()));
-
-        KotlinFile mapperFile = createMapperInterfaceFile();
-        KotlinType mapperType = createMapperInterfaceType(mapperFile);
-
-        if (hasGeneratedKeys) {
-            addBasicInsertFunction(mapperFile, mapperType);
-            addBasicInsertMultipleFunction(mapperFile, mapperType);
-        }
-
-        boolean reuseResultMap = addBasicSelectManyFunction(mapperFile, mapperType);
-        addBasicSelectOneFunction(mapperFile, mapperType, reuseResultMap);
-
-        String mapperName = mapperType.getName();
-
-        addGeneralCountExtensionFunction(mapperFile, mapperType, mapperName);
-        addGeneralDeleteExtensionFunction(mapperFile, mapperType, mapperName);
-        addDeleteByPrimaryKeyExtensionFunction(mapperFile, mapperName);
-        addInsertOneExtensionFunction(mapperFile, mapperType, mapperName);
-        addInsertMultipleExtensionFunction(mapperFile, mapperType, mapperName);
-        addInsertMultipleVarargExtensionFunction(mapperFile, mapperName);
-        addInsertSelectiveExtensionFunction(mapperFile, mapperType, mapperName);
-        addColumnListProperty(mapperFile);
-        addGeneralSelectExtensionFunction(mapperFile, mapperName);
-        addGeneralSelectOneExtensionFunction(mapperFile, mapperName);
-        addSelectDistinctExtensionFunction(mapperFile, mapperName);
-        addSelectByPrimaryKeyExtensionFunction(mapperFile, mapperName);
-        addGeneralUpdateExtensionFunction(mapperFile, mapperType, mapperName);
-        addUpdateAllColumnsExtensionFunction(mapperFile);
-        addUpdateSelectiveColumnsExtensionFunction(mapperFile);
-        addUpdateByPrimaryKeyExtensionFunction(mapperFile, mapperName);
-        addUpdateByPrimaryKeySelectiveExtensionFunction(mapperFile, mapperName);
-
-        KotlinFile supportFile = supportClassGenerator.getKotlinFile();
-
-        List<KotlinFile> answer = new ArrayList<>();
-        if (pluginAggregator.dynamicSqlSupportGenerated(supportFile,
-                supportClassGenerator.getOuterObject(),
-                supportClassGenerator.getInnerClass(),
-                introspectedTable)) {
-            answer.add(supportFile);
-        }
-
-        if (pluginAggregator.mapperGenerated(mapperFile, mapperType, introspectedTable)) {
-            answer.add(mapperFile);
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected KotlinFile createMapperInterfaceFile() {
-        FullyQualifiedKotlinType kotlinType =
-                new FullyQualifiedKotlinType(introspectedTable.getMyBatis3JavaMapperType());
-
-        KotlinFile kotlinFile = new KotlinFile(kotlinType.getShortNameWithoutTypeArguments());
-        kotlinFile.setPackage(kotlinType.getPackageName());
-
-        return kotlinFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected KotlinType createMapperInterfaceType(KotlinFile mapperFile) {
-        FullyQualifiedKotlinType type = new FullyQualifiedKotlinType(introspectedTable.getMyBatis3JavaMapperType());
-
-        KotlinType kotlinType = KotlinType.newInterface(type.getShortNameWithoutTypeArguments())
-                .withAnnotation("@Mapper") //$NON-NLS-1$
-                .build();
-
-        mapperFile.addImport("org.apache.ibatis.annotations.Mapper"); //$NON-NLS-1$
-        mapperFile.addNamedItem(kotlinType);
-
-        commentGenerator.addFileComment(mapperFile);
-
-        return kotlinType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addBasicInsertFunction(KotlinFile mapperFile, KotlinType mapperType) {
-        initializeSubBuilder(new BasicInsertFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withRecordType(recordType)
-                .build()
-                .execute(mapperFile, mapperType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addBasicInsertMultipleFunction(KotlinFile mapperFile, KotlinType mapperType) {
-        initializeSubBuilder(new BasicMultipleInsertFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withRecordType(recordType)
-                .build()
-                .execute(mapperFile, mapperType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addBasicSelectOneFunction(KotlinFile mapperFile, KotlinType mapperType, boolean reuseResultMap) {
-        initializeSubBuilder(new BasicSelectOneFunctionGenerator.Builder())
-                .withFragmentGenerator(fragmentGenerator)
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withRecordType(recordType)
-                .withResultMapId(resultMapId)
-                .withReuseResultMap(reuseResultMap)
-                .build()
-                .execute(mapperFile, mapperType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean addBasicSelectManyFunction(KotlinFile mapperFile, KotlinType mapperType) {
-        return initializeSubBuilder(new BasicSelectManyFunctionGenerator.Builder())
-                .withFragmentGenerator(fragmentGenerator)
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withRecordType(recordType)
-                .build()
-                .execute(mapperFile, mapperType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addInsertOneExtensionFunction(KotlinFile mapperFile, KotlinType mapperType, String mapperName) {
-        var generated = initializeSubBuilder(new InsertExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withRecordType(recordType)
-                .withMapperName(mapperName)
-                .withFragmentGenerator(fragmentGenerator)
-                .build()
-                .execute(mapperFile);
-
-        if (generated && !hasGeneratedKeys) {
-            addCommonInsertInterface(mapperFile, mapperType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addCommonInsertInterface(KotlinFile mapperFile, KotlinType mapperType) {
-        mapperType.addSuperType("CommonInsertMapper<" //$NON-NLS-1$
-                + recordType.getShortNameWithTypeArguments() + ">"); //$NON-NLS-1$
-        mapperFile.addImport("org.mybatis.dynamic.sql.util.mybatis3.CommonInsertMapper"); //$NON-NLS-1$
-        mapperFile.addImports(recordType.getImportList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addInsertMultipleExtensionFunction(KotlinFile mapperFile, KotlinType mapperType, String mapperName) {
-        var generated = initializeSubBuilder(new InsertMultipleExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withRecordType(recordType)
-                .withMapperName(mapperName)
-                .withFragmentGenerator(fragmentGenerator)
-                .build()
-                .execute(mapperFile);
-
-        if (generated && !hasGeneratedKeys) {
-            addCommonInsertInterface(mapperFile, mapperType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addInsertMultipleVarargExtensionFunction(KotlinFile mapperFile, String mapperName) {
-        initializeSubBuilder(new InsertMultipleVarargExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withRecordType(recordType)
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addGeneralCountExtensionFunction(KotlinFile mapperFile, KotlinType mapperType, String mapperName) {
-        var generated = initializeSubBuilder(new GeneralCountExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withTableFieldImport(supportClassGenerator.getTablePropertyImport())
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
-
-        if (generated) {
-            // add common interface
-            mapperType.addSuperType("CommonCountMapper"); //$NON-NLS-1$
-            mapperFile.addImport("org.mybatis.dynamic.sql.util.mybatis3.CommonCountMapper"); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addGeneralDeleteExtensionFunction(KotlinFile mapperFile, KotlinType mapperType, String mapperName) {
-        var generated = initializeSubBuilder(new GeneralDeleteExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
-
-        if (generated) {
-            // add common interface
-            mapperType.addSuperType("CommonDeleteMapper"); //$NON-NLS-1$
-            mapperFile.addImport("org.mybatis.dynamic.sql.util.mybatis3.CommonDeleteMapper"); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addColumnListProperty(KotlinFile mapperFile) {
-        ColumnListGenerator generator = initializeSubBuilder(new ColumnListGenerator.Builder())
-                .withSupportObjectImport(supportClassGenerator.getSupportObjectImport())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withFragmentGenerator(fragmentGenerator)
-                .build();
-
-        KotlinPropertyAndImports propertyAndImports = generator.generatePropertyAndImports();
-
-        if (generator.callPlugins(propertyAndImports.getProperty(), mapperFile)) {
-            mapperFile.addNamedItem(propertyAndImports.getProperty());
-            mapperFile.addImports(propertyAndImports.getImports());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addGeneralSelectExtensionFunction(KotlinFile mapperFile, String mapperName) {
-        initializeSubBuilder(new GeneralSelectExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectDistinctExtensionFunction(KotlinFile mapperFile, String mapperName) {
-        initializeSubBuilder(new GeneralSelectDistinctExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addGeneralSelectOneExtensionFunction(KotlinFile mapperFile, String mapperName) {
-        initializeSubBuilder(new GeneralSelectOneExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addGeneralUpdateExtensionFunction(KotlinFile mapperFile, KotlinType mapperType, String mapperName) {
-        var generated = initializeSubBuilder(new GeneralUpdateExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
-
-        if (generated) {
-            // add common interface
-            mapperType.addSuperType("CommonUpdateMapper"); //$NON-NLS-1$
-            mapperFile.addImport("org.mybatis.dynamic.sql.util.mybatis3.CommonUpdateMapper"); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateAllColumnsExtensionFunction(KotlinFile mapperFile) {
-        initializeSubBuilder(new UpdateAllColumnsExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withFragmentGenerator(fragmentGenerator)
-                .withRecordType(recordType)
-                .build()
-                .execute(mapperFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateSelectiveColumnsExtensionFunction(KotlinFile mapperFile) {
-        initializeSubBuilder(new UpdateSelectiveColumnsExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withFragmentGenerator(fragmentGenerator)
-                .withRecordType(recordType)
-                .build()
-                .execute(mapperFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addDeleteByPrimaryKeyExtensionFunction(KotlinFile mapperFile, String mapperName) {
-        initializeSubBuilder(new DeleteByPrimaryKeyExtensionFunctionGenerator.Builder())
-                .withFragmentGenerator(fragmentGenerator)
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void addInsertSelectiveExtensionFunction(KotlinFile mapperFile, KotlinType mapperType,
-                                                       String mapperName) {
-        var generated = initializeSubBuilder(new InsertSelectiveExtensionFunctionGenerator.Builder())
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withRecordType(recordType)
-                .withMapperName(mapperName)
-                .withSupportObjectImport(supportClassGenerator.getSupportObjectImport())
-                .withFragmentGenerator(fragmentGenerator)
-                .build()
-                .execute(mapperFile);
-
-        if (generated && !hasGeneratedKeys) {
-            addCommonInsertInterface(mapperFile, mapperType);
-        }
+    protected void addInsertSelectiveExtensionFunction(KotlinFile mapperFile, KotlinType mapperType, String mapperName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSelectByPrimaryKeyExtensionFunction(KotlinFile mapperFile, String mapperName) {
-        initializeSubBuilder(new SelectByPrimaryKeyExtensionFunctionGenerator.Builder())
-                .withFragmentGenerator(fragmentGenerator)
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeyExtensionFunction(KotlinFile mapperFile, String mapperName) {
-        initializeSubBuilder(new UpdateByPrimaryKeyExtensionFunctionGenerator.Builder())
-                .withFragmentGenerator(fragmentGenerator)
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withRecordType(recordType)
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addUpdateByPrimaryKeySelectiveExtensionFunction(KotlinFile mapperFile, String mapperName) {
-        initializeSubBuilder(new UpdateByPrimaryKeySelectiveExtensionFunctionGenerator.Builder())
-                .withFragmentGenerator(fragmentGenerator)
-                .withTableFieldName(supportClassGenerator.getTablePropertyName())
-                .withRecordType(recordType)
-                .withMapperName(mapperName)
-                .build()
-                .execute(mapperFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractKotlinGeneratorBuilder<Builder> {
+
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public KotlinMapperAndExtensionsGenerator build() {
-            return new KotlinMapperAndExtensionsGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

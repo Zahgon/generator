@@ -23,6 +23,7 @@ public class MultiMessageException extends Exception {
 
     @Serial
     private static final long serialVersionUID = 510308249364188685L;
+
     private final List<String> extraMessages = new ArrayList<>();
 
     public MultiMessageException(String message, List<String> extraMessages) {
@@ -44,6 +45,6 @@ public class MultiMessageException extends Exception {
     }
 
     public List<String> getExtraMessages() {
-        return extraMessages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

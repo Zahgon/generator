@@ -20,7 +20,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-
 import org.mybatis.generator.api.FullyQualifiedTable;
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
@@ -42,41 +41,34 @@ import org.mybatis.generator.internal.util.messages.Messages;
  */
 public class RowBoundsPlugin extends PluginAdapter {
 
-    private final FullyQualifiedJavaType rowBounds =
-            new FullyQualifiedJavaType("org.apache.ibatis.session.RowBounds"); //$NON-NLS-1$
+    private final FullyQualifiedJavaType rowBounds = //$NON-NLS-1$
+    new FullyQualifiedJavaType("org.apache.ibatis.session.RowBounds");
+
     private final Map<FullyQualifiedTable, List<XmlElement>> elementsToAdd = new HashMap<>();
 
     @Override
     public boolean validate(List<String> warnings) {
-        if (knownRuntime.isDynamicSqlBased()) {
-            warnings.add(Messages.getString("Warning.30")); //$NON-NLS-1$
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean clientSelectByExampleWithBLOBsMethodGenerated(Method method, Interface interfaze,
-                                                                 IntrospectedTable introspectedTable) {
-        return copyAndAddMethod(method, interfaze);
+    public boolean clientSelectByExampleWithBLOBsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean clientSelectByExampleWithoutBLOBsMethodGenerated(Method method, Interface interfaze,
-                                                                    IntrospectedTable introspectedTable) {
-        return copyAndAddMethod(method, interfaze);
+    public boolean clientSelectByExampleWithoutBLOBsMethodGenerated(Method method, Interface interfaze, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean sqlMapSelectByExampleWithoutBLOBsElementGenerated(XmlElement element,
-                                                                     IntrospectedTable introspectedTable) {
-        return copyAndSaveElement(element, introspectedTable.getFullyQualifiedTable());
+    public boolean sqlMapSelectByExampleWithoutBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean sqlMapSelectByExampleWithBLOBsElementGenerated(XmlElement element,
-                                                                  IntrospectedTable introspectedTable) {
-        return copyAndSaveElement(element, introspectedTable.getFullyQualifiedTable());
+    public boolean sqlMapSelectByExampleWithBLOBsElementGenerated(XmlElement element, IntrospectedTable introspectedTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,14 +77,7 @@ public class RowBoundsPlugin extends PluginAdapter {
      */
     @Override
     public boolean sqlMapDocumentGenerated(Document document, IntrospectedTable introspectedTable) {
-        List<XmlElement> elements = elementsToAdd.get(introspectedTable.getFullyQualifiedTable());
-        if (elements != null) {
-            for (XmlElement element : elements) {
-                document.getRootElement().addElement(element);
-            }
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,11 +89,12 @@ public class RowBoundsPlugin extends PluginAdapter {
      */
     private boolean copyAndAddMethod(Method method, Interface interfaze) {
         Method newMethod = new Method(method);
-        newMethod.setName(method.getName() + "WithRowbounds"); //$NON-NLS-1$
-        newMethod.addParameter(new Parameter(rowBounds, "rowBounds")); //$NON-NLS-1$
+        //$NON-NLS-1$
+        newMethod.setName(method.getName() + "WithRowbounds");
+        //$NON-NLS-1$
+        newMethod.addParameter(new Parameter(rowBounds, "rowBounds"));
         interfaze.addMethod(newMethod);
         interfaze.addImportedType(rowBounds);
-
         return true;
     }
 
@@ -120,25 +106,23 @@ public class RowBoundsPlugin extends PluginAdapter {
      */
     private boolean copyAndSaveElement(XmlElement element, FullyQualifiedTable fqt) {
         XmlElement newElement = new XmlElement(element);
-
         // remove old id attribute and add a new one with the new name
         Iterator<Attribute> iterator = newElement.getAttributes().iterator();
         while (iterator.hasNext()) {
             Attribute attribute = iterator.next();
-            if ("id".equals(attribute.name())) { //$NON-NLS-1$
+            if ("id".equals(attribute.name())) {
+                //$NON-NLS-1$
                 iterator.remove();
-                Attribute newAttribute =
-                        new Attribute("id", attribute.value() + "WithRowbounds"); //$NON-NLS-1$ //$NON-NLS-2$
+                Attribute newAttribute = //$NON-NLS-1$ //$NON-NLS-2$
+                new Attribute("id", attribute.value() + "WithRowbounds");
                 newElement.addAttribute(newAttribute);
                 break;
             }
         }
-
         // save the new element locally.   We'll add it to the document
         // later
         List<XmlElement> elements = elementsToAdd.computeIfAbsent(fqt, k -> new ArrayList<>());
         elements.add(newElement);
-
         return true;
     }
 }

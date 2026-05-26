@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.IntrospectedColumn;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
@@ -32,8 +31,11 @@ import org.mybatis.generator.runtime.JavaMethodAndImports;
 import org.mybatis.generator.runtime.mybatis3.ListUtilities;
 
 public class InsertMethodGenerator extends AbstractJavaInterfaceMethodGenerator {
+
     private final FullyQualifiedJavaType recordType;
+
     private final String tableFieldName;
+
     private final FragmentGenerator fragmentGenerator;
 
     private InsertMethodGenerator(Builder builder) {
@@ -45,77 +47,44 @@ public class InsertMethodGenerator extends AbstractJavaInterfaceMethodGenerator 
 
     @Override
     public Optional<JavaMethodAndImports> generateMethodAndImports() {
-        Set<FullyQualifiedJavaType> imports = new HashSet<>();
-
-        imports.add(new FullyQualifiedJavaType("org.mybatis.dynamic.sql.util.mybatis3.MyBatis3Utils")); //$NON-NLS-1$
-        imports.add(recordType);
-
-        Method method = new Method("insert"); //$NON-NLS-1$
-        method.setDefault(true);
-        commentGenerator.addGeneralMethodAnnotation(method, introspectedTable, imports);
-        method.setReturnType(FullyQualifiedJavaType.getIntInstance());
-        method.addParameter(new Parameter(recordType, "row")); //$NON-NLS-1$
-
-        method.addBodyLine("return MyBatis3Utils.insert(this::insert, row, " + tableFieldName //$NON-NLS-1$
-                + ", c ->"); //$NON-NLS-1$
-
-        List<IntrospectedColumn> columns =
-                ListUtilities.filterColumnsForInsert(introspectedTable.getAllColumns());
-        boolean first = true;
-        for (IntrospectedColumn column : columns) {
-            String fieldName = fragmentGenerator.calculateFieldName(tableFieldName, column);
-
-            if (first) {
-                method.addBodyLine(indenter.javaIndent(1) + "c.withMappedColumn(" //$NON-NLS-1$
-                        + fieldName
-                        + ")"); //$NON-NLS-1$
-                first = false;
-            } else {
-                method.addBodyLine(indenter.javaIndent(1) + ".withMappedColumn(" //$NON-NLS-1$
-                        + fieldName
-                        + ")"); //$NON-NLS-1$
-            }
-        }
-
-        method.addBodyLine(");"); //$NON-NLS-1$
-
-        return JavaMethodAndImports.withMethod(method)
-                .withImports(imports)
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(Method method, Interface interfaze) {
-        return pluginAggregator.clientInsertMethodGenerated(method, interfaze, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractGeneratorBuilder<Builder> {
-        private @Nullable FullyQualifiedJavaType recordType;
-        private @Nullable String tableFieldName;
-        private @Nullable FragmentGenerator fragmentGenerator;
+
+        @Nullable
+        private FullyQualifiedJavaType recordType;
+
+        @Nullable
+        private String tableFieldName;
+
+        @Nullable
+        private FragmentGenerator fragmentGenerator;
 
         public Builder withRecordType(FullyQualifiedJavaType recordType) {
-            this.recordType = recordType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withTableFieldName(String tableFieldName) {
-            this.tableFieldName = tableFieldName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withFragmentGenerator(FragmentGenerator fragmentGenerator) {
-            this.fragmentGenerator = fragmentGenerator;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public InsertMethodGenerator build() {
-            return new InsertMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

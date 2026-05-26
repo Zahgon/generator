@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.KotlinArg;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
@@ -37,44 +36,30 @@ public class GeneralDeleteExtensionFunctionGenerator extends AbstractKotlinMappe
 
     @Override
     public Optional<KotlinFunctionAndImports> generateFunctionAndImports() {
-        Set<String> imports = new HashSet<>();
-        imports.add("org.mybatis.dynamic.sql.util.kotlin.DeleteCompleter"); //$NON-NLS-1$
-        imports.add("org.mybatis.dynamic.sql.util.kotlin.mybatis3.deleteFrom"); //$NON-NLS-1$
-
-        KotlinFunction function = KotlinFunction.newOneLineFunction(mapperName + ".delete") //$NON-NLS-1$
-                .withArgument(KotlinArg.newArg("completer") //$NON-NLS-1$
-                        .withDataType("DeleteCompleter") //$NON-NLS-1$
-                        .build())
-                .withCodeLine("deleteFrom(this::delete, " + tableFieldName + ", completer)") //$NON-NLS-1$ //$NON-NLS-2$
-                .build();
-
-        commentGenerator.addGeneralFunctionComment(function, introspectedTable, imports);
-
-        return KotlinFunctionAndImports.withFunction(function)
-                .withImports(imports)
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(KotlinFunction kotlinFunction, KotlinFile kotlinFile) {
-        return pluginAggregator.clientGeneralDeleteMethodGenerated(kotlinFunction, kotlinFile, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends BaseBuilder<Builder> {
-        private @Nullable String mapperName;
+
+        @Nullable
+        private String mapperName;
 
         public Builder withMapperName(String mapperName) {
-            this.mapperName = mapperName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GeneralDeleteExtensionFunctionGenerator build() {
-            return new GeneralDeleteExtensionFunctionGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

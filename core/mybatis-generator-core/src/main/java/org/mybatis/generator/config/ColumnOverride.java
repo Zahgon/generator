@@ -18,19 +18,27 @@ package org.mybatis.generator.config;
 import static org.mybatis.generator.internal.util.StringUtility.stringContainsSpace;
 import static org.mybatis.generator.internal.util.StringUtility.stringHasValue;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 
 public class ColumnOverride extends PropertyHolder {
+
     private final String columnName;
-    private final @Nullable String javaProperty;
-    private final @Nullable String jdbcType;
-    private final @Nullable String javaType;
-    private final @Nullable String typeHandler;
+
+    @Nullable
+    private final String javaProperty;
+
+    @Nullable
+    private final String jdbcType;
+
+    @Nullable
+    private final String javaType;
+
+    @Nullable
+    private final String typeHandler;
+
     private final boolean isColumnNameDelimited;
 
     /**
@@ -47,95 +55,98 @@ public class ColumnOverride extends PropertyHolder {
         javaType = builder.javaType;
         typeHandler = builder.typeHandler;
         isGeneratedAlways = builder.isGeneratedAlways;
-        isColumnNameDelimited = Objects.requireNonNullElseGet(builder.isColumnNameDelimited,
-                () -> stringContainsSpace(columnName));
+        isColumnNameDelimited = Objects.requireNonNullElseGet(builder.isColumnNameDelimited, () -> stringContainsSpace(columnName));
     }
 
     public String getColumnName() {
-        return columnName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getJavaProperty() {
-        return Optional.ofNullable(javaProperty);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getJavaType() {
-        return Optional.ofNullable(javaType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getJdbcType() {
-        return Optional.ofNullable(jdbcType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getTypeHandler() {
-        return Optional.ofNullable(typeHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isColumnNameDelimited() {
-        return isColumnNameDelimited;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isGeneratedAlways() {
-        return isGeneratedAlways;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void validate(List<String> errors, String tableName) {
-        if (!stringHasValue(columnName)) {
-            errors.add(getString("ValidationError.22", tableName)); //$NON-NLS-1$
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractBuilder<Builder> {
-        private @Nullable String columnName;
-        private @Nullable String javaProperty;
-        private @Nullable String jdbcType;
-        private @Nullable String javaType;
-        private @Nullable String typeHandler;
-        private @Nullable Boolean isColumnNameDelimited;
+
+        @Nullable
+        private String columnName;
+
+        @Nullable
+        private String javaProperty;
+
+        @Nullable
+        private String jdbcType;
+
+        @Nullable
+        private String javaType;
+
+        @Nullable
+        private String typeHandler;
+
+        @Nullable
+        private Boolean isColumnNameDelimited;
+
         private boolean isGeneratedAlways;
 
         public Builder withColumnName(@Nullable String columnName) {
-            this.columnName = columnName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withJavaProperty(@Nullable String javaProperty) {
-            this.javaProperty = javaProperty;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withJdbcType(@Nullable String jdbcType) {
-            this.jdbcType = jdbcType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withJavaType(@Nullable String javaType) {
-            this.javaType = javaType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withTypeHandler(@Nullable String typeHandler) {
-            this.typeHandler = typeHandler;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withColumnNameDelimited(@Nullable Boolean isColumnNameDelimited) {
-            this.isColumnNameDelimited = isColumnNameDelimited;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withGeneratedAlways(boolean isGeneratedAlways) {
-            this.isGeneratedAlways = isGeneratedAlways;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ColumnOverride build() {
-            return new ColumnOverride(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

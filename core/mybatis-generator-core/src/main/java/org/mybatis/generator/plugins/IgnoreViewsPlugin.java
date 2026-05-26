@@ -16,7 +16,6 @@
 package org.mybatis.generator.plugins;
 
 import java.util.List;
-
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;
 
@@ -24,13 +23,14 @@ import org.mybatis.generator.api.PluginAdapter;
  * This plugin will cause any table of type "VIEW" in a context to be ignored.
  */
 public class IgnoreViewsPlugin extends PluginAdapter {
+
     @Override
     public boolean validate(List<String> warnings) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean shouldGenerate(IntrospectedTable introspectedTable) {
-        return !"VIEW".equalsIgnoreCase(introspectedTable.getTableType()); //$NON-NLS-1$
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

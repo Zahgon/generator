@@ -16,7 +16,6 @@
 package org.mybatis.generator.internal.db;
 
 import static org.mybatis.generator.internal.util.StringUtility.composeFullyQualifiedTableName;
-
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -28,8 +27,13 @@ import org.jspecify.annotations.Nullable;
 public class ActualTableName {
 
     private final String tableName;
-    private final @Nullable String catalog;
-    private final @Nullable String schema;
+
+    @Nullable
+    private final String catalog;
+
+    @Nullable
+    private final String schema;
+
     private final String fullName;
 
     public ActualTableName(@Nullable String catalog, @Nullable String schema, String tableName) {
@@ -39,34 +43,32 @@ public class ActualTableName {
         fullName = composeFullyQualifiedTableName(catalog, schema, tableName, '.');
     }
 
-    public @Nullable String getCatalog() {
-        return catalog;
+    @Nullable
+    public String getCatalog() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public @Nullable String getSchema() {
-        return schema;
+    @Nullable
+    public String getSchema() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTableName() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof ActualTableName)) {
-            return false;
-        }
-
-        return obj.toString().equals(this.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return fullName.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return fullName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

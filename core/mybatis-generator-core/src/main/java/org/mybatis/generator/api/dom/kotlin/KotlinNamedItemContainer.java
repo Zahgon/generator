@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class KotlinNamedItemContainer extends KotlinNamedItem {
+
     private final List<KotlinNamedItem> namedItems = new ArrayList<>();
 
     protected KotlinNamedItemContainer(NamedItemContainerBuilder<?> builder) {
@@ -27,15 +28,14 @@ public abstract class KotlinNamedItemContainer extends KotlinNamedItem {
     }
 
     public void addNamedItem(KotlinNamedItem namedItem) {
-        namedItems.add(namedItem);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<KotlinNamedItem> getNamedItems() {
-        return namedItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public abstract static class NamedItemContainerBuilder<T extends NamedItemContainerBuilder<T>>
-            extends AbstractBuilder<T> {
+    public abstract static class NamedItemContainerBuilder<T extends NamedItemContainerBuilder<T>> extends AbstractBuilder<T> {
 
         private final List<KotlinNamedItem> namedItems = new ArrayList<>();
 
@@ -44,8 +44,7 @@ public abstract class KotlinNamedItemContainer extends KotlinNamedItem {
         }
 
         public T withNamedItem(KotlinNamedItem namedItem) {
-            namedItems.add(namedItem);
-            return getThis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override

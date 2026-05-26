@@ -41,6 +41,7 @@ package org.mybatis.generator.api;
  * @author Jeff Butler
  */
 public interface ProgressCallback {
+
     /**
      * Called to note the start of the introspection phase, and to note the
      * maximum number of startTask messages that will be sent for the
@@ -50,7 +51,9 @@ public interface ProgressCallback {
      *            the maximum number of times startTask will be called for the
      *            introspection phase.
      */
-    default void introspectionStarted(int totalTasks) {}
+    default void introspectionStarted(int totalTasks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Called to note the start of the generation phase, and to note the maximum
@@ -60,7 +63,9 @@ public interface ProgressCallback {
      *            the maximum number of times startTask will be called for the
      *            generation phase.
      */
-    default void generationStarted(int totalTasks) {}
+    default void generationStarted(int totalTasks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Called to note the start of the file saving phase, and to note the
@@ -71,7 +76,9 @@ public interface ProgressCallback {
      *            the maximum number of times startTask will be called for the
      *            file saving phase.
      */
-    default void saveStarted(int totalTasks) {}
+    default void saveStarted(int totalTasks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Called to denote the beginning of a save task.
@@ -79,12 +86,16 @@ public interface ProgressCallback {
      * @param taskName
      *            a descriptive name of the current work step
      */
-    default void startTask(String taskName) {}
+    default void startTask(String taskName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * This method is called when all generated files have been saved.
      */
-    default void done() {}
+    default void done() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * The method is called periodically during a long-running method.
@@ -95,5 +106,7 @@ public interface ProgressCallback {
      * @throws InterruptedException
      *             if the operation should be halted
      */
-    default void checkCancel() throws InterruptedException {}
+    default void checkCancel() throws InterruptedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

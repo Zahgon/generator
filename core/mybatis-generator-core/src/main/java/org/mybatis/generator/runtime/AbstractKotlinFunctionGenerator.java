@@ -16,13 +16,13 @@
 package org.mybatis.generator.runtime;
 
 import java.util.Optional;
-
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
 import org.mybatis.generator.api.dom.kotlin.KotlinFunction;
 import org.mybatis.generator.api.dom.kotlin.KotlinType;
 import org.mybatis.generator.codegen.AbstractGenerator;
 
 public abstract class AbstractKotlinFunctionGenerator extends AbstractGenerator {
+
     protected AbstractKotlinFunctionGenerator(AbstractGenerator.AbstractGeneratorBuilder<?> builder) {
         super(builder);
     }
@@ -37,14 +37,7 @@ public abstract class AbstractKotlinFunctionGenerator extends AbstractGenerator 
      *     otherwise.
      */
     public boolean execute(KotlinFile kotlinFile, KotlinType kotlinType) {
-        return generateFunctionAndImports()
-                .filter(fi -> callPlugins(fi.getFunction(), kotlinFile))
-                .map(mi -> {
-                    kotlinType.addNamedItem(mi.getFunction());
-                    kotlinFile.addImports(mi.getImports());
-                    return true;
-                })
-                .orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,18 +49,10 @@ public abstract class AbstractKotlinFunctionGenerator extends AbstractGenerator 
      *     otherwise.
      */
     public boolean execute(KotlinFile kotlinFile) {
-        return generateFunctionAndImports()
-                .filter(fi -> callPlugins(fi.getFunction(), kotlinFile))
-                .map(mi -> {
-                    kotlinFile.addNamedItem(mi.getFunction());
-                    kotlinFile.addImports(mi.getImports());
-                    return true;
-                })
-                .orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract Optional<KotlinFunctionAndImports> generateFunctionAndImports();
 
     public abstract boolean callPlugins(KotlinFunction function, KotlinFile kotlinFile);
-
 }

@@ -19,8 +19,7 @@ import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.runtime.JavaMethodParts;
 import org.mybatis.generator.runtime.mybatis3.javamapper.elements.UpdateByPrimaryKeyWithoutBLOBsMethodGenerator;
 
-public class AnnotatedUpdateByPrimaryKeyWithoutBLOBsMethodGenerator
-        extends UpdateByPrimaryKeyWithoutBLOBsMethodGenerator {
+public class AnnotatedUpdateByPrimaryKeyWithoutBLOBsMethodGenerator extends UpdateByPrimaryKeyWithoutBLOBsMethodGenerator {
 
     protected AnnotatedUpdateByPrimaryKeyWithoutBLOBsMethodGenerator(AnnotatedBuilder builder) {
         super(builder);
@@ -28,27 +27,19 @@ public class AnnotatedUpdateByPrimaryKeyWithoutBLOBsMethodGenerator
 
     @Override
     protected JavaMethodParts extraMethodParts() {
-        var builder = new JavaMethodParts.Builder()
-                .withImport(new FullyQualifiedJavaType("org.apache.ibatis.annotations.Update")); //$NON-NLS-1$
-
-        if (isSimple) {
-            builder.withAnnotations(buildUpdateByPrimaryKeyAnnotations(introspectedTable.getNonPrimaryKeyColumns()));
-        } else {
-            builder.withAnnotations(buildUpdateByPrimaryKeyAnnotations(introspectedTable.getBaseColumns()));
-        }
-
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class AnnotatedBuilder extends UpdateByPrimaryKeyWithoutBLOBsMethodGenerator.Builder {
+
         @Override
         protected AnnotatedBuilder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AnnotatedUpdateByPrimaryKeyWithoutBLOBsMethodGenerator build() {
-            return new AnnotatedUpdateByPrimaryKeyWithoutBLOBsMethodGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

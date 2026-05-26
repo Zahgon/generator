@@ -36,10 +36,10 @@ public class TypeParameter {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<FullyQualifiedJavaType> getExtendsTypes() {
-        return extendsTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

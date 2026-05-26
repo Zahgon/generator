@@ -16,13 +16,11 @@
 package org.mybatis.generator.merge.java;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.exception.MergeException;
 
@@ -38,14 +36,8 @@ public interface JavaFileMerger {
      * @return the merged source, properly formatted
      * @throws MergeException if the file cannot be merged for some reason
      */
-    default String getMergedSource(String newFileContent, File existingFile,
-                                  @Nullable String fileEncoding) throws MergeException {
-        try {
-            String existingFileContent = readFileContent(existingFile, fileEncoding);
-            return getMergedSource(newFileContent, existingFileContent);
-        } catch (IOException e) {
-            throw new MergeException(getString("Warning.32", existingFile.getName()), e); //$NON-NLS-1$
-        }
+    default String getMergedSource(String newFileContent, File existingFile, @Nullable String fileEncoding) throws MergeException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

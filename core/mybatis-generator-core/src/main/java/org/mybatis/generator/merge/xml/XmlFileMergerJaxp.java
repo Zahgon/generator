@@ -16,7 +16,6 @@
 package org.mybatis.generator.merge.xml;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -29,7 +28,6 @@ import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.config.MergeConstants;
 import org.mybatis.generator.exception.MergeException;
@@ -51,10 +49,12 @@ import org.xml.sax.SAXException;
  * @author Jeff Butler
  */
 public class XmlFileMergerJaxp {
+
     private XmlFileMergerJaxp() {
     }
 
     private static class NullEntityResolver implements EntityResolver {
+
         /**
          * returns an empty reader. This is done so that the parser doesn't
          * attempt to read a DTD. We don't need that support for the merge, and
@@ -62,113 +62,16 @@ public class XmlFileMergerJaxp {
          */
         @Override
         public InputSource resolveEntity(String publicId, String systemId) {
-
-            StringReader sr = new StringReader(""); //$NON-NLS-1$
-
-            return new InputSource(sr);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static String getMergedSource(String generatedXmlFile, File existingFile) throws MergeException {
-        try {
-            return getMergedSource(new InputSource(new StringReader(generatedXmlFile)),
-                new InputSource(new InputStreamReader(
-                        Files.newInputStream(existingFile.toPath()), StandardCharsets.UTF_8)),
-                existingFile.getName());
-        } catch (IOException | SAXException | ParserConfigurationException e) {
-            throw new MergeException(getString("Warning.13", //$NON-NLS-1$
-                    existingFile.getName()), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String getMergedSource(InputSource newFile,
-            InputSource existingFile, String existingFileName) throws IOException, SAXException,
-            ParserConfigurationException, MergeException {
-
-        DocumentBuilderFactory factory = DocumentBuilderFactory
-                .newInstance();
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        factory.setExpandEntityReferences(false);
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        DocumentBuilder builder = factory.newDocumentBuilder();
-        builder.setEntityResolver(new NullEntityResolver());
-
-        Document existingDocument = builder.parse(existingFile);
-        Document newDocument = builder.parse(newFile);
-
-        DocumentType newDocType = newDocument.getDoctype();
-        DocumentType existingDocType = existingDocument.getDoctype();
-
-        if (!newDocType.getName().equals(existingDocType.getName())) {
-            throw new MergeException(getString("Warning.12", //$NON-NLS-1$
-                    existingFileName));
-        }
-
-        Element existingRootElement = existingDocument.getDocumentElement();
-        Element newRootElement = newDocument.getDocumentElement();
-
-        // reconcile the root element attributes -
-        // take all attributes from the new element and add to the existing
-        // element
-
-        // remove all attributes from the existing root element
-        NamedNodeMap attributes = existingRootElement.getAttributes();
-        int attributeCount = attributes.getLength();
-        for (int i = attributeCount - 1; i >= 0; i--) {
-            Node node = attributes.item(i);
-            existingRootElement.removeAttribute(node.getNodeName());
-        }
-
-        // add attributes from the new root node to the old root node
-        attributes = newRootElement.getAttributes();
-        attributeCount = attributes.getLength();
-        for (int i = 0; i < attributeCount; i++) {
-            Node node = attributes.item(i);
-            existingRootElement.setAttribute(node.getNodeName(), node
-                    .getNodeValue());
-        }
-
-        // remove the old generated elements and any
-        // white space before the old nodes
-        List<Node> nodesToDelete = new ArrayList<>();
-        NodeList children = existingRootElement.getChildNodes();
-        int length = children.getLength();
-        for (int i = 0; i < length; i++) {
-            Node node = children.item(i);
-            if (isGeneratedNode(node)) {
-                nodesToDelete.add(node);
-            } else if (isWhiteSpace(node)
-                    && isGeneratedNode(children.item(i + 1))) {
-                nodesToDelete.add(node);
-            }
-        }
-
-        for (Node node : nodesToDelete) {
-            existingRootElement.removeChild(node);
-        }
-
-        // add the new generated elements
-        children = newRootElement.getChildNodes();
-        length = children.getLength();
-        Node firstChild = existingRootElement.getFirstChild();
-        for (int i = 0; i < length; i++) {
-            Node node = children.item(i);
-            // don't add the last node if it is only white space
-            if (i == length - 1 && isWhiteSpace(node)) {
-                break;
-            }
-
-            Node newNode = existingDocument.importNode(node, true);
-            if (firstChild == null) {
-                existingRootElement.appendChild(newNode);
-            } else {
-                existingRootElement.insertBefore(newNode, firstChild);
-            }
-        }
-
-        // pretty print the result
-        return prettyPrint(existingDocument);
+    public static String getMergedSource(InputSource newFile, InputSource existingFile, String existingFileName) throws IOException, SAXException, ParserConfigurationException, MergeException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String prettyPrint(Document document) throws MergeException {
@@ -176,16 +79,14 @@ public class XmlFileMergerJaxp {
     }
 
     private static boolean isGeneratedNode(@Nullable Node node) {
-        return node != null
-                && node.getNodeType() == Node.ELEMENT_NODE
-                && (isOldFormatNode(node) || isNewFormatNode(node));
+        return node != null && node.getNodeType() == Node.ELEMENT_NODE && (isOldFormatNode(node) || isNewFormatNode(node));
     }
 
     private static boolean isOldFormatNode(Node node) {
         Element element = (Element) node;
-        String id = element.getAttribute("id"); //$NON-NLS-1$
+        //$NON-NLS-1$
+        String id = element.getAttribute("id");
         return MergeConstants.idStartsWithPrefix(id);
-
     }
 
     private static boolean isNewFormatNode(Node node) {
@@ -202,20 +103,17 @@ public class XmlFileMergerJaxp {
                 return MergeConstants.commentContainsTag(commentData);
             }
         }
-
         return false;
     }
 
     private static boolean isWhiteSpace(Node node) {
         boolean rc = false;
-
         if (node.getNodeType() == Node.TEXT_NODE) {
             Text tn = (Text) node;
             if (tn.getData().trim().isEmpty()) {
                 rc = true;
             }
         }
-
         return rc;
     }
 }

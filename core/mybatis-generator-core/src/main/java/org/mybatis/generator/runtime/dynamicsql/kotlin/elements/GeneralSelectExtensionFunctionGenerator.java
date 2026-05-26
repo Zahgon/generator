@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.kotlin.KotlinArg;
 import org.mybatis.generator.api.dom.kotlin.KotlinFile;
@@ -27,6 +26,7 @@ import org.mybatis.generator.api.dom.kotlin.KotlinFunction;
 import org.mybatis.generator.runtime.KotlinFunctionAndImports;
 
 public class GeneralSelectExtensionFunctionGenerator extends AbstractKotlinMapperFunctionGenerator {
+
     private final String mapperName;
 
     private GeneralSelectExtensionFunctionGenerator(Builder builder) {
@@ -36,45 +36,30 @@ public class GeneralSelectExtensionFunctionGenerator extends AbstractKotlinMappe
 
     @Override
     public Optional<KotlinFunctionAndImports> generateFunctionAndImports() {
-        Set<String> imports = new HashSet<>();
-        imports.add("org.mybatis.dynamic.sql.util.kotlin.SelectCompleter"); //$NON-NLS-1$
-        imports.add("org.mybatis.dynamic.sql.util.kotlin.mybatis3.selectList"); //$NON-NLS-1$
-
-        KotlinFunction function = KotlinFunction.newOneLineFunction(mapperName + ".select") //$NON-NLS-1$
-                .withArgument(KotlinArg.newArg("completer") //$NON-NLS-1$
-                        .withDataType("SelectCompleter") //$NON-NLS-1$
-                        .build())
-                .withCodeLine("selectList(this::selectMany, columnList, " + tableFieldName //$NON-NLS-1$
-                        + ", completer)") //$NON-NLS-1$
-                .build();
-
-        commentGenerator.addGeneralFunctionComment(function, introspectedTable, imports);
-
-        return KotlinFunctionAndImports.withFunction(function)
-                .withImports(imports)
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean callPlugins(KotlinFunction kotlinFunction, KotlinFile kotlinFile) {
-        return pluginAggregator.clientGeneralSelectMethodGenerated(kotlinFunction, kotlinFile, introspectedTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends BaseBuilder<Builder> {
-        private @Nullable String mapperName;
+
+        @Nullable
+        private String mapperName;
 
         public Builder withMapperName(String mapperName) {
-            this.mapperName = mapperName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GeneralSelectExtensionFunctionGenerator build() {
-            return new GeneralSelectExtensionFunctionGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

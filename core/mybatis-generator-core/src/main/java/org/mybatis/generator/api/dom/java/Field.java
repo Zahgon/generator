@@ -18,15 +18,21 @@ package org.mybatis.generator.api.dom.java;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 
 public class Field extends JavaElement {
+
     private FullyQualifiedJavaType type;
+
     private String name;
-    private @Nullable String initializationString;
+
+    @Nullable
+    private String initializationString;
+
     private boolean isTransient;
+
     private boolean isVolatile;
+
     private boolean isFinal;
 
     private final List<String> typeAnnotations = new ArrayList<>();
@@ -47,58 +53,58 @@ public class Field extends JavaElement {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FullyQualifiedJavaType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(FullyQualifiedJavaType type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getInitializationString() {
-        return Optional.ofNullable(initializationString);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInitializationString(String initializationString) {
-        this.initializationString = initializationString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isTransient() {
-        return isTransient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTransient(boolean isTransient) {
-        this.isTransient = isTransient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isVolatile() {
-        return isVolatile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVolatile(boolean isVolatile) {
-        this.isVolatile = isVolatile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isFinal() {
-        return isFinal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFinal(boolean isFinal) {
-        this.isFinal = isFinal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getTypeAnnotations() {
-        return typeAnnotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTypeAnnotation(String annotation) {
-        typeAnnotations.add(annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

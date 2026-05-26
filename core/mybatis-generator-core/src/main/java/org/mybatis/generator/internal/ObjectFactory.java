@@ -17,12 +17,10 @@ package org.mybatis.generator.internal;
 
 import static org.mybatis.generator.internal.util.StringUtility.stringValueOrElse;
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.mybatis.generator.api.CommentGenerator;
 import org.mybatis.generator.api.ConnectionFactory;
 import org.mybatis.generator.api.Indenter;
@@ -67,10 +65,9 @@ public class ObjectFactory {
      * a generation run so that and change to the classloading configuration
      * will be reflected.  For example, if the eclipse launcher changes configuration
      * it might not be updated if eclipse hasn't been restarted.
-     *
      */
     public static void reset() {
-        externalClassLoaders.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +79,7 @@ public class ObjectFactory {
      *            the class loader
      */
     public static synchronized void addExternalClassLoader(ClassLoader classLoader) {
-        externalClassLoaders.add(classLoader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,176 +95,55 @@ public class ObjectFactory {
      */
     @SuppressWarnings("unchecked")
     public static <T> Class<T> externalClassForName(String type) throws ClassNotFoundException {
-        Class<T> clazz;
-
-        for (ClassLoader classLoader : externalClassLoaders) {
-            try {
-                clazz = (Class<T>) Class.forName(type, true, classLoader);
-                return clazz;
-            } catch (Exception e) {
-                // ignore - fail safe below
-            }
-        }
-
-        return internalClassForName(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> T createExternalObject(String type) {
-        T answer;
-
-        try {
-            Class<T> clazz = externalClassForName(type);
-            answer = clazz.getConstructor().newInstance();
-        } catch (Exception e) {
-            throw new InternalException(getString("RuntimeError.6", type), e); //$NON-NLS-1$
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public static <T> Class<T> internalClassForName(String type) throws ClassNotFoundException {
-        Class<?> clazz;
-        try {
-            ClassLoader cl = Thread.currentThread().getContextClassLoader();
-            clazz = Class.forName(type, true, cl);
-        } catch (Exception e) {
-            // ignore - failsafe below
-            clazz = null;
-        }
-
-        if (clazz == null) {
-            clazz = Class.forName(type, true, ObjectFactory.class.getClassLoader());
-        }
-
-        return (Class<T>) clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Optional<URL> getResource(String resource) {
-        URL url;
-
-        for (ClassLoader classLoader : externalClassLoaders) {
-            url = classLoader.getResource(resource);
-            if (url != null) {
-                return Optional.of(url);
-            }
-        }
-
-        ClassLoader cl = Thread.currentThread().getContextClassLoader();
-        url = cl.getResource(resource);
-
-        if (url == null) {
-            url = ObjectFactory.class.getClassLoader().getResource(resource);
-        }
-
-        return Optional.ofNullable(url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> T createInternalObject(String type) {
-        T answer;
-
-        try {
-            Class<T> clazz = internalClassForName(type);
-            answer = clazz.getConstructor().newInstance();
-        } catch (Exception e) {
-            throw new InternalException(getString("RuntimeError.6", type), e); //$NON-NLS-1$
-        }
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JavaTypeResolver createJavaTypeResolver(Context context, List<String> warnings) {
-        String type = context.getJavaTypeResolverConfiguration()
-                .map(JavaTypeResolverConfiguration::getImplementationType)
-                .orElse(Defaults.DEFAULT_JAVA_TYPE_RESOLVER);
-
-        JavaTypeResolver answer = createInternalObject(type);
-        answer.setWarnings(warnings);
-
-        context.getJavaTypeResolverConfiguration()
-                .ifPresent(c -> answer.addConfigurationProperties(c.getProperties()));
-
-        answer.setContext(context);
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static Plugin createPlugin(Context context, PluginConfiguration pluginConfiguration,
-                                      CommentGenerator commentGenerator, KnownRuntime knownRuntime,
-                                      Indenter indenter) {
-        Plugin plugin = createInternalObject(pluginConfiguration.getConfigurationType().orElseThrow());
-        plugin.setContext(context);
-        plugin.setProperties(pluginConfiguration.getProperties());
-        plugin.setCommentGenerator(commentGenerator);
-        plugin.setKnownRuntime(knownRuntime);
-        plugin.setIndenter(indenter);
-        return plugin;
+    public static Plugin createPlugin(Context context, PluginConfiguration pluginConfiguration, CommentGenerator commentGenerator, KnownRuntime knownRuntime, Indenter indenter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CommentGenerator createCommentGenerator(Context context, Indenter indenter) {
-        CommentGenerator answer;
-
-        String type = context.getCommentGeneratorConfiguration()
-                .map(CommentGeneratorConfiguration::getImplementationType)
-                .orElse(Defaults.DEFAULT_COMMENT_GENERATOR);
-
-        answer = createInternalObject(type);
-        answer.setIndenter(indenter);
-
-        context.getCommentGeneratorConfiguration()
-                .ifPresent(c -> answer.addConfigurationProperties(c.getProperties()));
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ConnectionFactory createConnectionFactory(ConnectionFactoryConfiguration config) {
-        ConnectionFactory answer;
-
-        String type = config.getImplementationType();
-
-        answer = createInternalObject(type);
-        answer.addConfigurationProperties(config.getProperties());
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JavaFormatter createJavaFormatter(Context context, Indenter indenter) {
-        String type = stringValueOrElse(context.getProperty(PropertyRegistry.CONTEXT_JAVA_FORMATTER),
-                Defaults.DEFAULT_JAVA_FORMATTER);
-        JavaFormatter answer = createInternalObject(type);
-
-        answer.setContext(context);
-        answer.setIndenter(indenter);
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static KotlinFormatter createKotlinFormatter(Context context) {
-        String type = stringValueOrElse(context.getProperty(PropertyRegistry.CONTEXT_KOTLIN_FORMATTER),
-                Defaults.DEFAULT_KOTLIN_FORMATTER);
-        KotlinFormatter answer = createInternalObject(type);
-
-        answer.setContext(context);
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static XmlFormatter createXmlFormatter(Context context, Indenter indenter) {
-        String type = stringValueOrElse(context.getProperty(PropertyRegistry.CONTEXT_XML_FORMATTER),
-                Defaults.DEFAULT_XML_FORMATTER);
-        XmlFormatter answer = createInternalObject(type);
-
-        answer.setContext(context);
-        answer.setIndenter(indenter);
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static IntrospectedColumn createIntrospectedColumn(Context context) {
-        String type = context.getIntrospectedColumnImpl().orElse(IntrospectedColumn.class.getName());
-        IntrospectedColumn answer = createInternalObject(type);
-        answer.setContext(context);
-
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

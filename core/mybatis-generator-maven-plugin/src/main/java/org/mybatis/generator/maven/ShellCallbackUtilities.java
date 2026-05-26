@@ -16,29 +16,12 @@
 package org.mybatis.generator.maven;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.io.File;
-
 import org.mybatis.generator.exception.ShellException;
 
 public class ShellCallbackUtilities {
-    public static String calculateTargetProject(String targetProject, File mavenOutputDirectory)
-            throws ShellException {
-        if ("MAVEN".equals(targetProject)) { //$NON-NLS-1$
-            // targetProject is the output directory from the MyBatis generator
-            // Mojo. It will be created if necessary
 
-            if (!mavenOutputDirectory.exists()) {
-                boolean rc = mavenOutputDirectory.mkdirs();
-                if (!rc) {
-                    throw new ShellException(getString("Warning.10", //$NON-NLS-1$
-                            mavenOutputDirectory.getAbsolutePath()));
-                }
-            }
-
-            return mavenOutputDirectory.getAbsolutePath();
-        } else {
-            return targetProject;
-        }
+    public static String calculateTargetProject(String targetProject, File mavenOutputDirectory) throws ShellException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

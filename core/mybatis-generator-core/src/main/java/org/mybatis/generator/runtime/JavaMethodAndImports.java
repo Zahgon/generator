@@ -16,12 +16,10 @@
 package org.mybatis.generator.runtime;
 
 import static org.mybatis.generator.internal.util.messages.Messages.getString;
-
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-
 import org.jspecify.annotations.Nullable;
 import org.mybatis.generator.api.dom.java.FullyQualifiedJavaType;
 import org.mybatis.generator.api.dom.java.Method;
@@ -31,7 +29,9 @@ import org.mybatis.generator.exception.InternalException;
 public class JavaMethodAndImports {
 
     private final Method method;
+
     private final Set<FullyQualifiedJavaType> imports;
+
     private final Set<String> staticImports;
 
     private JavaMethodAndImports(Builder builder) {
@@ -41,76 +41,60 @@ public class JavaMethodAndImports {
     }
 
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<FullyQualifiedJavaType> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getStaticImports() {
-        return staticImports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder withMethod(Method method) {
-        return new Builder().withMethod(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
-        private @Nullable Method method;
+
+        @Nullable
+        private Method method;
+
         private final Set<FullyQualifiedJavaType> imports = new HashSet<>();
+
         private final Set<String> staticImports = new HashSet<>();
 
         public Builder withMethod(Method method) {
-            this.method = method;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImport(FullyQualifiedJavaType importedType) {
-            this.imports.add(importedType);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withImports(Set<FullyQualifiedJavaType> imports) {
-            this.imports.addAll(imports);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withStaticImport(String staticImport) {
-            this.staticImports.add(staticImport);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withStaticImports(Set<String> staticImports) {
-            this.staticImports.addAll(staticImports);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withExtraMethodParts(JavaMethodParts javaMethodParts) {
-            if (method == null) {
-                throw new InternalException(getString("RuntimeError.30")); //$NON-NLS-1$
-            }
-
-            for (Parameter parameter : javaMethodParts.getParameters()) {
-                method.addParameter(parameter);
-            }
-
-            for (String annotation : javaMethodParts.getAnnotations()) {
-                method.addAnnotation(annotation);
-            }
-
-            method.addBodyLines(javaMethodParts.getBodyLines());
-
-            withImports(javaMethodParts.getImports());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public JavaMethodAndImports build() {
-            return new JavaMethodAndImports(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<JavaMethodAndImports> buildOptional() {
-            return Optional.of(build());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

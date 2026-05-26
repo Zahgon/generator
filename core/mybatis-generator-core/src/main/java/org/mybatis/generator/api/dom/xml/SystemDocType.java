@@ -19,6 +19,6 @@ public record SystemDocType(String dtdLocation) implements DocType {
 
     @Override
     public <R> R accept(DocTypeVisitor<R> visitor) {
-        return visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

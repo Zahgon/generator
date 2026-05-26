@@ -17,18 +17,24 @@ package org.mybatis.generator.api.dom.kotlin;
 
 import java.util.Objects;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 
 public class KotlinProperty extends KotlinNamedItem {
 
-    private final @Nullable String dataType;
-    private final @Nullable String initializationString;
+    @Nullable
+    private final String dataType;
+
+    @Nullable
+    private final String initializationString;
+
     private final Type type;
 
     public enum Type {
-        VAL("val"), //$NON-NLS-1$
-        VAR("var"); //$NON-NLS-1$
+
+        //$NON-NLS-1$
+        VAL("val"),
+        //$NON-NLS-1$
+        VAR("var");
 
         private final String value;
 
@@ -37,7 +43,7 @@ public class KotlinProperty extends KotlinNamedItem {
         }
 
         public String getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -49,33 +55,38 @@ public class KotlinProperty extends KotlinNamedItem {
     }
 
     public Optional<String> getInitializationString() {
-        return Optional.ofNullable(initializationString);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getDataType() {
-        return Optional.ofNullable(dataType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R> R accept(KotlinNamedItemVisitor<R> visitor) {
-        return visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder newVal(String name) {
-        return new Builder(Type.VAL, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder newVar(String name) {
-        return new Builder(Type.VAR, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder extends AbstractBuilder<Builder> {
-        private @Nullable String dataType;
-        private @Nullable String initializationString;
+
+        @Nullable
+        private String dataType;
+
+        @Nullable
+        private String initializationString;
+
         private final Type type;
 
         private Builder(Type type, String name) {
@@ -84,22 +95,20 @@ public class KotlinProperty extends KotlinNamedItem {
         }
 
         public Builder withInitializationString(String initializationString) {
-            this.initializationString = initializationString;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withDataType(String dataType) {
-            this.dataType = dataType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder getThis() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public KotlinProperty build() {
-            return new KotlinProperty(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
